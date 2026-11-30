@@ -1,0 +1,1520 @@
+PROTEL NETLIST 2.0
+[
+DESIGNATOR
+J4
+FOOTPRINT
+FPC-SMD_16P-P0.50_ZX-0.5FPC-2H-HFJ16P
+PARTTYPE
+ZX-0.5FPC-2H-HFJ16P
+DESCRIPTION
+Locking Feature:Hinged Lid Contact Type:Double-Sided Contacts, Top and Bottom Entry Number of Contacts:16P Pitch:0.5mm Mounting Type:Surface Mount, Right Angle FFC, FCB Thickness:0.3mm FFC, FCB Thickness:0.3mm Height Above Board:2mm Contact Material:Coppe
+Component Kind
+Standard
+Unique ID
+gge1
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+ZX-0.5FPC-2H-HFJ16P
+PCB Layer
+Default
+Symbol
+ZX-0.5FPC-2H-HFJ16P
+Designator
+J4
+LCSC Part Name
+翻盖式 双侧触点/上下接 P数:16P 间距:0.5mm
+Supplier Part
+C19191130
+Manufacturer
+Megastar(兆星)
+Manufacturer Part
+ZX-0.5FPC-2H-HFJ16P
+Supplier Footprint
+SMD,P=0.5mm,卧贴
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/ZX-0.5FPC-2H-HFJ16P/20428985.html
+Supplier
+LCSC
+3D Model Title
+FPC-SMD_16P-P0.50_ZX-0.5FPC-2H-HFJ16P
+Locking Feature
+Hinged Lid
+Contact Type
+Double-Sided Contacts, Top and Bottom Entry
+Number of Contacts
+16P
+Pitch
+0.5mm
+Mounting Type
+Surface Mount, Right Angle
+FFC, FCB Thickness
+0.3mm
+Height Above Board
+2mm
+Contact Material
+Copper alloy
+Contact Plating
+Gold
+Operating Temperature
+-25℃~+85℃
+Rated Voltage (Max)
+50V
+Name
+ZX-0.5FPC-2H-HFJ16P
+Description
+Locking Feature:Hinged Lid Contact Type:Double-Sided Contacts, Top and Bottom Entry Number of Contacts:16P Pitch:0.5mm Mounting Type:Surface Mount, Right Angle FFC, FCB Thickness:0.3mm FFC, FCB Thickness:0.3mm Height Above Board:2mm Contact Material:Coppe
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+[
+DESIGNATOR
+R1
+FOOTPRINT
+R0603
+PARTTYPE
+0603WAF3300T5E
+DESCRIPTION
+Type:Thick Film Resistors Resistance: Tolerance:±1% Tolerance:±1% Power(Watts): Overload Voltage (Max): Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature Range:-55℃~+155℃ Operating Temperature Range:-55℃~+155℃
+Component Kind
+Standard
+Unique ID
+gge2
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+0603WAF3300T5E
+PCB Layer
+Default
+Symbol
+0603WAF3300T5E
+Designator
+R1
+LCSC Part Name
+330Ω ±1% 100mW 厚膜电阻
+Supplier Part
+C23138
+Manufacturer
+UNI-ROYAL(厚声)
+Manufacturer Part
+0603WAF3300T5E
+Supplier Footprint
+0603
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf
+Supplier
+LCSC
+3D Model Title
+R0603
+Type
+Thick Film Resistors
+Value
+330Ω
+Tolerance
+±1%
+Power(Watts)
+
+Overload Voltage (Max)
+
+Temperature Coefficient
+±100ppm/℃
+Operating Temperature Range
+-55℃~+155℃
+Name
+330Ω
+Description
+Type:Thick Film Resistors Resistance: Tolerance:±1% Tolerance:±1% Power(Watts): Overload Voltage (Max): Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature Range:-55℃~+155℃ Operating Temperature Range:-55℃~+155℃
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+[
+DESIGNATOR
+D1
+FOOTPRINT
+LED0805-R-RD
+PARTTYPE
+KT-0805Y
+DESCRIPTION
+Lamp Holder Type:- Illumination Color:Yellow Voltage - Forward(Vf):1.8V~2.4V Voltage - Forward(Vf):1.8V~2.4V Power(Watts):40mW Forward Current:- Wavelength - Dominant:584nm~594nm Wavelength - Dominant:584nm~594nm Peak Wavelength:596nm Peak Wavelength:596n
+Component Kind
+Standard
+Unique ID
+gge3
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+KT-0805Y
+PCB Layer
+Default
+Symbol
+17-21SUYC/TR8
+Designator
+D1
+LCSC Part Name
+0805 黄灯 高亮
+Supplier Part
+C2296
+Manufacturer
+KENTO
+Manufacturer Part
+KT-0805Y
+Supplier Footprint
+0805
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/KT-0805Y/2669.html
+Supplier
+LCSC
+3D Model Title
+LED0805-RD
+Lamp Holder Type
+-
+Illumination Color
+Yellow
+Voltage - Forward(Vf)
+1.8V~2.4V
+Power(Watts)
+40mW
+Forward Current
+-
+Wavelength - Dominant
+584nm~594nm
+Peak Wavelength
+596nm
+Diode Configuration
+Discrete Diode
+Lens Color
+Water Clear
+Color Temperature
+-
+Luminous Intensity
+175mcd
+Viewing Angle
+120°
+Mounting Style
+-
+Operating Temperature
+-40℃~+85℃
+Name
+KT-0805Y
+Description
+Lamp Holder Type:- Illumination Color:Yellow Voltage - Forward(Vf):1.8V~2.4V Voltage - Forward(Vf):1.8V~2.4V Power(Watts):40mW Forward Current:- Wavelength - Dominant:584nm~594nm Wavelength - Dominant:584nm~594nm Peak Wavelength:596nm Peak Wavelength:596n
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+[
+DESIGNATOR
+SW1
+FOOTPRINT
+SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5
+PARTTYPE
+TS-1187A-B-A-B
+DESCRIPTION
+Circuit:SPST Actuator Style:Round Button Operating Force:1.6N Mounting Type:Surface Mount,Vertical Length:5.1mm Width:5.1mm Switch Height:1.5mm with Bracket:Without Bracket Contact Current:50mA Voltage Rating:12V Actuator/Cap Color:Gold With Lamp:No Life:
+Component Kind
+Standard
+Unique ID
+gge4
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+TS-1187A-B-A-B
+PCB Layer
+Default
+Symbol
+TS-1187A-B-A-B
+Designator
+SW1
+LCSC Part Name
+5.1*5.1*1.5mm 立贴 轻触开关
+Supplier Part
+C318884
+Manufacturer
+XKB Connection(中国星坤)
+Manufacturer Part
+TS-1187A-B-A-B
+Supplier Footprint
+SMD-4P,5.1x5.1mm
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/TS-1187A-B-A-B/299976.html
+Supplier
+LCSC
+3D Model Title
+SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5
+Circuit
+SPST
+Actuator Style
+Round Button
+Operating Force
+1.6N
+Mounting Type
+Surface Mount,Vertical
+Length
+5.1mm
+Width
+5.1mm
+Switch Height
+1.5mm
+with Bracket
+Without Bracket
+Contact Current
+50mA
+Voltage Rating
+12V
+Actuator/Cap Color
+Gold
+With Lamp
+No
+Life
+100,000 cycles
+Operating Temperature
+-30℃~+85℃
+Name
+TS-1187A-B-A-B
+Description
+Circuit:SPST Actuator Style:Round Button Operating Force:1.6N Mounting Type:Surface Mount,Vertical Length:5.1mm Width:5.1mm Switch Height:1.5mm with Bracket:Without Bracket Contact Current:50mA Voltage Rating:12V Actuator/Cap Color:Gold With Lamp:No Life:
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+[
+DESIGNATOR
+SW2
+FOOTPRINT
+SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5
+PARTTYPE
+TS-1187A-B-A-B
+DESCRIPTION
+Circuit:SPST Actuator Style:Round Button Operating Force:1.6N Mounting Type:Surface Mount,Vertical Length:5.1mm Width:5.1mm Switch Height:1.5mm with Bracket:Without Bracket Contact Current:50mA Voltage Rating:12V Actuator/Cap Color:Gold With Lamp:No Life:
+Component Kind
+Standard
+Unique ID
+gge5
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+TS-1187A-B-A-B
+PCB Layer
+Default
+Symbol
+TS-1187A-B-A-B
+Designator
+SW2
+LCSC Part Name
+5.1*5.1*1.5mm 立贴 轻触开关
+Supplier Part
+C318884
+Manufacturer
+XKB Connection(中国星坤)
+Manufacturer Part
+TS-1187A-B-A-B
+Supplier Footprint
+SMD-4P,5.1x5.1mm
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/TS-1187A-B-A-B/299976.html
+Supplier
+LCSC
+3D Model Title
+SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5
+Circuit
+SPST
+Actuator Style
+Round Button
+Operating Force
+1.6N
+Mounting Type
+Surface Mount,Vertical
+Length
+5.1mm
+Width
+5.1mm
+Switch Height
+1.5mm
+with Bracket
+Without Bracket
+Contact Current
+50mA
+Voltage Rating
+12V
+Actuator/Cap Color
+Gold
+With Lamp
+No
+Life
+100,000 cycles
+Operating Temperature
+-30℃~+85℃
+Name
+TS-1187A-B-A-B
+Description
+Circuit:SPST Actuator Style:Round Button Operating Force:1.6N Mounting Type:Surface Mount,Vertical Length:5.1mm Width:5.1mm Switch Height:1.5mm with Bracket:Without Bracket Contact Current:50mA Voltage Rating:12V Actuator/Cap Color:Gold With Lamp:No Life:
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+[
+DESIGNATOR
+SW3
+FOOTPRINT
+SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5
+PARTTYPE
+TS-1187A-B-A-B
+DESCRIPTION
+Circuit:SPST Actuator Style:Round Button Operating Force:1.6N Mounting Type:Surface Mount,Vertical Length:5.1mm Width:5.1mm Switch Height:1.5mm with Bracket:Without Bracket Contact Current:50mA Voltage Rating:12V Actuator/Cap Color:Gold With Lamp:No Life:
+Component Kind
+Standard
+Unique ID
+gge6
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+TS-1187A-B-A-B
+PCB Layer
+Default
+Symbol
+TS-1187A-B-A-B
+Designator
+SW3
+LCSC Part Name
+5.1*5.1*1.5mm 立贴 轻触开关
+Supplier Part
+C318884
+Manufacturer
+XKB Connection(中国星坤)
+Manufacturer Part
+TS-1187A-B-A-B
+Supplier Footprint
+SMD-4P,5.1x5.1mm
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/TS-1187A-B-A-B/299976.html
+Supplier
+LCSC
+3D Model Title
+SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5
+Circuit
+SPST
+Actuator Style
+Round Button
+Operating Force
+1.6N
+Mounting Type
+Surface Mount,Vertical
+Length
+5.1mm
+Width
+5.1mm
+Switch Height
+1.5mm
+with Bracket
+Without Bracket
+Contact Current
+50mA
+Voltage Rating
+12V
+Actuator/Cap Color
+Gold
+With Lamp
+No
+Life
+100,000 cycles
+Operating Temperature
+-30℃~+85℃
+Name
+TS-1187A-B-A-B
+Description
+Circuit:SPST Actuator Style:Round Button Operating Force:1.6N Mounting Type:Surface Mount,Vertical Length:5.1mm Width:5.1mm Switch Height:1.5mm with Bracket:Without Bracket Contact Current:50mA Voltage Rating:12V Actuator/Cap Color:Gold With Lamp:No Life:
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+[
+DESIGNATOR
+SW4
+FOOTPRINT
+SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5
+PARTTYPE
+TS-1187A-B-A-B
+DESCRIPTION
+Circuit:SPST Actuator Style:Round Button Operating Force:1.6N Mounting Type:Surface Mount,Vertical Length:5.1mm Width:5.1mm Switch Height:1.5mm with Bracket:Without Bracket Contact Current:50mA Voltage Rating:12V Actuator/Cap Color:Gold With Lamp:No Life:
+Component Kind
+Standard
+Unique ID
+gge7
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+TS-1187A-B-A-B
+PCB Layer
+Default
+Symbol
+TS-1187A-B-A-B
+Designator
+SW4
+LCSC Part Name
+5.1*5.1*1.5mm 立贴 轻触开关
+Supplier Part
+C318884
+Manufacturer
+XKB Connection(中国星坤)
+Manufacturer Part
+TS-1187A-B-A-B
+Supplier Footprint
+SMD-4P,5.1x5.1mm
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/TS-1187A-B-A-B/299976.html
+Supplier
+LCSC
+3D Model Title
+SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5
+Circuit
+SPST
+Actuator Style
+Round Button
+Operating Force
+1.6N
+Mounting Type
+Surface Mount,Vertical
+Length
+5.1mm
+Width
+5.1mm
+Switch Height
+1.5mm
+with Bracket
+Without Bracket
+Contact Current
+50mA
+Voltage Rating
+12V
+Actuator/Cap Color
+Gold
+With Lamp
+No
+Life
+100,000 cycles
+Operating Temperature
+-30℃~+85℃
+Name
+TS-1187A-B-A-B
+Description
+Circuit:SPST Actuator Style:Round Button Operating Force:1.6N Mounting Type:Surface Mount,Vertical Length:5.1mm Width:5.1mm Switch Height:1.5mm with Bracket:Without Bracket Contact Current:50mA Voltage Rating:12V Actuator/Cap Color:Gold With Lamp:No Life:
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+[
+DESIGNATOR
+SW5
+FOOTPRINT
+SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5
+PARTTYPE
+TS-1187A-B-A-B
+DESCRIPTION
+Circuit:SPST Actuator Style:Round Button Operating Force:1.6N Mounting Type:Surface Mount,Vertical Length:5.1mm Width:5.1mm Switch Height:1.5mm with Bracket:Without Bracket Contact Current:50mA Voltage Rating:12V Actuator/Cap Color:Gold With Lamp:No Life:
+Component Kind
+Standard
+Unique ID
+gge8
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+TS-1187A-B-A-B
+PCB Layer
+Default
+Symbol
+TS-1187A-B-A-B
+Designator
+SW5
+LCSC Part Name
+5.1*5.1*1.5mm 立贴 轻触开关
+Supplier Part
+C318884
+Manufacturer
+XKB Connection(中国星坤)
+Manufacturer Part
+TS-1187A-B-A-B
+Supplier Footprint
+SMD-4P,5.1x5.1mm
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/TS-1187A-B-A-B/299976.html
+Supplier
+LCSC
+3D Model Title
+SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5
+Circuit
+SPST
+Actuator Style
+Round Button
+Operating Force
+1.6N
+Mounting Type
+Surface Mount,Vertical
+Length
+5.1mm
+Width
+5.1mm
+Switch Height
+1.5mm
+with Bracket
+Without Bracket
+Contact Current
+50mA
+Voltage Rating
+12V
+Actuator/Cap Color
+Gold
+With Lamp
+No
+Life
+100,000 cycles
+Operating Temperature
+-30℃~+85℃
+Name
+TS-1187A-B-A-B
+Description
+Circuit:SPST Actuator Style:Round Button Operating Force:1.6N Mounting Type:Surface Mount,Vertical Length:5.1mm Width:5.1mm Switch Height:1.5mm with Bracket:Without Bracket Contact Current:50mA Voltage Rating:12V Actuator/Cap Color:Gold With Lamp:No Life:
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+[
+DESIGNATOR
+SW6
+FOOTPRINT
+SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5
+PARTTYPE
+TS-1187A-B-A-B
+DESCRIPTION
+Circuit:SPST Actuator Style:Round Button Operating Force:1.6N Mounting Type:Surface Mount,Vertical Length:5.1mm Width:5.1mm Switch Height:1.5mm with Bracket:Without Bracket Contact Current:50mA Voltage Rating:12V Actuator/Cap Color:Gold With Lamp:No Life:
+Component Kind
+Standard
+Unique ID
+gge9
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+TS-1187A-B-A-B
+PCB Layer
+Default
+Symbol
+TS-1187A-B-A-B
+Designator
+SW6
+LCSC Part Name
+5.1*5.1*1.5mm 立贴 轻触开关
+Supplier Part
+C318884
+Manufacturer
+XKB Connection(中国星坤)
+Manufacturer Part
+TS-1187A-B-A-B
+Supplier Footprint
+SMD-4P,5.1x5.1mm
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/TS-1187A-B-A-B/299976.html
+Supplier
+LCSC
+3D Model Title
+SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5
+Circuit
+SPST
+Actuator Style
+Round Button
+Operating Force
+1.6N
+Mounting Type
+Surface Mount,Vertical
+Length
+5.1mm
+Width
+5.1mm
+Switch Height
+1.5mm
+with Bracket
+Without Bracket
+Contact Current
+50mA
+Voltage Rating
+12V
+Actuator/Cap Color
+Gold
+With Lamp
+No
+Life
+100,000 cycles
+Operating Temperature
+-30℃~+85℃
+Name
+TS-1187A-B-A-B
+Description
+Circuit:SPST Actuator Style:Round Button Operating Force:1.6N Mounting Type:Surface Mount,Vertical Length:5.1mm Width:5.1mm Switch Height:1.5mm with Bracket:Without Bracket Contact Current:50mA Voltage Rating:12V Actuator/Cap Color:Gold With Lamp:No Life:
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+[
+DESIGNATOR
+SW7
+FOOTPRINT
+SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5
+PARTTYPE
+TS-1187A-B-A-B
+DESCRIPTION
+Circuit:SPST Actuator Style:Round Button Operating Force:1.6N Mounting Type:Surface Mount,Vertical Length:5.1mm Width:5.1mm Switch Height:1.5mm with Bracket:Without Bracket Contact Current:50mA Voltage Rating:12V Actuator/Cap Color:Gold With Lamp:No Life:
+Component Kind
+Standard
+Unique ID
+gge10
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+TS-1187A-B-A-B
+PCB Layer
+Default
+Symbol
+TS-1187A-B-A-B
+Designator
+SW7
+LCSC Part Name
+5.1*5.1*1.5mm 立贴 轻触开关
+Supplier Part
+C318884
+Manufacturer
+XKB Connection(中国星坤)
+Manufacturer Part
+TS-1187A-B-A-B
+Supplier Footprint
+SMD-4P,5.1x5.1mm
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/TS-1187A-B-A-B/299976.html
+Supplier
+LCSC
+3D Model Title
+SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5
+Circuit
+SPST
+Actuator Style
+Round Button
+Operating Force
+1.6N
+Mounting Type
+Surface Mount,Vertical
+Length
+5.1mm
+Width
+5.1mm
+Switch Height
+1.5mm
+with Bracket
+Without Bracket
+Contact Current
+50mA
+Voltage Rating
+12V
+Actuator/Cap Color
+Gold
+With Lamp
+No
+Life
+100,000 cycles
+Operating Temperature
+-30℃~+85℃
+Name
+TS-1187A-B-A-B
+Description
+Circuit:SPST Actuator Style:Round Button Operating Force:1.6N Mounting Type:Surface Mount,Vertical Length:5.1mm Width:5.1mm Switch Height:1.5mm with Bracket:Without Bracket Contact Current:50mA Voltage Rating:12V Actuator/Cap Color:Gold With Lamp:No Life:
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+[
+DESIGNATOR
+SW8
+FOOTPRINT
+SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5
+PARTTYPE
+TS-1187A-B-A-B
+DESCRIPTION
+Circuit:SPST Actuator Style:Round Button Operating Force:1.6N Mounting Type:Surface Mount,Vertical Length:5.1mm Width:5.1mm Switch Height:1.5mm with Bracket:Without Bracket Contact Current:50mA Voltage Rating:12V Actuator/Cap Color:Gold With Lamp:No Life:
+Component Kind
+Standard
+Unique ID
+gge11
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+TS-1187A-B-A-B
+PCB Layer
+Default
+Symbol
+TS-1187A-B-A-B
+Designator
+SW8
+LCSC Part Name
+5.1*5.1*1.5mm 立贴 轻触开关
+Supplier Part
+C318884
+Manufacturer
+XKB Connection(中国星坤)
+Manufacturer Part
+TS-1187A-B-A-B
+Supplier Footprint
+SMD-4P,5.1x5.1mm
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/TS-1187A-B-A-B/299976.html
+Supplier
+LCSC
+3D Model Title
+SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5
+Circuit
+SPST
+Actuator Style
+Round Button
+Operating Force
+1.6N
+Mounting Type
+Surface Mount,Vertical
+Length
+5.1mm
+Width
+5.1mm
+Switch Height
+1.5mm
+with Bracket
+Without Bracket
+Contact Current
+50mA
+Voltage Rating
+12V
+Actuator/Cap Color
+Gold
+With Lamp
+No
+Life
+100,000 cycles
+Operating Temperature
+-30℃~+85℃
+Name
+TS-1187A-B-A-B
+Description
+Circuit:SPST Actuator Style:Round Button Operating Force:1.6N Mounting Type:Surface Mount,Vertical Length:5.1mm Width:5.1mm Switch Height:1.5mm with Bracket:Without Bracket Contact Current:50mA Voltage Rating:12V Actuator/Cap Color:Gold With Lamp:No Life:
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+[
+DESIGNATOR
+SW9
+FOOTPRINT
+SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5
+PARTTYPE
+TS-1187A-B-A-B
+DESCRIPTION
+Circuit:SPST Actuator Style:Round Button Operating Force:1.6N Mounting Type:Surface Mount,Vertical Length:5.1mm Width:5.1mm Switch Height:1.5mm with Bracket:Without Bracket Contact Current:50mA Voltage Rating:12V Actuator/Cap Color:Gold With Lamp:No Life:
+Component Kind
+Standard
+Unique ID
+gge12
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+TS-1187A-B-A-B
+PCB Layer
+Default
+Symbol
+TS-1187A-B-A-B
+Designator
+SW9
+LCSC Part Name
+5.1*5.1*1.5mm 立贴 轻触开关
+Supplier Part
+C318884
+Manufacturer
+XKB Connection(中国星坤)
+Manufacturer Part
+TS-1187A-B-A-B
+Supplier Footprint
+SMD-4P,5.1x5.1mm
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/TS-1187A-B-A-B/299976.html
+Supplier
+LCSC
+3D Model Title
+SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5
+Circuit
+SPST
+Actuator Style
+Round Button
+Operating Force
+1.6N
+Mounting Type
+Surface Mount,Vertical
+Length
+5.1mm
+Width
+5.1mm
+Switch Height
+1.5mm
+with Bracket
+Without Bracket
+Contact Current
+50mA
+Voltage Rating
+12V
+Actuator/Cap Color
+Gold
+With Lamp
+No
+Life
+100,000 cycles
+Operating Temperature
+-30℃~+85℃
+Name
+TS-1187A-B-A-B
+Description
+Circuit:SPST Actuator Style:Round Button Operating Force:1.6N Mounting Type:Surface Mount,Vertical Length:5.1mm Width:5.1mm Switch Height:1.5mm with Bracket:Without Bracket Contact Current:50mA Voltage Rating:12V Actuator/Cap Color:Gold With Lamp:No Life:
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+[
+DESIGNATOR
+SW10
+FOOTPRINT
+SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5
+PARTTYPE
+TS-1187A-B-A-B
+DESCRIPTION
+Circuit:SPST Actuator Style:Round Button Operating Force:1.6N Mounting Type:Surface Mount,Vertical Length:5.1mm Width:5.1mm Switch Height:1.5mm with Bracket:Without Bracket Contact Current:50mA Voltage Rating:12V Actuator/Cap Color:Gold With Lamp:No Life:
+Component Kind
+Standard
+Unique ID
+gge13
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+TS-1187A-B-A-B
+PCB Layer
+Default
+Symbol
+TS-1187A-B-A-B
+Designator
+SW10
+LCSC Part Name
+5.1*5.1*1.5mm 立贴 轻触开关
+Supplier Part
+C318884
+Manufacturer
+XKB Connection(中国星坤)
+Manufacturer Part
+TS-1187A-B-A-B
+Supplier Footprint
+SMD-4P,5.1x5.1mm
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/TS-1187A-B-A-B/299976.html
+Supplier
+LCSC
+3D Model Title
+SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5
+Circuit
+SPST
+Actuator Style
+Round Button
+Operating Force
+1.6N
+Mounting Type
+Surface Mount,Vertical
+Length
+5.1mm
+Width
+5.1mm
+Switch Height
+1.5mm
+with Bracket
+Without Bracket
+Contact Current
+50mA
+Voltage Rating
+12V
+Actuator/Cap Color
+Gold
+With Lamp
+No
+Life
+100,000 cycles
+Operating Temperature
+-30℃~+85℃
+Name
+TS-1187A-B-A-B
+Description
+Circuit:SPST Actuator Style:Round Button Operating Force:1.6N Mounting Type:Surface Mount,Vertical Length:5.1mm Width:5.1mm Switch Height:1.5mm with Bracket:Without Bracket Contact Current:50mA Voltage Rating:12V Actuator/Cap Color:Gold With Lamp:No Life:
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+[
+DESIGNATOR
+SW11
+FOOTPRINT
+SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5
+PARTTYPE
+TS-1187A-B-A-B
+DESCRIPTION
+Circuit:SPST Actuator Style:Round Button Operating Force:1.6N Mounting Type:Surface Mount,Vertical Length:5.1mm Width:5.1mm Switch Height:1.5mm with Bracket:Without Bracket Contact Current:50mA Voltage Rating:12V Actuator/Cap Color:Gold With Lamp:No Life:
+Component Kind
+Standard
+Unique ID
+gge14
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+TS-1187A-B-A-B
+PCB Layer
+Default
+Symbol
+TS-1187A-B-A-B
+Designator
+SW11
+LCSC Part Name
+5.1*5.1*1.5mm 立贴 轻触开关
+Supplier Part
+C318884
+Manufacturer
+XKB Connection(中国星坤)
+Manufacturer Part
+TS-1187A-B-A-B
+Supplier Footprint
+SMD-4P,5.1x5.1mm
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/TS-1187A-B-A-B/299976.html
+Supplier
+LCSC
+3D Model Title
+SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5
+Circuit
+SPST
+Actuator Style
+Round Button
+Operating Force
+1.6N
+Mounting Type
+Surface Mount,Vertical
+Length
+5.1mm
+Width
+5.1mm
+Switch Height
+1.5mm
+with Bracket
+Without Bracket
+Contact Current
+50mA
+Voltage Rating
+12V
+Actuator/Cap Color
+Gold
+With Lamp
+No
+Life
+100,000 cycles
+Operating Temperature
+-30℃~+85℃
+Name
+TS-1187A-B-A-B
+Description
+Circuit:SPST Actuator Style:Round Button Operating Force:1.6N Mounting Type:Surface Mount,Vertical Length:5.1mm Width:5.1mm Switch Height:1.5mm with Bracket:Without Bracket Contact Current:50mA Voltage Rating:12V Actuator/Cap Color:Gold With Lamp:No Life:
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+[
+DESIGNATOR
+SW12
+FOOTPRINT
+SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5
+PARTTYPE
+TS-1187A-B-A-B
+DESCRIPTION
+Circuit:SPST Actuator Style:Round Button Operating Force:1.6N Mounting Type:Surface Mount,Vertical Length:5.1mm Width:5.1mm Switch Height:1.5mm with Bracket:Without Bracket Contact Current:50mA Voltage Rating:12V Actuator/Cap Color:Gold With Lamp:No Life:
+Component Kind
+Standard
+Unique ID
+gge15
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+TS-1187A-B-A-B
+PCB Layer
+Default
+Symbol
+TS-1187A-B-A-B
+Designator
+SW12
+LCSC Part Name
+5.1*5.1*1.5mm 立贴 轻触开关
+Supplier Part
+C318884
+Manufacturer
+XKB Connection(中国星坤)
+Manufacturer Part
+TS-1187A-B-A-B
+Supplier Footprint
+SMD-4P,5.1x5.1mm
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/TS-1187A-B-A-B/299976.html
+Supplier
+LCSC
+3D Model Title
+SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5
+Circuit
+SPST
+Actuator Style
+Round Button
+Operating Force
+1.6N
+Mounting Type
+Surface Mount,Vertical
+Length
+5.1mm
+Width
+5.1mm
+Switch Height
+1.5mm
+with Bracket
+Without Bracket
+Contact Current
+50mA
+Voltage Rating
+12V
+Actuator/Cap Color
+Gold
+With Lamp
+No
+Life
+100,000 cycles
+Operating Temperature
+-30℃~+85℃
+Name
+TS-1187A-B-A-B
+Description
+Circuit:SPST Actuator Style:Round Button Operating Force:1.6N Mounting Type:Surface Mount,Vertical Length:5.1mm Width:5.1mm Switch Height:1.5mm with Bracket:Without Bracket Contact Current:50mA Voltage Rating:12V Actuator/Cap Color:Gold With Lamp:No Life:
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+[
+DESIGNATOR
+SW13
+FOOTPRINT
+SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5
+PARTTYPE
+TS-1187A-B-A-B
+DESCRIPTION
+Circuit:SPST Actuator Style:Round Button Operating Force:1.6N Mounting Type:Surface Mount,Vertical Length:5.1mm Width:5.1mm Switch Height:1.5mm with Bracket:Without Bracket Contact Current:50mA Voltage Rating:12V Actuator/Cap Color:Gold With Lamp:No Life:
+Component Kind
+Standard
+Unique ID
+gge16
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+TS-1187A-B-A-B
+PCB Layer
+Default
+Symbol
+TS-1187A-B-A-B
+Designator
+SW13
+LCSC Part Name
+5.1*5.1*1.5mm 立贴 轻触开关
+Supplier Part
+C318884
+Manufacturer
+XKB Connection(中国星坤)
+Manufacturer Part
+TS-1187A-B-A-B
+Supplier Footprint
+SMD-4P,5.1x5.1mm
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/TS-1187A-B-A-B/299976.html
+Supplier
+LCSC
+3D Model Title
+SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5
+Circuit
+SPST
+Actuator Style
+Round Button
+Operating Force
+1.6N
+Mounting Type
+Surface Mount,Vertical
+Length
+5.1mm
+Width
+5.1mm
+Switch Height
+1.5mm
+with Bracket
+Without Bracket
+Contact Current
+50mA
+Voltage Rating
+12V
+Actuator/Cap Color
+Gold
+With Lamp
+No
+Life
+100,000 cycles
+Operating Temperature
+-30℃~+85℃
+Name
+TS-1187A-B-A-B
+Description
+Circuit:SPST Actuator Style:Round Button Operating Force:1.6N Mounting Type:Surface Mount,Vertical Length:5.1mm Width:5.1mm Switch Height:1.5mm with Bracket:Without Bracket Contact Current:50mA Voltage Rating:12V Actuator/Cap Color:Gold With Lamp:No Life:
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+[
+DESIGNATOR
+SW14
+FOOTPRINT
+SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5
+PARTTYPE
+TS-1187A-B-A-B
+DESCRIPTION
+Circuit:SPST Actuator Style:Round Button Operating Force:1.6N Mounting Type:Surface Mount,Vertical Length:5.1mm Width:5.1mm Switch Height:1.5mm with Bracket:Without Bracket Contact Current:50mA Voltage Rating:12V Actuator/Cap Color:Gold With Lamp:No Life:
+Component Kind
+Standard
+Unique ID
+gge17
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+TS-1187A-B-A-B
+PCB Layer
+Default
+Symbol
+TS-1187A-B-A-B
+Designator
+SW14
+LCSC Part Name
+5.1*5.1*1.5mm 立贴 轻触开关
+Supplier Part
+C318884
+Manufacturer
+XKB Connection(中国星坤)
+Manufacturer Part
+TS-1187A-B-A-B
+Supplier Footprint
+SMD-4P,5.1x5.1mm
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/TS-1187A-B-A-B/299976.html
+Supplier
+LCSC
+3D Model Title
+SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5
+Circuit
+SPST
+Actuator Style
+Round Button
+Operating Force
+1.6N
+Mounting Type
+Surface Mount,Vertical
+Length
+5.1mm
+Width
+5.1mm
+Switch Height
+1.5mm
+with Bracket
+Without Bracket
+Contact Current
+50mA
+Voltage Rating
+12V
+Actuator/Cap Color
+Gold
+With Lamp
+No
+Life
+100,000 cycles
+Operating Temperature
+-30℃~+85℃
+Name
+TS-1187A-B-A-B
+Description
+Circuit:SPST Actuator Style:Round Button Operating Force:1.6N Mounting Type:Surface Mount,Vertical Length:5.1mm Width:5.1mm Switch Height:1.5mm with Bracket:Without Bracket Contact Current:50mA Voltage Rating:12V Actuator/Cap Color:Gold With Lamp:No Life:
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+(
+GND 
+J4-1 ZX-0.5FPC-2H-HFJ16P-1 Passive 
+J4-2 ZX-0.5FPC-2H-HFJ16P-2 Passive 
+J4-3 ZX-0.5FPC-2H-HFJ16P-3 Passive 
+J4-4 ZX-0.5FPC-2H-HFJ16P-4 Passive 
+J4-5 ZX-0.5FPC-2H-HFJ16P-5 Passive 
+J4-15 ZX-0.5FPC-2H-HFJ16P-15 Passive 
+J4-16 ZX-0.5FPC-2H-HFJ16P-16 Passive 
+J4-17 ZX-0.5FPC-2H-HFJ16P-17 Passive 
+J4-18 ZX-0.5FPC-2H-HFJ16P-18 Passive 
+D1-2 KT-0805Y-- Passive 
+)
+(
+LED_COVER 
+J4-6 ZX-0.5FPC-2H-HFJ16P-6 Passive 
+R1-1 0603WAF3300T5E-1 Input   
+)
+(
+COL4 
+J4-7 ZX-0.5FPC-2H-HFJ16P-7 Passive 
+SW5-4 TS-1187A-B-A-B-D Passive 
+SW5-3 TS-1187A-B-A-B-C Passive 
+SW10-4 TS-1187A-B-A-B-D Passive 
+SW10-3 TS-1187A-B-A-B-C Passive 
+)
+(
+COL3 
+J4-8 ZX-0.5FPC-2H-HFJ16P-8 Passive 
+SW4-4 TS-1187A-B-A-B-D Passive 
+SW4-3 TS-1187A-B-A-B-C Passive 
+SW9-4 TS-1187A-B-A-B-D Passive 
+SW9-3 TS-1187A-B-A-B-C Passive 
+SW14-4 TS-1187A-B-A-B-D Passive 
+SW14-3 TS-1187A-B-A-B-C Passive 
+)
+(
+COL2 
+J4-9 ZX-0.5FPC-2H-HFJ16P-9 Passive 
+SW3-4 TS-1187A-B-A-B-D Passive 
+SW3-3 TS-1187A-B-A-B-C Passive 
+SW8-4 TS-1187A-B-A-B-D Passive 
+SW8-3 TS-1187A-B-A-B-C Passive 
+SW13-4 TS-1187A-B-A-B-D Passive 
+SW13-3 TS-1187A-B-A-B-C Passive 
+)
+(
+COL1 
+J4-10 ZX-0.5FPC-2H-HFJ16P-10 Passive 
+SW2-4 TS-1187A-B-A-B-D Passive 
+SW2-3 TS-1187A-B-A-B-C Passive 
+SW7-4 TS-1187A-B-A-B-D Passive 
+SW7-3 TS-1187A-B-A-B-C Passive 
+SW12-4 TS-1187A-B-A-B-D Passive 
+SW12-3 TS-1187A-B-A-B-C Passive 
+)
+(
+COL0 
+J4-11 ZX-0.5FPC-2H-HFJ16P-11 Passive 
+SW1-4 TS-1187A-B-A-B-D Passive 
+SW1-3 TS-1187A-B-A-B-C Passive 
+SW6-4 TS-1187A-B-A-B-D Passive 
+SW6-3 TS-1187A-B-A-B-C Passive 
+SW11-4 TS-1187A-B-A-B-D Passive 
+SW11-3 TS-1187A-B-A-B-C Passive 
+)
+(
+ROW2 
+J4-12 ZX-0.5FPC-2H-HFJ16P-12 Passive 
+SW11-2 TS-1187A-B-A-B-B Passive 
+SW11-1 TS-1187A-B-A-B-A Passive 
+SW12-2 TS-1187A-B-A-B-B Passive 
+SW12-1 TS-1187A-B-A-B-A Passive 
+SW13-2 TS-1187A-B-A-B-B Passive 
+SW13-1 TS-1187A-B-A-B-A Passive 
+SW14-2 TS-1187A-B-A-B-B Passive 
+SW14-1 TS-1187A-B-A-B-A Passive 
+)
+(
+ROW1 
+J4-13 ZX-0.5FPC-2H-HFJ16P-13 Passive 
+SW6-2 TS-1187A-B-A-B-B Passive 
+SW6-1 TS-1187A-B-A-B-A Passive 
+SW7-2 TS-1187A-B-A-B-B Passive 
+SW7-1 TS-1187A-B-A-B-A Passive 
+SW8-2 TS-1187A-B-A-B-B Passive 
+SW8-1 TS-1187A-B-A-B-A Passive 
+SW9-2 TS-1187A-B-A-B-B Passive 
+SW9-1 TS-1187A-B-A-B-A Passive 
+SW10-2 TS-1187A-B-A-B-B Passive 
+SW10-1 TS-1187A-B-A-B-A Passive 
+)
+(
+ROW0 
+J4-14 ZX-0.5FPC-2H-HFJ16P-14 Passive 
+SW1-2 TS-1187A-B-A-B-B Passive 
+SW1-1 TS-1187A-B-A-B-A Passive 
+SW2-2 TS-1187A-B-A-B-B Passive 
+SW2-1 TS-1187A-B-A-B-A Passive 
+SW3-2 TS-1187A-B-A-B-B Passive 
+SW3-1 TS-1187A-B-A-B-A Passive 
+SW4-2 TS-1187A-B-A-B-B Passive 
+SW4-1 TS-1187A-B-A-B-A Passive 
+SW5-2 TS-1187A-B-A-B-B Passive 
+SW5-1 TS-1187A-B-A-B-A Passive 
+)
+(
+LCOV_A 
+R1-2 0603WAF3300T5E-2 Input   
+D1-1 KT-0805Y-+ Passive 
+)
