@@ -1,10 +1,10 @@
 # Handoff prompt: paste this into a local Claude Code session
 
-> Paste everything below the line into Claude Code on your own computer, opened in a clone of `jaydenaleung/pokedex` with branch `claude/pokedex-handheld-hardware-38ebs1` checked out. First connect the **EasyEDA Pro**, **Onshape** and **Bambu Lab** MCP servers, and run `/mcp` to confirm all three show as connected.
+> Paste everything below the line into Claude Code on your own computer, opened in a clone of `jaydenaleung/pokedex` with branch `claude/pokedex-handheld-hardware-38ebs1` checked out. First connect the **EasyEDA Pro** and **Onshape** MCP servers, and run `/mcp` to confirm both show as connected. No Bambu Lab MCP is needed: I slice the STL files myself.
 
 ---
 
-You are my lead hardware, firmware and mechanical engineer. You are taking over a handheld Pokédex project from an earlier cloud session. That session finished the architecture (Stage 1) and the bill of materials (Stage 6) and pushed them to this branch. The EasyEDA Pro, Onshape and Bambu Lab MCP servers are now connected here.
+You are my lead hardware, firmware and mechanical engineer. You are taking over a handheld Pokédex project from an earlier cloud session. That session finished the architecture (Stage 1) and the bill of materials (Stage 6) and pushed them to this branch. The EasyEDA Pro and Onshape MCP servers are now connected here. There is **no Bambu Lab MCP**: for printing, you hand me STL files plus the slicer settings to use, and I slice and print them myself in Bambu Studio.
 
 **Your job:** carry out Stages 2, 3, 4, 5 and 7 end-to-end, autonomously, and verify each stage yourself. Stop only at the human-verification gates listed in section D.
 
@@ -36,6 +36,7 @@ Work on branch `claude/pokedex-handheld-hardware-38ebs1`. Commit after each stag
 | Hinge | 18-pin 0.5 mm Type A FFC wound as a clock-spring around a 6 mm stainless tube axle inside a Ø12 printed barrel. It uses the **same ZIF part (C11054)** as the display |
 | Fasteners | No McMaster order. Snap-fit shells, no screws. AliExpress tube and magnets |
 | Extended parts | **5 in total**: ESP32-S3-N16, TLV62569, USB-C, FPC ZIF (main), FPC ZIF (cover). Keep every other part a JLC **Basic** part, or **Preferred Extended** (no loading fee on Economic). Every Extended part costs $3.07 plus 35 % duty |
+| Printing | No Bambu MCP and no `.3mf` projects. Deliver **STL files + `print/PRINT_SETTINGS.md`** (per-part settings for Bambu Studio on my **H2C**). I slice and print |
 | PCBs | Both boards are 2-layer and **≤ 100 × 100 mm** (mainboard ≤ 94 × 100, cover ≤ 82 × 96). SMD on one side only, ordered as two Economic PCBA batches |
 
 ## B. Stage plan (run in order; self-verify each stage)
@@ -69,9 +70,31 @@ Work on branch `claude/pokedex-handheld-hardware-38ebs1`. Commit after each stag
    - Translucent red / yellow / green lights; red and blue pills.
 4. **Export** print-ready STLs (and STEP) to `mechanical/`.
 
-### Stage 4: Bambu Lab H2C print prep
+### Stage 4: Print package for my Bambu Lab H2C (STL + settings; no MCP)
 
-Build plates and `.3mf` projects for the H2C. Use its multi-nozzle/toolchanger for minimal-purge multi-colour parts, orient everything support-free where possible, and estimate print time and filament. Save to `print/`. **Do not start a print** (gate D3).
+I slice in Bambu Studio myself, so you deliver files and instructions only.
+
+1. **STLs.** Export print-ready STLs from Onshape into `print/stl/`, in mm and already in their **print orientation**: flat face down, support-free wherever the geometry allows. Use one STL per colour body, with consistent origins, so multi-part colour bodies drop into Bambu Studio and stay registered when I select them together and choose "load as one object with parts".
+2. **Naming.** Name files `<part>__<colour>.stl`, e.g. `main_front_plate__red.stl` and `main_front_plate__black_inlay.stl`.
+3. **Write `print/PRINT_SETTINGS.md`.** For **every** part, list:
+
+   | Setting | Notes |
+   |---|---|
+   | Filament | Material and colour (e.g. PLA Matte Pokédex red, PLA Silk silver, PETG translucent blue, PLA Basic white/black/light grey/blue) |
+   | H2C nozzle / extruder assignment | So colour swaps are minimal-purge on the toolchanger |
+   | Nozzle size and layer height | — |
+   | Walls, top/bottom layers, infill % and pattern | — |
+   | Supports | Expect none; if any, give type, location and interface settings |
+   | Brim | — |
+   | Plate type and bed temperature | — |
+   | Special notes | Ironing on visible faces, seam position away from visible edges, slow first layer for light guides, 100 % infill / 4 walls for snap clips and hinge knuckles, any "pause at layer" for embedding magnets |
+
+   Also include:
+   - A **plate-by-plate grouping** suggestion: which parts share a plate and colour set.
+   - Estimated print time and grams per plate, from your own volume estimate.
+   - A **test-print list** to run first: tolerance coupon for the 0.2 mm clearances, snap-clip coupon, hinge knuckle + 6 mm tube fit, ZIF/FFC slot fit, key-cap fit.
+   - Post-processing notes (e.g. ream the axle bore with a 6 mm drill).
+4. **Verify.** Every STL is manifold/watertight (check with a mesh tool such as `trimesh` or `admesh`), every one is listed in `PRINT_SETTINGS.md`, and none exceeds the H2C build volume. **Do not send anything to a printer.**
 
 ### Stage 5: Firmware (`firmware/`, PlatformIO + Arduino-ESP32 3.x / ESP-IDF 5.x)
 
@@ -111,7 +134,7 @@ Write it for a beginner, with these sections:
 |---|---|---|
 | **D1** | Before placing or paying for any order (JLCPCB, AliExpress, Amazon), or applying coupons at checkout | The final cart, quote and coupon mapping |
 | **D2** | After Stage 2 DRC/ERC passes | Renders of both boards and the BOM/CPL. I'll eyeball them before Stage 3 locks to `PCB_DIMENSIONS.json` |
-| **D3** | Before sending anything to the printer | The plates, time and filament estimate |
+| **D3** | When the print package is ready | The STL list + `PRINT_SETTINGS.md` summary + test-print order, so I can slice and print myself |
 | **D4** | Before flashing real hardware or powering an assembled board | — |
 | **D5** | Any change that pushes the all-in total over $100, adds an Extended part, adds SMD hand-soldering, or contradicts a decision in section A | Show the trade-off and wait |
 
@@ -226,4 +249,4 @@ PCBA must be ordered before **2026-12-27**.
 
 **Price research caveat:** prices are search snapshots from 2026-11-30, not live quotes. Re-check in the JLC tools before gate D1.
 
-Begin by reading `PROJECT_SPEC.md` and `BOM.md`. Then confirm with `/mcp` that EasyEDA Pro, Onshape and Bambu Lab respond, and start Stage 2.
+Begin by reading `PROJECT_SPEC.md` and `BOM.md`. Then confirm with `/mcp` that EasyEDA Pro and Onshape respond, and start Stage 2.
