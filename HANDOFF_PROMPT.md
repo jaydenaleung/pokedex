@@ -1,10 +1,10 @@
 # Handoff prompt: paste this into a local Claude Code session
 
-> Paste everything below the line into Claude Code on your own computer, opened in a clone of `jaydenaleung/pokedex` with branch `claude/pokedex-handheld-hardware-38ebs1` checked out. First connect the **EasyEDA Pro** and **Onshape** MCP servers, and run `/mcp` to confirm both show as connected. No Bambu Lab MCP is needed: I slice the STL files myself.
+> Paste everything below the line into Claude Code on your own computer, opened in a clone of `jaydenaleung/pokedex` with branch `claude/pokedex-handheld-hardware-38ebs1` checked out. The **Onshape** MCP is already added. Add **EasyEDA Pro** with `claude mcp add easyeda-pro -- easyeda-pro --mcp stdio`, keep the EasyEDA Pro desktop client open, and run `/mcp` to confirm both show as connected. No Bambu Lab MCP is needed: I slice the STL files myself.
 
 ---
 
-You are my lead hardware, firmware and mechanical engineer. You are taking over a handheld Pokédex project from an earlier cloud session. That session finished the architecture (Stage 1) and the bill of materials (Stage 6) and pushed them to this branch. The EasyEDA Pro and Onshape MCP servers are now connected here. There is **no Bambu Lab MCP**: for printing, you hand me STL files plus the slicer settings to use, and I slice and print them myself in Bambu Studio.
+You are my lead hardware, firmware and mechanical engineer. You are taking over a handheld Pokédex project from an earlier cloud session. That session finished the architecture (Stage 1) and the bill of materials (Stage 6) and pushed them to this branch. The Onshape MCP is connected, and EasyEDA Pro is reachable through its desktop-client CLI, which runs as an MCP server via `easyeda-pro --mcp stdio` (rules in section B0). There is **no Bambu Lab MCP**: for printing, you hand me STL files plus the slicer settings to use, and I slice and print them myself in Bambu Studio.
 
 **Your job:** carry out Stages 2, 3, 4, 5 and 7 end-to-end, autonomously, and verify each stage yourself. Stop only at the human-verification gates listed in section D.
 
@@ -41,7 +41,23 @@ Work on branch `claude/pokedex-handheld-hardware-38ebs1`. Commit after each stag
 
 ## B. Stage plan (run in order; self-verify each stage)
 
-### Stage 2: PCBs in EasyEDA Pro
+### B0. EasyEDA Pro CLI rules (apply to all of Stage 2)
+
+Complete the design task through the EasyEDA Pro desktop client's command line (`easyeda-pro`), which you use through the MCP server `easyeda-pro --mcp stdio`:
+
+1. **Strictly follow the steps in https://prodocs.easyeda.com/storage/texts/api/guide/cli-for-ai.md.** Fetch and read it before the first EasyEDA command, and follow its order of operations exactly. If it conflicts with anything in this prompt about *how* to drive EasyEDA, the guide wins.
+2. **Before starting,** run `easyeda-pro doctor` to confirm the endpoint connection state. Then **confirm the project name and other details with me** (workspace/team, and whether to create new projects or open existing ones). This is gate D0: wait for my reply.
+3. **After each key command,** check the response's `ok` field and the artifacts on disk, then report:
+   - the project directory,
+   - the paths of the exported artifacts,
+   - the session shutdown result.
+
+   If `ok` is false or an artifact is missing, stop, diagnose and retry before moving on. Never report success from the command alone.
+
+Suggested project names (confirm at D0): `pokedex-mainboard` and `pokedex-cover`.
+
+
+### Stage 2: PCBs in EasyEDA Pro (via `easyeda-pro`, per B0)
 
 1. **Mainboard schematic.** Follow PROJECT_SPEC §1–§4: ESP32-S3-N16, TLV62569 + 2.2 µH inductor, AO3401A reverse-polarity FET with VBUS-gated gate, SS14 VBUS diode, Q2 3V3_SW load switch, ST7789 ZIF J2, hinge ZIF J3, USB-C J1 (CC 5.1 k ×2), H-bridge, 2N7002 backlight/dome drivers, 10 tactile switches (8 keys + lid + BOOT), 9 LEDs, THT pads BAT± and SPK A/B with strain-relief holes, VBAT divider 1 M/470 k + 100 nF, 3 spare GPIO test pads.
 2. **Cover schematic.** 14 tactile switches in matrix rows R0–R2 × cols C0–C4, yellow LED + resistor, ZIF J4. FFC pin-out per spec §3.2.
@@ -132,6 +148,7 @@ Write it for a beginner, with these sections:
 
 | Gate | When | What to give me |
 |---|---|---|
+| **D0** | Before the first EasyEDA Pro design command | The `easyeda-pro doctor` result and the proposed project names and details, for me to confirm (rule B0.2) |
 | **D1** | Before placing or paying for any order (JLCPCB, AliExpress, Amazon), or applying coupons at checkout | The final cart, quote and coupon mapping |
 | **D2** | After Stage 2 DRC/ERC passes | Renders of both boards and the BOM/CPL. I'll eyeball them before Stage 3 locks to `PCB_DIMENSIONS.json` |
 | **D3** | When the print package is ready | The STL list + `PRINT_SETTINGS.md` summary + test-print order, so I can slice and print myself |
@@ -249,4 +266,4 @@ PCBA must be ordered before **2026-12-27**.
 
 **Price research caveat:** prices are search snapshots from 2026-11-30, not live quotes. Re-check in the JLC tools before gate D1.
 
-Begin by reading `PROJECT_SPEC.md` and `BOM.md`. Then confirm with `/mcp` that EasyEDA Pro and Onshape respond, and start Stage 2.
+Begin by reading `PROJECT_SPEC.md` and `BOM.md`. Then confirm with `/mcp` that EasyEDA Pro and Onshape respond, read the EasyEDA CLI guide (B0.1), run `easyeda-pro doctor`, and stop at gate D0 to confirm the project details with me before starting Stage 2.
