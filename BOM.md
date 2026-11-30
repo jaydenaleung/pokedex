@@ -1,132 +1,127 @@
-# Master Bill of Materials (Stage 6, rev B)
+# Master Bill of Materials (Stage 6, rev C)
 
 | | |
 |---|---|
-| **Date** | 2026-11-30. Prices are single-build USD estimates; recheck at order time |
-| **Budget rule** | **≤ $100 for all components**, including the parts JLC solders on, at the pack prices you actually pay. PCB fabrication, PCBA fees and filament are listed separately below |
-| **Matches** | [`PROJECT_SPEC.md`](PROJECT_SPEC.md) rev B. Reference designators are preliminary until the Stage 2 schematic |
+| **Date** | 2026-11-30. All prices are **search snapshots, not live quotes**: the agent that checked them could not reach jlcpcb.com or lcsc.com directly. Re-quote in JLCPCB's cart after Stage 2 |
+| **Budget rule** | **≤ $100 all-in**: parts for the 2 boards JLCPCB must assemble, PCB fab, PCBA fees, the US tariff, shipping, and off-board parts. Excluded: filament and US state sales tax (0–≈ 10 % depending on your state) |
+| **Matches** | [`PROJECT_SPEC.md`](PROJECT_SPEC.md) rev C |
 
-### Changes from rev A
+## Bottom line
 
-| Removed | Added |
+| | Total |
 |---|---|
-| OV2640 camera, camera LDOs, FPC connector | — |
-| TCA9555, level shifter, 12 addressable LEDs → discrete LEDs | — |
-| Slide switch, OLED module | — |
-| Speaker on wires → JLC-assembled SMD speaker | — |
-| McMaster battery contacts → PCB-mount 4×AA holder | — |
-| Heat-set inserts → thread-forming screws | — |
-| 3.5″ module → 2.8″ 4:3 IPS bare panel on ZIF | — |
-| — | 2 × 2N7002 |
-| — | 1 reverse-mount LED (cover exterior dot) |
+| List price, no discounts | **≈ $121** |
+| Ordering the PCBs through the JLCONE desktop app ($2 promo; the website charges ≈ $4) | ≈ $116 |
+| **After ≈ $14–16 of JLCPCB coupons** (public new-user: $10 SMT + $6 PCB; your own coupons may cover more) | **≈ $94–100** |
+| Using AA cells you already own | Subtract another $5.50 |
 
-## Budget summary
-
-| Section | Source | Subtotal |
-|---|---|---|
-| A. Mainboard components (JLC PCBA) | JLCPCB / LCSC (+ JLC global sourcing for the holder) | $16.86 |
-| B. Cover board components (JLC PCBA) | JLCPCB / LCSC | $0.75 |
-| C. Consumables | Amazon | $11.00 |
-| D. Display, harness, optics | AliExpress | $9.30 |
-| E. Mechanical hardware | McMaster-Carr | $21.50 |
-| **Total** | | **≈ $59.41** (≈ $41 headroom) |
+The design is cut to the bone: **6 Extended-part fees**, no McMaster order, and no microSD. Hitting ≤ $100 still **depends on coupons**, because the US tariff alone is ≈ $21.
 
 ---
 
-## A. Mainboard — single-sided SMD (front), plus one THT part on the rear
+## 1. JLCPCB cart (one checkout: two 2-layer designs, each ≤ 100 × 100 mm, both Economic PCBA, 2 boards assembled each)
 
-| # | Ref | Part / MPN | Link | Qty | Unit $ | Ext $ | Notes |
+| Line | Basis | Est. $ | Source |
+|---|---|---|---|
+| Mainboard PCB, ≤ 94 × 100 mm, 5 pcs | Web price for ≤ 100 × 100 | 4.00 | [JLCONE app promo note](https://jlcpcb.com/help/article/jlcone-desktop-app), [3rd-party web price](https://lead-pcb.com/blog/jlcpcb-vs-pcbway/) |
+| Cover PCB, ≤ 82 × 96 mm, 5 pcs | Same | 4.00 | Same |
+| PCBA setup | 2 designs × $8.18 | 16.36 | [JLC PCBA price](https://jlcpcb.com/help/article/pcb-assembly-price) |
+| Stencil | 2 × $1.53 | 3.06 | [JLC prototype assembly](https://jlcpcb.com/solutions/pcb-prototype-assembly) |
+| Extended-part loading | 6 × $3.07 (list below) | 18.42 | [JLC PCBA FAQ](https://jlcpcb.com/help/article/pcb-assembly-faqs) |
+| Solder joints | ≈ 660 × $0.0016 | 1.06 | Same |
+| Components for 2 assembled units | Table 2 × 2, plus ≈ $1.50 attrition / LCSC minimum-order slack | 14.76 | Table 2 |
+| **Goods subtotal** | | **61.66** | |
+| US duty, pre-collected | 35 % of goods | 21.58 | [JLC US tariff FAQ](https://jlcpcb.com/help/article/us-tariff-policy-faq) |
+| Shipping, Global Standard Direct Line | ≈ $13–20 | 15.00 | [comparepcb](https://comparepcb.com/pcb-shipping-to-united-states) |
+| **JLCPCB total, before coupons** | | **≈ 98.24** | |
+
+**The 6 loading fees:**
+- Mainboard: ESP32-S3-WROOM-1-N16, TLV62569DBVR, USB-C receptacle, FPC 18-pin 0.5 mm ZIF (one fee covers both ZIFs), JST-PH SMD 2-pin (one fee covers battery + speaker).
+- Cover: FPC ZIF (charged again on the cover's separate order).
+- **Contingency:** if the 2.2 µH inductor or the Schottky diode turns out not to be Basic, add $3.07 each.
+
+## 2. Components per unit (JLC-assembled)
+
+| # | Ref | Part | LCSC | JLC class | Qty / unit | Unit $ | Ext $ |
 |---|---|---|---|---|---|---|---|
-| 1 | U1 | ESP32-S3-WROOM-1-**N16R8** | [C2913202](https://www.lcsc.com/product-detail/C2913202.html) | 1 | 4.80 | 4.80 | PCB-antenna version. **Not** 1U |
-| 2 | U2, U3 | TI **TPS63060DSCR** buck-boost | [C48567](https://www.lcsc.com/product-image/C48567.html) | 2 | 1.75 | 3.50 | Same MPN for both rails, so one loading fee |
-| 3 | L1, L2 | 1.5 µH, ≥ 3 A Isat, shielded 4×4 mm | [search](https://www.lcsc.com/search?q=1.5uH%204x4%20shielded%20power%20inductor) | 2 | 0.20 | 0.40 | Stage 2 picks a basic/preferred part |
-| 4 | U4 | **MAX98357AETE+T** I²S amplifier | [C910544](https://www.lcsc.com/product-detail/C910544.html) | 1 | 1.40 | 1.40 | |
-| 5 | U5 | TI **TCA8418RTWR** keypad scanner | [C138713](https://www.lcsc.com/product-image/C138713.html) | 1 | 1.10 | 1.10 | All 22 keys. 🔶 NRND note |
-| 6 | U6 | TI **DRV5032FBDBZR** Hall switch | [C2655033](https://lcsc.com/product-detail/Hall-Switches_Texas-Instruments-DRV5032FBDBZR_C2655033.html) | 1 | 0.75 | 0.75 | Lid open/close |
-| 7 | U7 | **USBLC6-2SC6** USB ESD protection | [C7519](https://www.lcsc.com/product-detail/C7519.html) | 1 | 0.10 | 0.10 | |
-| 8 | Q1, Q2 | **AO3401A** P-MOSFET | [C15127](https://www.lcsc.com/product-detail/C15127.html) | 2 | 0.04 | 0.08 | Reverse polarity / 3V3_SW switch |
-| 9 | Q3, Q4 | **2N7002** N-MOSFET | [C8545](https://www.lcsc.com/product-detail/C8545.html) | 2 | 0.02 | 0.04 | Backlight PWM, dome PWM |
-| 10 | D1 | **B5819W** Schottky | [search](https://www.lcsc.com/search?q=B5819W) | 1 | 0.03 | 0.03 | VBUS isolation |
-| 11 | F1 | PTC fuse, 0.5 A hold, 1206 | [search](https://www.lcsc.com/search?q=PTC%201206%20500mA) | 1 | 0.05 | 0.05 | |
-| 12 | J1 | USB-C 16-pin **TYPE-C-31-M-12** | [C165948](https://www.lcsc.com/product-detail/C165948.html) | 1 | 0.20 | 0.20 | Data only |
-| 13 | J2 | microSD push-push **TF-PUSH** | [C91145](https://www.lcsc.com/product-detail/C91145.html) | 1 | 0.20 | 0.20 | |
-| 14 | J3 | FPC ZIF connector; pitch and pin count match the chosen panel (typically 18-pin) | [search](https://www.lcsc.com/search?q=FPC%20connector%2018P%20flip%20lock) | 1 | 0.20 | 0.20 | TFT flex |
-| 15 | J4 | JST **SM10B-SRSS-TB** (SH 1.0 mm, 10-pin) | [search](https://www.lcsc.com/search?q=SM10B-SRSS-TB) | 1 | 0.15 | 0.15 | Hinge harness. Same MPN as #23 |
-| 16 | LS1 | SMD micro-speaker, 8 Ω, ≈ 15 × 11 to 20 × 15 mm, ≤ 4 mm tall | [search](https://www.lcsc.com/search?q=SMD%20speaker%208ohm) | 1 | 0.60 | 0.60 | Sits under the bezel grille. 🔶 Part fixed in Stage 2 |
-| 17 | SW1–SW9 | Tactile SMD 5.1 × 5.1 × 1.5 mm, **TS-1187A-B-A-B** | [C318884](https://www.lcsc.com/product-detail/C318884.html) | 9 | 0.03 | 0.27 | D-pad ×4, A, Voice, Reg, Menu, + BOOT. Same MPN as #22 |
-| 18 | D1–D9 | 0603 LEDs: blue ×2, red ×3, yellow ×1, green ×3 | JLC basic | 9 | 0.01 | 0.09 | Dome, R/Y/G, red dots, green window |
-| 19 | BT1 | **Keystone 2477**, 4 × AA holder, PC pins, 16 mm tall | [Digi-Key](https://www.digikey.com/en/products/detail/keystone-electronics/2477/303822) | 1 | 1.90 | 1.90 | Soldered by JLC through global sourcing. Alternative: MPD [BA4AAPC](https://www.digikey.com/en/products/detail/mpd-memory-protection-devices/BA4AAPC/2439225). Fallback: you solder 2 pins |
-| 20 | C1 | 220 µF 10 V polymer/tantalum | [search](https://www.lcsc.com/search?q=220uF%2010V%20polymer%20tantalum) | 1 | 0.20 | 0.20 | VIN_SYS bulk |
-| 21 | — | Passives: about 60 R/C, plus 22 Ω 0805 backlight resistor | JLC basic | lot | — | 0.80 | |
-| | | | | | **Subtotal A** | **16.86** | |
+| 1 | U1 | ESP32-S3-WROOM-1-**N16** | [C2913199](https://jlcpcb.com/partdetail/3198297-ESP32_S3_WROOM_1N16/C2913199) | Ext | 1 | 4.57 | 4.57 |
+| 2 | U2 | TI **TLV62569DBVR** 2 A sync buck, 100 % duty | [C141836](https://jlcpcb.com/partdetail/C141836) | Ext | 1 | 0.15 | 0.15 |
+| 3 | L1 | 2.2 µH ≥ 2 A, 4 × 4 mm (e.g. Sunlord SWPA4030S2R2MT) | [C36409](https://www.lcsc.com/product-detail/Power-Inductors_Sunlord-SWPA4030S2R2MT_C36409.html) | 🔶 Basic not confirmed | 1 | 0.05 | 0.05 |
+| 4 | J1 | USB-C 16-pin receptacle (e.g. DEALON USB-TYPE-C-019) | [C2927039](https://jlcpcb.com/partdetail/USB-TYPE-C-019/C2927039) | Ext | 1 | 0.10 | 0.10 |
+| 5 | J2, J3 / J4 | FPC/FFC ZIF 18-pin 0.5 mm, JUSHUO AFC07-S18FCC-00 | [C11054](https://jlcpcb.com/partdetail/JUSHUO-AFC07_S18FCC00/C11054) | Ext | 2 main + 1 cover | 0.085 | 0.26 |
+| 6 | J5, J6 | JST-PH 2.0 mm 2-pin **SMD** right-angle (S2B-PH-SM4-TB) | [search](https://www.lcsc.com/search?q=S2B-PH-SM4-TB) | Ext | 2 | 0.15 | 0.30 |
+| 7 | SW | Tactile switch TS-1187A-B-A-B (keys 22, lid 1, BOOT 1) | [C318884](https://jlcpcb.com/partdetail/XkbConnection-TS_1187A_B_AB/C318884) | **Basic** | 24 | 0.02 | 0.49 |
+| 8 | Q3, Q4 | **AO3400A** N-FET (H-bridge low side) | [C20917](https://jlcpcb.com/partdetail/Alpha_OmegaSemicon-AO3400A/C20917) | **Basic** | 2 | 0.08 | 0.16 |
+| 9 | Q1, Q2, Q5, Q6 | **AO3401A** P-FET (reverse polarity, 3V3_SW, H-bridge high side) | [C15127](https://jlcpcb.com/partdetail/Alpha_OmegaSemicon-AO3401A/C15127) | **Basic** | 4 | 0.04 | 0.16 |
+| 10 | Q7, Q8 | **2N7002** (backlight, dome) | [C8545](https://jlcpcb.com/partdetail/9040-2N7002/C8545) | **Basic** | 2 | 0.013 | 0.03 |
+| 11 | D1 | Schottky diode for VBUS, SS14 or B5819W | [search](https://www.lcsc.com/search?q=SS14) | 🔶 Basic to confirm | 1 | 0.03 | 0.03 |
+| 12 | LEDs | 0603: blue ×2, red ×3, yellow ×2, green ×3 | JLC basic | **Basic** | 10 | 0.005 | 0.05 |
+| 13 | — | Passives: ≈ 50 R/C, including 4 × 22 µF 0805 | JLC basic | **Basic** | lot | — | 0.25 |
+| | | | | | **Per unit** | | **≈ 6.60** |
 
-## B. Cover board — passive, single-sided SMD (inner face)
+**Removed since rev B:**
 
-| # | Ref | Part / MPN | Link | Qty | Unit $ | Ext $ | Notes |
-|---|---|---|---|---|---|---|---|
-| 22 | SW10–SW23 | **TS-1187A-B-A-B** | [C318884](https://www.lcsc.com/product-detail/C318884.html) | 14 | 0.03 | 0.42 | 0–9, 2 white, 2 dark |
-| 23 | J5 | JST **SM10B-SRSS-TB** | [search](https://www.lcsc.com/search?q=SM10B-SRSS-TB) | 1 | 0.15 | 0.15 | |
-| 24 | D10 | 0603 yellow LED | JLC basic | 1 | 0.01 | 0.01 | Inner yellow light |
-| 25 | D11 | 1206 **reverse-mount** yellow LED, e.g. Kingbright APTR3216SYCK | [search](https://www.lcsc.com/search?q=reverse%20mount%20LED%201206%20yellow) | 1 | 0.15 | 0.15 | Exterior dot, shines through a PCB hole |
-| 26 | — | 2 LED resistors | JLC basic | 2 | 0.01 | 0.02 | |
-| | | | | | **Subtotal B** | **0.75** | |
-
-## C. Amazon
-
-| # | Item | Spec | Qty | Unit $ | Ext $ |
-|---|---|---|---|---|---|
-| 27 | AA alkaline batteries | 8-pack, any brand ([search](https://www.amazon.com/s?k=AA+alkaline+batteries+8+pack)) | 1 | 5.50 | 5.50 |
-| 28 | microSD card | 4–16 GB, A1 ([search](https://www.amazon.com/s?k=16GB+microSD+A1)) | 1 | 5.50 | 5.50 |
-| | | | | **Subtotal C** | **11.00** |
-
-## D. AliExpress
-
-| # | Item | Spec | Qty | Unit $ | Ext $ | Notes |
-|---|---|---|---|---|---|---|
-| 29 | **2.8″ IPS TFT bare panel** | 240 × 320, **ST7789V**, 4-wire SPI, FPC tail (typically 18-pin), parallel LED backlight ([search](https://www.aliexpress.us/w/wholesale-2.8-inch-IPS-ST7789-240x320-SPI-18pin.html)) | 1 | 5.00 | 5.00 | 🔶 Stage 2 locks one exact listing with a datasheet. Candidate on LCSC: [C5329584](https://www.lcsc.com/product-detail/C5329584.html) (verify 2.8″) |
-| 30 | Pre-crimped harness leads | **JST-SH 1.0 mm**, loose pre-crimped silicone leads, 150–200 mm, + 2 × 10-pin housings ([search](https://www.aliexpress.us/w/wholesale-JST-SH-1.0-pre-crimped-wire.html)) | 1 pk | 2.50 | 2.50 | Contacts pass through the 4.57 mm tube bore; housings are clicked on afterwards |
-| 31 | Dome lens | 25–30 mm clear acrylic hemisphere ([search](https://www.aliexpress.us/w/wholesale-25mm-clear-acrylic-dome.html)) | 1 pk | 1.80 | 1.80 | Optional; the printed translucent lens works without it |
-| | | | | **Subtotal D** | **9.30** | |
-
-## E. McMaster-Carr
-
-| # | Item | P/N | Qty | Unit $ (est.) | Ext $ | Notes |
-|---|---|---|---|---|---|---|
-| 32 | 304 stainless seamless tube, 1/4″ OD × 0.035″ wall (0.18″ ID), 1 ft | [9773T13](https://www.mcmaster.com/9773T13/) (verify) | 1 | 9.00 | 9.00 | Cut to 104 mm |
-| 33 | Neodymium disc magnet, **1/4″ OD × 1/8″, N42+, magnetized through thickness** | [5862K series](https://www.mcmaster.com/products/magnets/grade~n45) (pick the through-thickness row; 5862K203 is through-*diameter*, so avoid it) | 3 | 1.50 | 4.50 | Latch pair + Hall sense magnet. Thin enough for the 7.5 mm cover |
-| 34 | Thread-forming screws for plastic, 18-8 stainless, **M2.5 × 7 mm**, pan head | [99461A654](https://www.mcmaster.com/product/99461A654/) | 1 pk | 8.00 | 8.00 | Driven straight into printed bosses. No inserts |
-| | | | | | **Subtotal E** | **21.50** | |
-
----
-
-## JLC PCB + PCBA estimate (outside the $100, but kept tight)
-
-This assumes **one panelized 2-layer order** (mainboard + cover in one panel), Economic PCBA, and **2 assembled panels** (JLC's minimum).
-
-| Line | Estimate | How it's kept low |
-|---|---|---|
-| PCB fabrication, 2-layer 1.6 mm, ≈ 180 × 132 mm panel, 5 pcs | ≈ $10–20 | 2-layer is enough now that the camera's DVP bus is gone |
-| PCBA setup + stencil | ≈ $10 | Paid **once** because both boards share one panel |
-| Extended-part loading, about 10 parts × $3 | ≈ $30 | Shared MPNs for both converters, all 23 switches and both JST connectors; everything else is a basic part |
-| Components for the 2nd unit | ≈ $17.60 | You get a spare set of boards |
-| Battery holder (global sourcing + THT soldering) | ≈ $5–10 | Or skip it and solder 2 pins yourself |
-| Shipping | ≈ $15–25 | |
-| **Rough total** | **≈ $90–115 for 2 complete board sets** | A firm quote comes after Stage 2 BOM/CPL export |
-
-Filament is excluded: Pokédex red, matte black, light grey (bezel), silver silk, and translucent blue/red/yellow/green.
-
-## Budget levers (if needed)
-
-| Lever | Saves |
+| Part | Reason |
 |---|---|
-| Use AA cells and a microSD card you already own | $11.00 |
-| Skip the acrylic dome (printed lens only) | $1.80 |
-| Drop the exterior dot LED (D11) | $0.15 + one $3 loading fee |
-| Solder the battery holder yourself | ≈ $5–10 PCBA |
+| TPS63060 ×2 | Replaced by one buck |
+| MAX98357A | MOSFET H-bridge instead |
+| TCA8418 | Direct GPIO matrix |
+| DRV5032 | Lid switch instead |
+| microSD socket | Content moved into flash |
+| JST-SH | FFC through the hinge instead |
+| N16R8 module | N16 (no PSRAM) instead |
 
-## Upgrade options (not in the total)
+Every one of these was Extended.
 
-| Option | Adds | Notes |
+## 3. AliExpress (one cart; sources are listing snapshots)
+
+| # | Item | Spec | Est. $ | Source |
+|---|---|---|---|---|
+| 14 | 2.8″ IPS bare panel | 240 × 320, **ST7789V**, 4-wire SPI, **18-pin 0.5 mm FPC**, backlight Vf ≤ 3.1 V | 4.60 | [listing](https://www.aliexpress.com/item/1005002073938563.html) 🔶 confirm pitch and Vf from the seller's drawing |
+| 15 | FFC hinge cable | 0.5 mm, 18-pin, 150 mm, **Type A** (same-side contacts), 10-pack | 1.00 | [listing](https://www.aliexpress.us/item/3256802138445123.html) |
+| 16 | 4 × AA holder | 1 × 4 side-by-side, **PH-2.0 plug** (fallback: bare leads + 2 solder joints) | 1.50 | [listing](https://www.aliexpress.us/item/3256803812810146.html) 🔶 |
+| 17 | Speaker | 8 Ω 1 W, ≤ 20 mm round, **PH-2.0 plug** | 1.20 | [listing](https://www.aliexpress.us/item/3256806804821675.html) |
+| 18 | Magnets | N52 disc 6 × 2 mm (2 used; smallest pack found was 30 pcs) | 5.06 | [listing](https://www.aliexpress.us/item/3256809490870867.html) |
+| 19 | Hinge axle | 304 stainless tube, 6 mm OD, 250 mm | 1.10 | [listing](https://www.aliexpress.us/item/3256804035301480.html) |
+| — | Shipping / import duty contingency | | 3.00 | |
+| | **Subtotal** | | **17.46** | |
+
+## 4. Amazon
+
+| # | Item | Est. $ |
 |---|---|---|
-| 0.96″ 128 × 64 SSD1306 OLED behind the green window | ≈ $2 + one SMD header | Live status line |
-| Real display in the cover's black panel (2.42″ SSD1309 I²C) | ≈ $9 + 3 harness wires | Shows the keypad entry / stats |
+| 20 | AA alkaline batteries, 8-pack ([search](https://www.amazon.com/s?k=AA+alkaline+batteries+8+pack)) | 5.50 |
+
+## 5. Totals and coupon plan
+
+| Line | $ |
+|---|---|
+| JLCPCB, before coupons | 98.24 |
+| AliExpress | 17.46 |
+| Amazon | 5.50 |
+| **List total** | **≈ 121.20** |
+| Order the PCBs in the JLCONE app ($2 + $2 instead of $4 + $4), including duty on the difference | −5.40 |
+| JLC new-user SMT coupon ($10) | −10.00 to −13.50 (the higher figure applies if duty is computed after coupons, which is unconfirmed) |
+| JLC new-user PCB coupon ($6; it can only offset the ≈ $4 PCB cost) | −4.00 to −5.40 |
+| **Estimated total** | **≈ $96.85 – $101.80** + state sales tax |
+
+> ❓ **Your coupon screenshots never arrived.** Please re-attach them. Two things depend on them:
+> - JLCPCB allows **one coupon per order batch**, so which coupon goes where matters.
+> - Monthly $9 SMT coupons can also be stacked across the two designs if you check them out as **separate batches**.
+
+## 6. Further budget levers (in order of preference)
+
+| Lever | Saves (incl. duty) | Trade-off |
+|---|---|---|
+| Use AA cells you own | 5.50 | — |
+| Buy a cheaper magnet pack, or reuse two salvaged 6 mm magnets | ≈ 3–5 | — |
+| Ship to a no-sales-tax state | 0–10 % | — |
+| Drop the PH connectors and solder 4 wires (battery + speaker) | 4.55 | Adds 4 solder joints |
+| Program through 4 pogo pads in the battery bay instead of USB-C | ≈ 4.30 less a ≈ $3 pogo adapter | Less convenient |
+| Make the cover keys conductive-rubber pads on a bare PCB (no cover PCBA order) | ≈ 17 | Needs ENIG, a pressure-clamped FFC, and loses the cover LED. Not recommended |
+
+## 7. Not counted
+
+- Filament (Bambu): Pokédex red, matte black, light grey, silver silk, and translucent blue / red / yellow / green.
+- US state sales tax.
+- A USB-C data cable (assumed on hand).
