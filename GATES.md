@@ -28,3 +28,15 @@ Details in `hardware/PART_SELECTION.md`.
 | ZIF / FFC | (autonomous) **ZX-0.5FPC-2H-HFJ16P (C19191130)**: 16P 0.5 mm **double-sided-contact** flip-top ZIF for J2/J3/J4, so the FPC/FFC contact side can't be wrong. Hinge spares 13–14 grounded |
 | USB-C | (autonomous) **TYPE-C-31-M-12 (C165948)** replaces USB-TYPE-C-019: the old part's symbol pins didn't match its footprint pads (ERC PIN2PAD) |
 | Display TE | (autonomous) Panel TE → GPIO48 (was a spare test pad), for tear-free LVGL flushes |
+
+## Status at usage-limit stop (2026-11-30)
+
+| Stage | State |
+|---|---|
+| 2 PCBs | Schematics ERC 0, netlist check PASS. Cover board routed: DRC 0, ratlines 0. **Mainboard routing still in progress** (`hardware/tools/router.py mainboard`, log in `hardware/routing/mainboard_router.log`); then import with `pcb_import_routes_mainboard.js`, DRC, Gerber/BOM/CPL export, BOM.md re-price |
+| 3 Enclosure | build123d model + checks PASS (`mechanical/CHECKS.md`). FeatureScript generated (`mechanical/featurescript/pokedex.fs`), **not pushed**: needs your Onshape document URL. API calls used: 2 |
+| 4 Print | 44 STLs + `print/PRINT_SETTINGS.md` (D3 ready for review) |
+| 5 Firmware | `pio run` SUCCESS (0 project warnings), host tests 108/108. `arduino-cli compile` not run (not installed) |
+| 7 Manual | Not written yet |
+
+Open questions: (1) Onshape document URL for the FeatureScript push; (2) confirm TTH028BVS-01 FPC pitch 0.5 mm and pin-1 side; (3) D2 board review once the mainboard is routed; (4) OK to install arduino-cli.
