@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Revision** | **B** (for review, before PCB layout) |
+| **Revision** | **C** (for review, before PCB layout) |
 | **Date** | 2026-11-30 |
 | **Scope** | System architecture, power, pin-out, mechanical envelope, UI and state machine |
 | **Companion docs** | [`BOM.md`](BOM.md) rev B. Next: `PCB_DIMENSIONS.json` (Stage 2), `firmware/` (Stage 5), `ASSEMBLY_MANUAL.md` (Stage 7) |
@@ -13,7 +13,7 @@
 
 | Change | Reason |
 |---|---|
-| Removed the camera, AI-scan feature and API key | No recurring API cost. Removes the OV2640, 2 LDOs and the FPC. The device is fully offline; Wi-Fi is optional, off by default |
+| Removed the camera, AI-scan feature and API key | No recurring API cost. Removes the OV2640, 2 LDOs and the FPC. The device is fully offline |
 | Removed the power switch | The lid acts as the power switch (§2.4). The anime prop has no switch either |
 | Cover is now a thin **passive** board, 7.5 mm thick | It holds only switches and LEDs. The single TCA8418 on the mainboard scans all 22 keys. Removed the TCA9555 |
 | Screen is now **2.8″ IPS, 320 × 240, 4:3**, bare panel on a ZIF connector | Matches the anime screen's proportions. Thinner, and needs no soldering |
@@ -23,6 +23,7 @@
 | Heat-set inserts replaced by **thread-forming screws** and snap fits | Fewer assembly steps |
 | Green window is a backlit status window | Removes a module and connector; the 0.96″ OLED becomes an option |
 | Body proportions re-traced from the two anime reference images | Anime accuracy |
+| **Rev C: Wi-Fi/BLE removed entirely.** The radio is never initialised (no Wi-Fi/BT libraries linked), and web sync and OTA are dropped. Updates go over USB-C | Simpler firmware, lower power, no network attack surface |
 
 ---
 
@@ -136,7 +137,7 @@ The divider draws about 4.4 µA. Battery percentage comes from the same alkaline
 
 ### 2.6 Power budget
 
-The ESP32 runs at 160 MHz with Wi-Fi off. $P_{in}=\frac{P_{3V3}+P_{5V}}{\eta}$ with $\eta\approx0.88$. Battery current is quoted at $V_{BAT}=4.8$ V.
+The ESP32 runs at 160 MHz; the radio is never powered. $P_{in}=\frac{P_{3V3}+P_{5V}}{\eta}$ with $\eta\approx0.88$. Battery current is quoted at $V_{BAT}=4.8$ V.
 
 | Load (rail) | Browse (mA) | Voice / cry (mA) |
 |---|---|---|
@@ -401,7 +402,7 @@ Sprites are 96 px, drawn at 1× in the grid and 2× (192 px) on the entry screen
 
 **SEARCH** (DARK_2): T9 multi-tap name search on the cover keypad (2 = ABC …) with a live filtered list.
 
-**MENU** (small red button): Type filter · Gen filter (keypad 1–9) · Sort (No./Name/Height/Weight/BST) · Registered only · Random · Sound / volume · Brightness · Sleep timeout · Battery · About. Optional Wi-Fi items appear only if Wi-Fi is enabled (§7.5).
+**MENU** (small red button): Type filter · Gen filter (keypad 1–9) · Sort (No./Name/Height/Weight/BST) · Registered only · Random · Sound / volume · Brightness · Sleep timeout · Battery · About.
 
 ### 6.4 Control map
 
@@ -492,14 +493,15 @@ The audio task computes an RMS value for each 512-sample block and drives:
 | Cover yellow LED | Lights while the keypad buffer is non-empty; blinks on an invalid number |
 | Exterior dot | Optional 5 ms heartbeat every 4 s while asleep (ULP core; < 1 µA average) |
 
-### 7.5 Wi-Fi (optional, off by default)
+### 7.5 No radio
 
-Wi-Fi is used only for two optional features:
+The Wi-Fi and Bluetooth stacks are excluded from the build (`CONFIG_ESP_WIFI_ENABLED=n`, `CONFIG_BT_ENABLED=n`), and the RF block is never powered.
 
-- **Registered-list sync** with the web app (❓ needs the web app's backend details).
-- **OTA firmware updates.**
-
-Neither involves a paid API.
+| Task | How |
+|---|---|
+| Firmware updates | USB-C: `pio run -t upload`, or the browser-based ESP Web Tools |
+| Content updates | Rebuild the microSD card on your PC |
+| Registered list | Stays on the device in NVS. 🔶 Optional: export/import it as a file on the SD card |
 
 ---
 
@@ -513,14 +515,13 @@ Neither involves a paid API.
 | RANDOM | Hold A |
 | SOUND ON/OFF | MENU / hold small red button |
 | Type chips, "B INDEX · A RANDOM" hint bar | Same |
-| Sign in / votes | ❓ Optional Wi-Fi sync |
+| Sign in / votes | Not supported (no network). Registered list stays on the device |
 
 ---
 
 ## 9. Open items
 
-1. ❓ **Web-app sync** of Registered/votes: do you want it? If so, I need the app's backend (for example, its Firebase project config).
-2. 🔶 **Display panel.** Stage 2 will lock one specific 2.8″ IPS ST7789 18-pin FPC panel, with a datasheet, so the ZIF pin-out matches. Candidate: [LCSC C5329584](https://www.lcsc.com/product-detail/C5329584.html), but its listing conflicts on 2.4″ vs 2.8″, so it needs verifying.
-3. 🔶 **Battery holder.** Keystone 2477 is on Digi-Key; JLC global sourcing is to be confirmed. Fallback: you solder 2 pins.
-4. 🔶 **Cover's black screen.** Decorative by default. A real display would need 3 more harness wires and about $9.
-5. **Stages 2–4 tooling.** The EasyEDA Pro, Onshape and Bambu Lab MCP servers are not connected in this session.
+1. 🔶 **Display panel.** Stage 2 will lock one specific 2.8″ IPS ST7789 18-pin FPC panel, with a datasheet, so the ZIF pin-out matches. Candidate: [LCSC C5329584](https://www.lcsc.com/product-detail/C5329584.html), but its listing conflicts on 2.4″ vs 2.8″, so it needs verifying.
+2. 🔶 **Battery holder.** Keystone 2477 is on Digi-Key; JLC global sourcing is to be confirmed. Fallback: you solder 2 pins.
+3. 🔶 **Cover's black screen.** Decorative by default. A real display would need 3 more harness wires and about $9.
+4. **Stages 2–4 tooling.** The EasyEDA Pro, Onshape and Bambu Lab MCP servers are not connected in this session.
