@@ -1,0 +1,1916 @@
+{
+ "rev": "C.2",
+ "units": "mm",
+ "frames": {
+  "main": "main-body front face: origin bottom-left, X right, Y up, Z toward the user; Z=0 at mainboard top copper",
+  "cover": "cover open: X=0 at the hinge edge, Y=0 at the cover bottom; Z=0 at cover-board top copper"
+ },
+ "envelope": {
+  "main_body": {
+   "w": 100,
+   "h": 136,
+   "d": 27.0,
+   "top_band_y": [
+    112,
+    136
+   ]
+  },
+  "cover": {
+   "w": 88,
+   "h": 104,
+   "d": 7.5,
+   "hinge_chamfer": 16
+  },
+  "hinge": {
+   "axis_x": 106,
+   "y": [
+    4,
+    108
+   ],
+   "barrel_d": 12,
+   "tube_od": 6.0
+  },
+  "z_stack_main": {
+   "front_plate": 1.6,
+   "tft": 2.4,
+   "spacer": 3.5,
+   "pcb": 1.6,
+   "aa_holder": 16.0,
+   "rear_shell": 1.6,
+   "note": "spacer raised 2.5 -> 3.5 mm: the ESP32 module (3.1 mm) sits under the TFT"
+  },
+  "z_stack_cover": {
+   "inner_plate": 1.5,
+   "caps": 0.8,
+   "switch": 1.5,
+   "pcb": 1.6,
+   "gap": 0.4,
+   "outer_shell": 1.6
+  }
+ },
+ "mainboard": {
+  "outline": [
+   [
+    3,
+    10
+   ],
+   [
+    97,
+    10
+   ],
+   [
+    97,
+    110
+   ],
+   [
+    3,
+    110
+   ]
+  ],
+  "thickness": 1.6,
+  "smd_side": "top (faces the user)",
+  "holes_npth": [
+   {
+    "x": 6,
+    "y": 13,
+    "d": 2.2,
+    "use": "align"
+   },
+   {
+    "x": 95,
+    "y": 55,
+    "d": 2.2,
+    "use": "align"
+   },
+   {
+    "x": 33,
+    "y": 108.5,
+    "d": 2.2,
+    "use": "align"
+   },
+   {
+    "x": 27,
+    "y": 41.3,
+    "d": 3.0,
+    "use": "strain_relief_bat"
+   },
+   {
+    "x": 62.5,
+    "y": 51,
+    "d": 2.5,
+    "use": "strain_relief_spk"
+   }
+  ],
+  "components": [
+   {
+    "ref": "U1",
+    "kind": "mcu",
+    "x": 31,
+    "y": 76,
+    "rot": 0,
+    "bbox": [
+     21.5,
+     66.36,
+     40.5,
+     92.52
+    ],
+    "height": 3.1
+   },
+   {
+    "ref": "C6",
+    "kind": "part",
+    "x": 19.5,
+    "y": 85.5,
+    "rot": 90,
+    "bbox": [
+     18.66,
+     83.98,
+     20.34,
+     87.02
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "C7",
+    "kind": "part",
+    "x": 19.5,
+    "y": 82.3,
+    "rot": 90,
+    "bbox": [
+     18.66,
+     80.78,
+     20.34,
+     83.82
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "R7",
+    "kind": "part",
+    "x": 19.5,
+    "y": 79.1,
+    "rot": 90,
+    "bbox": [
+     18.76,
+     77.64,
+     20.24,
+     80.56
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "C8",
+    "kind": "part",
+    "x": 19.5,
+    "y": 75.9,
+    "rot": 90,
+    "bbox": [
+     18.66,
+     74.38,
+     20.34,
+     77.42
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "R8",
+    "kind": "part",
+    "x": 41.5,
+    "y": 64,
+    "rot": 90,
+    "bbox": [
+     40.76,
+     62.54,
+     42.24,
+     65.46
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "SW10",
+    "kind": "switch",
+    "x": 8,
+    "y": 60,
+    "rot": 0,
+    "bbox": [
+     4.5,
+     57.32,
+     11.5,
+     62.68
+    ],
+    "height": 1.5,
+    "label": "0",
+    "actuator": {
+     "dia": 2.0,
+     "travel": 0.25,
+     "height": 1.5
+    }
+   },
+   {
+    "ref": "J5",
+    "kind": "tht_pads",
+    "x": 8,
+    "y": 76,
+    "rot": 90,
+    "bbox": [
+     6.57,
+     68.27,
+     9.43,
+     83.78
+    ],
+    "height": 1.5,
+    "pitch": 2.54,
+    "hole": 1.1,
+    "function": "DEBUG"
+   },
+   {
+    "ref": "J1",
+    "kind": "usb_c",
+    "x": 7.6,
+    "y": 92,
+    "rot": 270,
+    "bbox": [
+     2.38,
+     87.07,
+     10.73,
+     96.93
+    ],
+    "height": 3.26
+   },
+   {
+    "ref": "R5",
+    "kind": "part",
+    "x": 12.5,
+    "y": 97.5,
+    "rot": 90,
+    "bbox": [
+     11.76,
+     96.04,
+     13.24,
+     98.96
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "R6",
+    "kind": "part",
+    "x": 12.5,
+    "y": 86.5,
+    "rot": 90,
+    "bbox": [
+     11.76,
+     85.04,
+     13.24,
+     87.96
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "D1",
+    "kind": "part",
+    "x": 16.5,
+    "y": 92,
+    "rot": 90,
+    "bbox": [
+     15.07,
+     89.28,
+     17.93,
+     94.73
+    ],
+    "height": 2.3
+   },
+   {
+    "ref": "C5",
+    "kind": "part",
+    "x": 16.5,
+    "y": 87.5,
+    "rot": 90,
+    "bbox": [
+     15.66,
+     85.98,
+     17.34,
+     89.02
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "J6",
+    "kind": "tht_pads",
+    "x": 27,
+    "y": 45,
+    "rot": 0,
+    "bbox": [
+     24.36,
+     43.63,
+     29.64,
+     46.37
+    ],
+    "height": 1.5,
+    "pitch": 2.54,
+    "hole": 1.1,
+    "function": "BAT"
+   },
+   {
+    "ref": "Q1",
+    "kind": "part",
+    "x": 33,
+    "y": 47.5,
+    "rot": 0,
+    "bbox": [
+     31.35,
+     45.87,
+     35.05,
+     49.13
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "R3",
+    "kind": "part",
+    "x": 33,
+    "y": 51.5,
+    "rot": 0,
+    "bbox": [
+     31.54,
+     50.76,
+     34.46,
+     52.24
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "R4",
+    "kind": "part",
+    "x": 36.5,
+    "y": 51.5,
+    "rot": 0,
+    "bbox": [
+     35.04,
+     50.76,
+     37.96,
+     52.24
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "C1",
+    "kind": "part",
+    "x": 46.5,
+    "y": 64.5,
+    "rot": 90,
+    "bbox": [
+     45.52,
+     62.46,
+     47.48,
+     66.54
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "C2",
+    "kind": "part",
+    "x": 46.5,
+    "y": 59.5,
+    "rot": 90,
+    "bbox": [
+     45.52,
+     57.46,
+     47.48,
+     61.54
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "U2",
+    "kind": "part",
+    "x": 51,
+    "y": 62,
+    "rot": 0,
+    "bbox": [
+     49.65,
+     60.85,
+     52.27,
+     63.07
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "L1",
+    "kind": "part",
+    "x": 56.5,
+    "y": 62,
+    "rot": 0,
+    "bbox": [
+     53.95,
+     59.62,
+     59.05,
+     64.38
+    ],
+    "height": 2.0
+   },
+   {
+    "ref": "C3",
+    "kind": "part",
+    "x": 61.5,
+    "y": 64.5,
+    "rot": 90,
+    "bbox": [
+     60.52,
+     62.46,
+     62.48,
+     66.54
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "C4",
+    "kind": "part",
+    "x": 61.5,
+    "y": 59.5,
+    "rot": 90,
+    "bbox": [
+     60.52,
+     57.46,
+     62.48,
+     61.54
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "R1",
+    "kind": "part",
+    "x": 51,
+    "y": 65.5,
+    "rot": 0,
+    "bbox": [
+     49.54,
+     64.76,
+     52.46,
+     66.24
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "R2",
+    "kind": "part",
+    "x": 51,
+    "y": 58.5,
+    "rot": 0,
+    "bbox": [
+     49.54,
+     57.76,
+     52.46,
+     59.24
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "R9",
+    "kind": "part",
+    "x": 44,
+    "y": 71.5,
+    "rot": 90,
+    "bbox": [
+     43.26,
+     70.04,
+     44.74,
+     72.96
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "R10",
+    "kind": "part",
+    "x": 44,
+    "y": 74.7,
+    "rot": 90,
+    "bbox": [
+     43.26,
+     73.24,
+     44.74,
+     76.16
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "C9",
+    "kind": "part",
+    "x": 44,
+    "y": 77.9,
+    "rot": 90,
+    "bbox": [
+     43.16,
+     76.38,
+     44.84,
+     79.42
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "J2",
+    "kind": "zif",
+    "x": 76,
+    "y": 78,
+    "rot": 270,
+    "bbox": [
+     72.19,
+     71.8,
+     78.45,
+     84.2
+    ],
+    "height": 2.0,
+    "cable_from": "+X"
+   },
+   {
+    "ref": "Q2",
+    "kind": "part",
+    "x": 69.5,
+    "y": 70,
+    "rot": 0,
+    "bbox": [
+     67.85,
+     68.37,
+     71.55,
+     71.63
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "R11",
+    "kind": "part",
+    "x": 69.5,
+    "y": 73.5,
+    "rot": 0,
+    "bbox": [
+     68.04,
+     72.76,
+     70.96,
+     74.24
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "C10",
+    "kind": "part",
+    "x": 69.5,
+    "y": 86,
+    "rot": 90,
+    "bbox": [
+     68.66,
+     84.48,
+     70.34,
+     87.52
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "C11",
+    "kind": "part",
+    "x": 72,
+    "y": 86,
+    "rot": 90,
+    "bbox": [
+     71.16,
+     84.48,
+     72.84,
+     87.52
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "R12",
+    "kind": "part",
+    "x": 68,
+    "y": 82,
+    "rot": 90,
+    "bbox": [
+     67.26,
+     80.54,
+     68.74,
+     83.46
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "Q7",
+    "kind": "part",
+    "x": 68,
+    "y": 77,
+    "rot": 0,
+    "bbox": [
+     66.5,
+     75.4,
+     69.66,
+     78.6
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "R13",
+    "kind": "part",
+    "x": 64.5,
+    "y": 77,
+    "rot": 90,
+    "bbox": [
+     63.76,
+     75.54,
+     65.24,
+     78.46
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "J3",
+    "kind": "zif",
+    "x": 92,
+    "y": 70,
+    "rot": 270,
+    "bbox": [
+     88.19,
+     63.8,
+     94.45,
+     76.2
+    ],
+    "height": 2.0,
+    "cable_from": "+X"
+   },
+   {
+    "ref": "Q5",
+    "kind": "part",
+    "x": 48,
+    "y": 47.5,
+    "rot": 0,
+    "bbox": [
+     46.35,
+     45.87,
+     50.05,
+     49.13
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "Q3",
+    "kind": "part",
+    "x": 48,
+    "y": 43.5,
+    "rot": 0,
+    "bbox": [
+     46.5,
+     41.9,
+     49.66,
+     45.1
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "Q6",
+    "kind": "part",
+    "x": 55,
+    "y": 47.5,
+    "rot": 0,
+    "bbox": [
+     53.35,
+     45.87,
+     57.05,
+     49.13
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "Q4",
+    "kind": "part",
+    "x": 55,
+    "y": 43.5,
+    "rot": 0,
+    "bbox": [
+     53.5,
+     41.9,
+     56.66,
+     45.1
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "R14",
+    "kind": "part",
+    "x": 44.5,
+    "y": 49.5,
+    "rot": 90,
+    "bbox": [
+     43.76,
+     48.04,
+     45.24,
+     50.96
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "R15",
+    "kind": "part",
+    "x": 44.5,
+    "y": 42,
+    "rot": 90,
+    "bbox": [
+     43.76,
+     40.54,
+     45.24,
+     43.46
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "R16",
+    "kind": "part",
+    "x": 58.5,
+    "y": 49.5,
+    "rot": 90,
+    "bbox": [
+     57.76,
+     48.04,
+     59.24,
+     50.96
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "R17",
+    "kind": "part",
+    "x": 58.5,
+    "y": 42,
+    "rot": 90,
+    "bbox": [
+     57.76,
+     40.54,
+     59.24,
+     43.46
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "C12",
+    "kind": "part",
+    "x": 51.5,
+    "y": 51,
+    "rot": 0,
+    "bbox": [
+     49.46,
+     50.02,
+     53.54,
+     51.98
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "J7",
+    "kind": "tht_pads",
+    "x": 62.5,
+    "y": 47,
+    "rot": 0,
+    "bbox": [
+     59.86,
+     45.63,
+     65.14,
+     48.37
+    ],
+    "height": 1.5,
+    "pitch": 2.54,
+    "hole": 1.1,
+    "function": "SPK"
+   },
+   {
+    "ref": "D2",
+    "kind": "led",
+    "x": 17,
+    "y": 108.3,
+    "rot": 0,
+    "bbox": [
+     15.44,
+     107.48,
+     18.47,
+     109.13
+    ],
+    "height": 0.8,
+    "color": "white"
+   },
+   {
+    "ref": "D3",
+    "kind": "led",
+    "x": 23,
+    "y": 108.3,
+    "rot": 0,
+    "bbox": [
+     21.44,
+     107.48,
+     24.47,
+     109.13
+    ],
+    "height": 0.8,
+    "color": "white"
+   },
+   {
+    "ref": "R18",
+    "kind": "part",
+    "x": 17,
+    "y": 106,
+    "rot": 0,
+    "bbox": [
+     15.54,
+     105.26,
+     18.46,
+     106.74
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "R19",
+    "kind": "part",
+    "x": 23,
+    "y": 106,
+    "rot": 0,
+    "bbox": [
+     21.54,
+     105.26,
+     24.46,
+     106.74
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "Q8",
+    "kind": "part",
+    "x": 28,
+    "y": 106.5,
+    "rot": 0,
+    "bbox": [
+     26.5,
+     104.9,
+     29.66,
+     108.1
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "R20",
+    "kind": "part",
+    "x": 28,
+    "y": 103.6,
+    "rot": 0,
+    "bbox": [
+     26.54,
+     102.86,
+     29.46,
+     104.34
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "D4",
+    "kind": "led",
+    "x": 42,
+    "y": 108.3,
+    "rot": 0,
+    "bbox": [
+     40.17,
+     107.47,
+     43.6,
+     109.13
+    ],
+    "height": 0.8,
+    "color": "red"
+   },
+   {
+    "ref": "D5",
+    "kind": "led",
+    "x": 50,
+    "y": 108.3,
+    "rot": 0,
+    "bbox": [
+     47.65,
+     107.13,
+     52.12,
+     109.44
+    ],
+    "height": 0.8,
+    "color": "yellow"
+   },
+   {
+    "ref": "D6",
+    "kind": "led",
+    "x": 58,
+    "y": 108.3,
+    "rot": 0,
+    "bbox": [
+     55.65,
+     107.13,
+     60.12,
+     109.44
+    ],
+    "height": 0.8,
+    "color": "green"
+   },
+   {
+    "ref": "R21",
+    "kind": "part",
+    "x": 42,
+    "y": 106.1,
+    "rot": 0,
+    "bbox": [
+     40.54,
+     105.36,
+     43.46,
+     106.84
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "R22",
+    "kind": "part",
+    "x": 50,
+    "y": 106.1,
+    "rot": 0,
+    "bbox": [
+     48.54,
+     105.36,
+     51.46,
+     106.84
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "R23",
+    "kind": "part",
+    "x": 58,
+    "y": 106.1,
+    "rot": 0,
+    "bbox": [
+     56.54,
+     105.36,
+     59.46,
+     106.84
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "D7",
+    "kind": "led",
+    "x": 42,
+    "y": 104.3,
+    "rot": 0,
+    "bbox": [
+     40.17,
+     103.47,
+     43.6,
+     105.13
+    ],
+    "height": 0.8,
+    "color": "red"
+   },
+   {
+    "ref": "D8",
+    "kind": "led",
+    "x": 54,
+    "y": 104.3,
+    "rot": 0,
+    "bbox": [
+     52.17,
+     103.47,
+     55.6,
+     105.13
+    ],
+    "height": 0.8,
+    "color": "red"
+   },
+   {
+    "ref": "R24",
+    "kind": "part",
+    "x": 37,
+    "y": 104.3,
+    "rot": 0,
+    "bbox": [
+     35.54,
+     103.56,
+     38.46,
+     105.04
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "R25",
+    "kind": "part",
+    "x": 63,
+    "y": 104.3,
+    "rot": 0,
+    "bbox": [
+     61.54,
+     103.56,
+     64.46,
+     105.04
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "D9",
+    "kind": "led",
+    "x": 42,
+    "y": 19,
+    "rot": 0,
+    "bbox": [
+     39.65,
+     17.83,
+     44.12,
+     20.14
+    ],
+    "height": 0.8,
+    "color": "green"
+   },
+   {
+    "ref": "D10",
+    "kind": "led",
+    "x": 54,
+    "y": 19,
+    "rot": 0,
+    "bbox": [
+     51.65,
+     17.83,
+     56.12,
+     20.14
+    ],
+    "height": 0.8,
+    "color": "green"
+   },
+   {
+    "ref": "R26",
+    "kind": "part",
+    "x": 42,
+    "y": 16.2,
+    "rot": 0,
+    "bbox": [
+     40.54,
+     15.46,
+     43.46,
+     16.94
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "R27",
+    "kind": "part",
+    "x": 54,
+    "y": 16.2,
+    "rot": 0,
+    "bbox": [
+     52.54,
+     15.46,
+     55.46,
+     16.94
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "SW1",
+    "kind": "switch",
+    "x": 82,
+    "y": 29.5,
+    "rot": 0,
+    "bbox": [
+     78.5,
+     26.82,
+     85.5,
+     32.18
+    ],
+    "height": 1.5,
+    "label": "1",
+    "actuator": {
+     "dia": 2.0,
+     "travel": 0.25,
+     "height": 1.5
+    }
+   },
+   {
+    "ref": "SW2",
+    "kind": "switch",
+    "x": 82,
+    "y": 14.5,
+    "rot": 0,
+    "bbox": [
+     78.5,
+     11.82,
+     85.5,
+     17.18
+    ],
+    "height": 1.5,
+    "label": "2",
+    "actuator": {
+     "dia": 2.0,
+     "travel": 0.25,
+     "height": 1.5
+    }
+   },
+   {
+    "ref": "SW3",
+    "kind": "switch",
+    "x": 74.5,
+    "y": 22,
+    "rot": 0,
+    "bbox": [
+     71.0,
+     19.32,
+     78.0,
+     24.68
+    ],
+    "height": 1.5,
+    "label": "3",
+    "actuator": {
+     "dia": 2.0,
+     "travel": 0.25,
+     "height": 1.5
+    }
+   },
+   {
+    "ref": "SW4",
+    "kind": "switch",
+    "x": 89.5,
+    "y": 22,
+    "rot": 0,
+    "bbox": [
+     86.0,
+     19.32,
+     93.0,
+     24.68
+    ],
+    "height": 1.5,
+    "label": "4",
+    "actuator": {
+     "dia": 2.0,
+     "travel": 0.25,
+     "height": 1.5
+    }
+   },
+   {
+    "ref": "SW5",
+    "kind": "switch",
+    "x": 16,
+    "y": 26,
+    "rot": 0,
+    "bbox": [
+     12.5,
+     23.32,
+     19.5,
+     28.68
+    ],
+    "height": 1.5,
+    "label": "5",
+    "actuator": {
+     "dia": 2.0,
+     "travel": 0.25,
+     "height": 1.5
+    }
+   },
+   {
+    "ref": "SW6",
+    "kind": "switch",
+    "x": 38,
+    "y": 36,
+    "rot": 0,
+    "bbox": [
+     34.5,
+     33.32,
+     41.5,
+     38.68
+    ],
+    "height": 1.5,
+    "label": "6",
+    "actuator": {
+     "dia": 2.0,
+     "travel": 0.25,
+     "height": 1.5
+    }
+   },
+   {
+    "ref": "SW7",
+    "kind": "switch",
+    "x": 58,
+    "y": 36,
+    "rot": 0,
+    "bbox": [
+     54.5,
+     33.32,
+     61.5,
+     38.68
+    ],
+    "height": 1.5,
+    "label": "7",
+    "actuator": {
+     "dia": 2.0,
+     "travel": 0.25,
+     "height": 1.5
+    }
+   },
+   {
+    "ref": "SW8",
+    "kind": "switch",
+    "x": 16,
+    "y": 50,
+    "rot": 0,
+    "bbox": [
+     12.5,
+     47.32,
+     19.5,
+     52.68
+    ],
+    "height": 1.5,
+    "label": "8",
+    "actuator": {
+     "dia": 2.0,
+     "travel": 0.25,
+     "height": 1.5
+    }
+   },
+   {
+    "ref": "SW9",
+    "kind": "switch",
+    "x": 92,
+    "y": 100,
+    "rot": 0,
+    "bbox": [
+     88.5,
+     97.32,
+     95.5,
+     102.68
+    ],
+    "height": 1.5,
+    "label": "9",
+    "actuator": {
+     "dia": 2.0,
+     "travel": 0.25,
+     "height": 1.5
+    }
+   },
+   {
+    "ref": "R28",
+    "kind": "part",
+    "x": 87.5,
+    "y": 100,
+    "rot": 90,
+    "bbox": [
+     86.76,
+     98.54,
+     88.24,
+     101.46
+    ],
+    "height": 1.3
+   }
+  ]
+ },
+ "cover": {
+  "outline": [
+   [
+    3,
+    6.5
+   ],
+   [
+    85,
+    6.5
+   ],
+   [
+    85,
+    100
+   ],
+   [
+    16,
+    100
+   ],
+   [
+    3,
+    87
+   ]
+  ],
+  "thickness": 1.6,
+  "smd_side": "top (faces the user)",
+  "holes_npth": [
+   {
+    "x": 8,
+    "y": 12,
+    "d": 2.2,
+    "use": "align"
+   },
+   {
+    "x": 80,
+    "y": 95,
+    "d": 2.2,
+    "use": "align"
+   },
+   {
+    "x": 80,
+    "y": 30,
+    "d": 2.2,
+    "use": "align"
+   }
+  ],
+  "components": [
+   {
+    "ref": "J4",
+    "kind": "zif",
+    "x": 7,
+    "y": 66,
+    "rot": 90,
+    "bbox": [
+     4.55,
+     59.8,
+     10.81,
+     72.2
+    ],
+    "height": 2.0,
+    "cable_from": "-X"
+   },
+   {
+    "ref": "R1",
+    "kind": "part",
+    "x": 74,
+    "y": 19.5,
+    "rot": 0,
+    "bbox": [
+     72.54,
+     18.76,
+     75.46,
+     20.24
+    ],
+    "height": 1.3
+   },
+   {
+    "ref": "D1",
+    "kind": "led",
+    "x": 74,
+    "y": 15,
+    "rot": 0,
+    "bbox": [
+     71.65,
+     13.83,
+     76.12,
+     16.14
+    ],
+    "height": 0.8,
+    "color": "yellow"
+   },
+   {
+    "ref": "SW1",
+    "kind": "switch",
+    "x": 20,
+    "y": 63,
+    "rot": 0,
+    "bbox": [
+     16.5,
+     60.32,
+     23.5,
+     65.68
+    ],
+    "height": 1.5,
+    "label": "1",
+    "actuator": {
+     "dia": 2.0,
+     "travel": 0.25,
+     "height": 1.5
+    }
+   },
+   {
+    "ref": "SW2",
+    "kind": "switch",
+    "x": 33,
+    "y": 63,
+    "rot": 0,
+    "bbox": [
+     29.5,
+     60.32,
+     36.5,
+     65.68
+    ],
+    "height": 1.5,
+    "label": "2",
+    "actuator": {
+     "dia": 2.0,
+     "travel": 0.25,
+     "height": 1.5
+    }
+   },
+   {
+    "ref": "SW3",
+    "kind": "switch",
+    "x": 46,
+    "y": 63,
+    "rot": 0,
+    "bbox": [
+     42.5,
+     60.32,
+     49.5,
+     65.68
+    ],
+    "height": 1.5,
+    "label": "3",
+    "actuator": {
+     "dia": 2.0,
+     "travel": 0.25,
+     "height": 1.5
+    }
+   },
+   {
+    "ref": "SW4",
+    "kind": "switch",
+    "x": 59,
+    "y": 63,
+    "rot": 0,
+    "bbox": [
+     55.5,
+     60.32,
+     62.5,
+     65.68
+    ],
+    "height": 1.5,
+    "label": "4",
+    "actuator": {
+     "dia": 2.0,
+     "travel": 0.25,
+     "height": 1.5
+    }
+   },
+   {
+    "ref": "SW5",
+    "kind": "switch",
+    "x": 72,
+    "y": 63,
+    "rot": 0,
+    "bbox": [
+     68.5,
+     60.32,
+     75.5,
+     65.68
+    ],
+    "height": 1.5,
+    "label": "5",
+    "actuator": {
+     "dia": 2.0,
+     "travel": 0.25,
+     "height": 1.5
+    }
+   },
+   {
+    "ref": "SW6",
+    "kind": "switch",
+    "x": 20,
+    "y": 52,
+    "rot": 0,
+    "bbox": [
+     16.5,
+     49.32,
+     23.5,
+     54.68
+    ],
+    "height": 1.5,
+    "label": "6",
+    "actuator": {
+     "dia": 2.0,
+     "travel": 0.25,
+     "height": 1.5
+    }
+   },
+   {
+    "ref": "SW7",
+    "kind": "switch",
+    "x": 33,
+    "y": 52,
+    "rot": 0,
+    "bbox": [
+     29.5,
+     49.32,
+     36.5,
+     54.68
+    ],
+    "height": 1.5,
+    "label": "7",
+    "actuator": {
+     "dia": 2.0,
+     "travel": 0.25,
+     "height": 1.5
+    }
+   },
+   {
+    "ref": "SW8",
+    "kind": "switch",
+    "x": 46,
+    "y": 52,
+    "rot": 0,
+    "bbox": [
+     42.5,
+     49.32,
+     49.5,
+     54.68
+    ],
+    "height": 1.5,
+    "label": "8",
+    "actuator": {
+     "dia": 2.0,
+     "travel": 0.25,
+     "height": 1.5
+    }
+   },
+   {
+    "ref": "SW9",
+    "kind": "switch",
+    "x": 59,
+    "y": 52,
+    "rot": 0,
+    "bbox": [
+     55.5,
+     49.32,
+     62.5,
+     54.68
+    ],
+    "height": 1.5,
+    "label": "9",
+    "actuator": {
+     "dia": 2.0,
+     "travel": 0.25,
+     "height": 1.5
+    }
+   },
+   {
+    "ref": "SW10",
+    "kind": "switch",
+    "x": 72,
+    "y": 52,
+    "rot": 0,
+    "bbox": [
+     68.5,
+     49.32,
+     75.5,
+     54.68
+    ],
+    "height": 1.5,
+    "label": "0",
+    "actuator": {
+     "dia": 2.0,
+     "travel": 0.25,
+     "height": 1.5
+    }
+   },
+   {
+    "ref": "SW11",
+    "kind": "switch",
+    "x": 20,
+    "y": 37,
+    "rot": 0,
+    "bbox": [
+     16.5,
+     34.32,
+     23.5,
+     39.68
+    ],
+    "height": 1.5,
+    "label": "BACK",
+    "actuator": {
+     "dia": 2.0,
+     "travel": 0.25,
+     "height": 1.5
+    }
+   },
+   {
+    "ref": "SW12",
+    "kind": "switch",
+    "x": 33,
+    "y": 37,
+    "rot": 0,
+    "bbox": [
+     29.5,
+     34.32,
+     36.5,
+     39.68
+    ],
+    "height": 1.5,
+    "label": "OK",
+    "actuator": {
+     "dia": 2.0,
+     "travel": 0.25,
+     "height": 1.5
+    }
+   },
+   {
+    "ref": "SW13",
+    "kind": "switch",
+    "x": 24,
+    "y": 15,
+    "rot": 0,
+    "bbox": [
+     20.5,
+     12.32,
+     27.5,
+     17.68
+    ],
+    "height": 1.5,
+    "label": "MODE",
+    "actuator": {
+     "dia": 2.0,
+     "travel": 0.25,
+     "height": 1.5
+    }
+   },
+   {
+    "ref": "SW14",
+    "kind": "switch",
+    "x": 52,
+    "y": 15,
+    "rot": 0,
+    "bbox": [
+     48.5,
+     12.32,
+     55.5,
+     17.68
+    ],
+    "height": 1.5,
+    "label": "SEARCH",
+    "actuator": {
+     "dia": 2.0,
+     "travel": 0.25,
+     "height": 1.5
+    }
+   }
+  ]
+ },
+ "display": {
+  "part": "Tailor Pixels TTH028BVS-01",
+  "module": [
+   69.2,
+   50.0,
+   2.4
+  ],
+  "active": [
+   57.6,
+   43.2
+  ],
+  "center": [
+   48,
+   78
+  ],
+  "orientation": "landscape, FPC exits +X then folds 180\u00b0 under to J2",
+  "window": {
+   "center": [
+    48,
+    78
+   ],
+   "size": [
+    59,
+    44.5
+   ]
+  }
+ },
+ "front_features": {
+  "dome": {
+   "center": [
+    20,
+    124
+   ],
+   "lens_d": 22,
+   "ring_d": 28,
+   "leds": [
+    "D2",
+    "D3"
+   ]
+  },
+  "lights_ryg": {
+   "centers": [
+    [
+     42,
+     130
+    ],
+    [
+     50,
+     130
+    ],
+    [
+     58,
+     130
+    ]
+   ],
+   "d": 4,
+   "leds": [
+    "D4",
+    "D5",
+    "D6"
+   ]
+  },
+  "red_dots": {
+   "centers": [
+    [
+     42,
+     104.5
+    ],
+    [
+     54,
+     104.5
+    ]
+   ],
+   "d": 2,
+   "leds": [
+    "D7",
+    "D8"
+   ],
+   "note": "moved up from Y 103: the TFT module ends at Y 103"
+  },
+  "bezel": {
+   "center": [
+    48,
+    76
+   ],
+   "size": [
+    74,
+    60
+   ]
+  },
+  "speaker_grille": {
+   "center": [
+    74,
+    51
+   ],
+   "slots": 5,
+   "size": [
+    10,
+    6
+   ]
+  },
+  "menu_button": {
+   "center": [
+    16,
+    50
+   ],
+   "d": 5,
+   "switch": "SW8"
+  },
+  "a_button": {
+   "center": [
+    16,
+    26
+   ],
+   "d": 16,
+   "switch": "SW5"
+  },
+  "pills": {
+   "red": {
+    "center": [
+     38,
+     36
+    ],
+    "size": [
+     16,
+     4
+    ],
+    "switch": "SW6"
+   },
+   "blue": {
+    "center": [
+     58,
+     36
+    ],
+    "size": [
+     16,
+     4
+    ],
+    "switch": "SW7"
+   }
+  },
+  "green_window": {
+   "center": [
+    48,
+    19
+   ],
+   "size": [
+    30,
+    12
+   ],
+   "leds": [
+    "D9",
+    "D10"
+   ]
+  },
+  "dpad": {
+   "center": [
+    82,
+    22
+   ],
+   "size": 24,
+   "switches": {
+    "up": "SW1",
+    "down": "SW2",
+    "left": "SW3",
+    "right": "SW4"
+   }
+  },
+  "usb_c_slot": {
+   "wall": "left",
+   "y": 92,
+   "size": [
+    9.5,
+    3.8
+   ],
+   "z_center": 1.6
+  },
+  "lid_plunger": {
+   "center": [
+    92,
+    100
+   ],
+   "d": 3,
+   "switch": "SW9"
+  },
+  "boot_button": {
+   "center": [
+    8,
+    60
+   ],
+   "access": "internal (shell open)"
+  }
+ },
+ "speaker": {
+  "d": 15,
+  "h": 4.0,
+  "center": [
+   74,
+   45
+  ],
+  "leads_to": "J7"
+ },
+ "battery_bay": {
+  "holder": "1 x 4 AA side-by-side, wire leads",
+  "outer": [
+   62,
+   57,
+   15.5
+  ],
+  "center": [
+   50,
+   36
+  ],
+  "door": {
+   "center": [
+    50,
+    36
+   ],
+   "size": [
+    68,
+    62
+   ]
+  },
+  "leads_to": "J6"
+ },
+ "magnets": {
+  "type": "N52 disc 6 x 2 mm",
+  "main": [
+   [
+    15.5,
+    7
+   ],
+   [
+    15.5,
+    40
+   ]
+  ],
+  "cover": [
+   [
+    84.5,
+    3
+   ],
+   [
+    84.5,
+    36
+   ]
+  ],
+  "note": "closed: cover Xc maps to main X = 100 - Xc; Yc maps to Y = Yc + 4"
+ },
+ "snap_clips": {
+  "main_edges": [
+   [
+    3,
+    60
+   ],
+   [
+    97,
+    40
+   ],
+   [
+    30,
+    10
+   ],
+   [
+    70,
+    110
+   ]
+  ],
+  "board_edge_keepout": 1.5
+ },
+ "hinge_ffc": {
+  "pins": 16,
+  "pitch": 0.5,
+  "type": "A (same side)",
+  "length": 150,
+  "main_zif": "J3",
+  "cover_zif": "J4",
+  "mapping": "cover pin k = main pin 17-k"
+ }
+}

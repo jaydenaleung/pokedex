@@ -18,13 +18,20 @@ import time
 
 import numpy as np
 from scipy import ndimage
+import ctypes
+
+_DLL = ctypes.CDLL(str(pathlib.Path(__file__).with_name("astar.dll")))
+_ASTAR = _DLL.astar2
+_ASTAR.restype = ctypes.c_int
+_ASTAR.argtypes = [ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_int, ctypes.c_int, ctypes.c_void_p,
+                   ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_void_p, ctypes.c_int]
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "netlist"))
 import layout  # noqa: E402
 
 G = 0.05                 # grid pitch, mm
-CLR = 0.16 + 0.035       # clearance vs rasterised copper (copper is rasterised +G/2 so error <= G/sqrt2)
+CLR = 0.165 + 0.035      # clearance vs rasterised copper (rasterised +G/2; diagonal steps add <= G/sqrt2/2)
 PADR = G / 2             # rasterisation dilation
 EDGE = 0.35              # copper to board edge
 VIA_D, VIA_H = 0.6, 0.3
@@ -34,6 +41,8 @@ W_WIDE = 0.4
 WIDE_NETS = {"VBAT_RAW", "VBUS", "SPK_A", "SPK_B"}
 VIA_COST = 300
 ORTH, DIAG = 10, 14
+MCP_OFFSETS = [(0, 0, 1), (0, 0, -1), (0, 1, 0), (0, -1, 0), (0, 1, 1), (0, 1, -1), (0, -1, 1), (0, -1, -1),
+               (1, 0, 0), (-1, 0, 0)]
 
 
 class Board:
@@ -171,7 +180,9 @@ class Board:
     def astar(self, n, w, src, tgt, win):
         """src/tgt: lists of (L, i, j). Returns list of (L, i, j) or None."""
         i0, i1, j0, j1 = win
-        lg, vlg = self.legal(n, w, win)
+        i0_, i1_, j0_, j1_ = win
+        lg = self._lg[:, i0_:i1_, j0_:j1_]
+        vlg = self._vlg[i0_:i1_, j0_:j1_]
         Hh, Ww = i1 - i0, j1 - j0
         tset = np.zeros((2, Hh, Ww), bool)
         for L, i, j in tgt:
@@ -180,66 +191,26 @@ class Board:
         tset &= lg
         if not tset.any():
             return None
-        ti, tj = np.nonzero(tset.any(0))
-        tb = (ti.min(), ti.max(), tj.min(), tj.max())
-
-        def h(i, j):
-            di = 0 if tb[0] <= i <= tb[1] else min(abs(i - tb[0]), abs(i - tb[1]))
-            dj = 0 if tb[2] <= j <= tb[3] else min(abs(j - tb[2]), abs(j - tb[3]))
-            return ORTH * max(di, dj) + (DIAG - ORTH) * min(di, dj)
-
-        gsc = np.full((2, Hh, Ww), np.iinfo(np.int32).max, np.int32)
-        par = np.full((2, Hh, Ww), -1, np.int64)
-        openq = []
-        for L, i, j in src:
-            ii, jj = i - i0, j - j0
-            if 0 <= ii < Hh and 0 <= jj < Ww and lg[L, ii, jj]:
-                gsc[L, ii, jj] = 0
-                heapq.heappush(openq, (h(ii, jj), 0, L, ii, jj))
-        moves = [(0, 1, ORTH), (0, -1, ORTH), (1, 0, ORTH), (-1, 0, ORTH),
-                 (1, 1, DIAG), (1, -1, DIAG), (-1, 1, DIAG), (-1, -1, DIAG)]
-        size = Hh * Ww
-        expanded = 0
-        while openq:
-            f, g, L, i, j = heapq.heappop(openq)
-            if g > gsc[L, i, j]:
-                continue
-            expanded += 1
-            if tset[L, i, j]:
-                path = []
-                k = L * size + i * Ww + j
-                while k >= 0:
-                    LL, rem = divmod(k, size)
-                    ii, jj = divmod(rem, Ww)
-                    path.append((LL, ii + i0, jj + j0))
-                    k = par[LL, ii, jj]
-                return path[::-1]
-            if expanded > 3_000_000:
-                return None
-            for di, dj, c in moves:
-                ni, nj = i + di, j + dj
-                if not (0 <= ni < Hh and 0 <= nj < Ww) or not lg[L, ni, nj]:
-                    continue
-                if di and dj and not (lg[L, i + di, j] and lg[L, i, j + dj]):
-                    continue
-                pref = (L == 0 and di != 0 and dj == 0) or (L == 1 and dj != 0 and di == 0)
-                ng = g + c + (3 if pref else 0)
-                if ng < gsc[L, ni, nj]:
-                    gsc[L, ni, nj] = ng
-                    par[L, ni, nj] = L * size + i * Ww + j
-                    heapq.heappush(openq, (ng + h(ni, nj), ng, L, ni, nj))
-            if vlg[i, j]:
-                nL = 1 - L
-                ng = g + VIA_COST
-                if lg[nL, i, j] and ng < gsc[nL, i, j]:
-                    gsc[nL, i, j] = ng
-                    par[nL, i, j] = L * size + i * Ww + j
-                    heapq.heappush(openq, (ng + h(i, j), ng, nL, i, j))
-        return None
+        # compiled A* (tools/astar.cpp -> astar.dll, built with `python -m ziglang c++ -O2 -shared`)
+        lgc = np.ascontiguousarray(lg, dtype=np.uint8)
+        vlc = np.ascontiguousarray(vlg & lg[0] & lg[1], dtype=np.uint8)
+        tgc = np.ascontiguousarray(tset, dtype=np.uint8)
+        srcs = [(L, i - i0, j - j0) for L, i, j in src if 0 <= i - i0 < Hh and 0 <= j - j0 < Ww]
+        if not srcs:
+            return None
+        sarr = np.ascontiguousarray(np.array(srcs, dtype=np.int32).ravel())
+        maxo = 4 * (Hh + Ww) * 8
+        out = np.zeros(3 * maxo, dtype=np.int32)
+        n_ = _ASTAR(lgc.ctypes.data, vlc.ctypes.data, tgc.ctypes.data, Hh, Ww, sarr.ctypes.data, len(srcs),
+                    VIA_COST, 3, out.ctypes.data, maxo)
+        if n_ <= 0:
+            return None
+        o = out[:3 * n_].reshape(-1, 3)
+        return [(int(L), int(i) + i0, int(j) + j0) for L, i, j in o]
 
     # ---------- path post-processing
     def simplify(self, n, w, path, win):
-        lg, _ = self.legal(n, w, win)
+        lg = self._lg[:, win[0]:win[1], win[2]:win[3]]
         i0, _, j0, _ = win
 
         def clear(a, b):
@@ -300,6 +271,7 @@ class Board:
         pads = [k for k, p in enumerate(self.pads) if p["net"] == net]
         if len(pads) < 2:
             return True
+        self._lg, self._vlg = self.legal(n, w, (0, self.H, 0, self.W))
         tree = np.zeros((2, self.H, self.W), bool)
         done = {pads[0]}
         for L in self.pad_cells[pads[0]][0]:
@@ -346,7 +318,7 @@ class Board:
             anc = self.anchor(net, Le, ie, je, w)
             if anc and anc != pe[-1]:
                 pe.append(anc)
-            lgm, _ = self.legal(n, w, win)
+            lgm = self._lg[:, win[0]:win[1], win[2]:win[3]]
             pruns = [(L, self.merge_small_angles(pts, lgm, win, L)) for L, pts in pruns]
             runs = [[(L,) + self.ij(x, y) for x, y in pts] for L, pts in pruns]
             for (L, pts) in pruns:
