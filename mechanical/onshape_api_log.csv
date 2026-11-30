@@ -1,0 +1,2 @@
+time_utc,tool_or_endpoint,purpose,calls_this_entry,running_total
+2026-11-30T04:35:25Z,mcp__onshape__get_api_usage,D0 quota check (0/2500 used at time of call),1,1
