@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Revision** | **C** (for review, before PCB layout) |
+| **Revision** | **C.1** (for review, before PCB layout) |
 | **Date** | 2026-11-30 |
 | **Scope** | System architecture, power, pin-out, mechanical envelope, UI and state machine |
 | **Companion docs** | [`BOM.md`](BOM.md) rev C, which includes JLCPCB PCB + PCBA + tariff + shipping in the $100 |
@@ -29,7 +29,7 @@ Rev C is therefore designed around **as few Extended parts as possible**.
 | **Speaker driven by a 4-MOSFET H-bridge** (Basic parts, ESP32 MCPWM) | MAX98357A (Extended) | ≈ $7.50 |
 | **Hinge cable = 18-pin FFC**, using the **same ZIF connector** as the display | JST-SH (Extended), crimped leads | ≈ $5 |
 | Both PCBs ≤ 100 × 100 mm, ordered as two designs in one cart (no panel) | Panel and multi-design fees | ≈ $8–15 |
-| Battery holder and speaker plug in through one SMD 2-pin connector type | Global-sourced Keystone holder, $20 inspection-fee risk | ≈ $5–25 |
+| **C.1:** the battery-holder and speaker leads go into **plated through-holes that you hand-solder** (4 easy THT joints) | JST-PH SMD (Extended); global-sourced Keystone holder | ≈ $4.55 (+ $5–25 vs. Keystone) |
 | All McMaster items replaced with AliExpress equivalents | McMaster minimum order and shipping | ≈ $20 |
 
 ---
@@ -49,7 +49,7 @@ Rev C is therefore designed around **as few Extended parts as possible**.
 | LEDs | ✅ 10 discrete 0603 LEDs, all JLC Basic parts |
 | USB-C | ✅ Data only. VBUS feeds in through a Schottky diode, and a P-FET blocks back-feed into the cells (no charging) |
 | PCBs | ✅ Two 2-layer designs, each **≤ 100 × 100 mm** (promo price). SMD on one side only. **6 Extended parts in total** (§4.1) |
-| User assembly | ✅ Plug in 3 cables (display flex, hinge FFC, battery + speaker plugs), press in the tube and 2 magnets, snap the shells shut. No soldering |
+| User assembly | ✅ Plug in 2 flex cables (display, hinge FFC). **Make 4 THT solder joints** (battery leads, speaker leads). Press in the tube and 2 magnets, then snap the shells shut. **No SMD soldering** |
 
 ---
 
@@ -57,7 +57,7 @@ Rev C is therefore designed around **as few Extended parts as possible**.
 
 ```mermaid
 flowchart LR
-  AA["4× AA alkaline<br/>3.6 – 6.4 V<br/>(holder, PH plug)"] --> Q1["Q1 AO3401A<br/>reverse polarity +<br/>USB back-feed block"]
+  AA["4× AA alkaline<br/>3.6 – 6.4 V<br/>(holder leads → THT pads)"] --> Q1["Q1 AO3401A<br/>reverse polarity +<br/>USB back-feed block"]
   USB["USB-C (data)<br/>VBUS→SS14"] --> Q1
   Q1 --> VSYS["VIN_SYS"]
   VSYS --> BUCK["U2 TLV62569<br/>3.3 V, 100 % duty"]
@@ -66,7 +66,7 @@ flowchart LR
   BUCK --> Q2["Q2 AO3401A → 3V3_SW"]
   Q2 --> TFT["2.8″ IPS ST7789<br/>(ZIF #1)"]
   Q2 --> BL["Backlight<br/>2N7002 PWM"]
-  BUCK --> HB["H-bridge<br/>2×AO3400A + 2×AO3401A"] --> SPK["8 Ω speaker<br/>(PH plug)"]
+  BUCK --> HB["H-bridge<br/>2×AO3400A + 2×AO3401A"] --> SPK["8 Ω speaker<br/>(leads → THT pads)"]
   ESP --> LEDS["10 LEDs: dome ×2, R/Y/G,<br/>red dots ×2, green window ×2"]
   ESP <-->|"5×5 matrix"| KEYS["8 main-body keys<br/>+ lid switch"]
   ESP <-->|"18-pin FFC around the hinge axle<br/>(ZIF #2 ↔ ZIF #3)"| COVER["COVER BOARD (passive)<br/>14 keys + yellow LED"]
@@ -87,7 +87,7 @@ flowchart LR
 ### 2.1 Schematic intent
 
 ```
- BAT+ ─PH─► Q1 AO3401A (D→S) ─┬─► VIN_SYS ─ 2×22 µF ─► U2 TLV62569 (EN=VIN) ─ L 2.2 µH ─► 3V3 (2×22 µF)
+ BAT+ ─THT─► Q1 AO3401A (D→S) ─┬─► VIN_SYS ─ 2×22 µF ─► U2 TLV62569 (EN=VIN) ─ L 2.2 µH ─► 3V3 (2×22 µF)
             G                 │
    VBUS ─10k┤                 └─ 1 MΩ / 470 kΩ ─► GPIO1 (100 nF)
            100k─GND
@@ -194,16 +194,16 @@ GPIO26–32 are reserved for flash. The N16 has no PSRAM, so **GPIO35–37 are f
 
 | Board | Size | SMD side (JLC Economic) | Off-board plugs |
 |---|---|---|---|
-| **Mainboard** | **≤ 94 × 100 mm**, 2-layer | ESP32, buck, H-bridge, USB-C, 2 × ZIF (display, hinge), 2 × PH-SMD (battery, speaker), 10 tactile switches (8 keys + lid + BOOT), 9 LEDs | Display flex, FFC, battery, speaker |
+| **Mainboard** | **≤ 94 × 100 mm**, 2-layer | ESP32, buck, H-bridge, USB-C, 2 × ZIF (display, hinge), 10 tactile switches (8 keys + lid + BOOT), 9 LEDs | Display flex, FFC; **4 THT pads** for the battery and speaker leads (2.0 mm-pitch holes with strain-relief slots) |
 | **Cover board** | **≤ 82 × 96 mm**, 2-layer | 14 tactile switches, 1 ZIF, 1 yellow LED, 1 resistor | FFC |
 
 The mainboard now spans Y 10–110 only. The dome and R/Y/G lights in the top band (Y 112–136) are fed by **printed translucent light guides** from LEDs at the board's top edge. The radio is unused, so the antenna keep-out is no longer critical.
 
-### 4.1 Extended-part count: 6 loading fees ($3.07 each)
+### 4.1 Extended-part count: 5 loading fees ($3.07 each)
 
 | Board | Extended parts |
 |---|---|
-| Mainboard (5) | ESP32-S3-WROOM-1-N16, TLV62569DBVR, USB-C receptacle, FPC 18-pin 0.5 mm ZIF (one fee covers both ZIFs), JST-PH SMD 2-pin (one fee covers battery + speaker) |
+| Mainboard (4) | ESP32-S3-WROOM-1-N16, TLV62569DBVR, USB-C receptacle, FPC 18-pin 0.5 mm ZIF (one fee covers both ZIFs) |
 | Cover (1) | FPC 18-pin ZIF. It is a separate order, so the fee is charged again |
 
 🔶 **Not yet confirmed as Basic: the 2.2 µH inductor and the SS14/B5819W diode.** Stage 2 will pick Basic parts, and the BOM carries one contingency fee.
@@ -228,7 +228,7 @@ The mainboard now spans Y 10–110 only. The dome and R/Y/G lights in the top ba
 | Main body | front plate 1.6 · TFT 2.4 · spacer 2.5 · mainboard 1.6 · AA holder ≈ 16 · rear shell / door 1.6 | 26 |
 | Cover | inner plate 1.5 · caps 0.8 · switch 1.5 · board 1.6 · gap 0.4 · outer shell 1.6 | 7.5 |
 
-The **AA holder** is a 1 × 4 side-by-side holder with a PH-2.0 plug. It sits in a printed bay below the mainboard's lower half. The door is a snap fit.
+The **AA holder** is a 1 × 4 side-by-side holder with wire leads, which you solder into 2 THT pads. It sits in a printed bay below the mainboard's lower half. The door is a snap fit.
 
 **Hinge cable:** the FFC leaves the mainboard ZIF and enters the hollow barrel through a slot. Inside, it wraps about 1.25 turns around the stainless axle as a clock-spring (bend radius ≥ 4 mm), then exits through a second slot into the cover. Opening the cover through 180° only loosens or tightens the coil. Laptop and flip-phone hinges use the same method.
 
@@ -246,7 +246,7 @@ The USB-C slot stays on the left wall. There is no microSD slot.
 1. Insert the display flex into ZIF #1. Rest the TFT on its spacer frame.
 2. Insert the FFC into ZIF #2 (mainboard). Route it around the axle inside the barrel, then into ZIF #3 (cover board).
 3. Press the tube axle and the 2 magnets into place.
-4. Plug in the speaker and the battery holder (PH 2.0).
+4. **Solder 4 THT joints**: battery holder red/black and speaker leads into the labelled through-holes. Tuck the leads into the strain-relief slots.
 5. Snap both shells closed (printed cantilever clips, no screws). Snap on the battery door.
 6. Insert 4 × AA and connect USB-C once to load the firmware + content image (§7.2).
 
@@ -333,8 +333,8 @@ Same as rev B, except: **Sign in / votes are not supported (no network).** The R
 
 ## 9. Open items
 
-1. ❓ **Coupons.** The screenshots haven't come through yet, so `BOM.md` assumes only JLCPCB's public new-user coupons.
+1. ✅ **Coupons received.** The plan is in `BOM.md` §5. **Order before 2026-12-27**, when the $10 SMT coupon expires.
 2. 🔶 **Display panel.** Stage 2 will lock one listing whose FPC is 18-pin at 0.5 mm, so it shares the ZIF part with the hinge. It will also check the backlight forward voltage (Vf), which must be ≤ 3.1 V at 20 mA for 3.3 V drive. If it is higher, add a Basic TPS61040 constant-current boost.
-3. 🔶 **Battery holder** with a PH-2.0 plug. If no listing matches, the fallback is 2 solder joints.
+3. 🔶 **Battery holder:** any 1 × 4 flat AA holder with leads. The THT pads accept 22–26 AWG.
 4. 🔶 **Basic-class checks** for the inductor and the Schottky diode (Stage 2, inside JLC's BOM tool).
 5. **Stages 2–4 tooling.** The EasyEDA Pro, Onshape and Bambu Lab MCP servers are still not connected.
