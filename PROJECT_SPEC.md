@@ -2,12 +2,27 @@
 
 | | |
 |---|---|
-| **Revision** | A (for review, before PCB layout) |
-| **Date** | 2026-11-29 |
+| **Revision** | **B** (for review, before PCB layout) |
+| **Date** | 2026-11-30 |
 | **Scope** | System architecture, power, pin-out, mechanical envelope, UI and state machine |
-| **Companion docs** | [`BOM.md`](BOM.md) (Stage 6). Next: `PCB_DIMENSIONS.json` (Stage 2), `firmware/` (Stage 5), `ASSEMBLY_MANUAL.md` (Stage 7) |
+| **Companion docs** | [`BOM.md`](BOM.md) rev B. Next: `PCB_DIMENSIONS.json` (Stage 2), `firmware/` (Stage 5), `ASSEMBLY_MANUAL.md` (Stage 7) |
 
 > **Status legend.** ✅ = fixed decision · 🔶 = preliminary, confirm at the next stage · ❓ = open question for you.
+
+### Changes from rev A
+
+| Change | Reason |
+|---|---|
+| Removed the camera, AI-scan feature and API key | No recurring API cost. Removes the OV2640, 2 LDOs and the FPC. The device is fully offline; Wi-Fi is optional, off by default |
+| Removed the power switch | The lid acts as the power switch (§2.4). The anime prop has no switch either |
+| Cover is now a thin **passive** board, 7.5 mm thick | It holds only switches and LEDs. The single TCA8418 on the mainboard scans all 22 keys. Removed the TCA9555 |
+| Screen is now **2.8″ IPS, 320 × 240, 4:3**, bare panel on a ZIF connector | Matches the anime screen's proportions. Thinner, and needs no soldering |
+| Addressable LEDs replaced by **discrete LEDs** | Removes the level shifter and LED extended-part fees |
+| Battery contacts and wires replaced by a **PCB-mounted 4×AA holder** that JLC solders | Zero battery wiring |
+| Speaker is now SMD and assembled by JLC | Zero speaker wiring |
+| Heat-set inserts replaced by **thread-forming screws** and snap fits | Fewer assembly steps |
+| Green window is a backlit status window | Removes a module and connector; the 0.96″ OLED becomes an option |
+| Body proportions re-traced from the two anime reference images | Anime accuracy |
 
 ---
 
@@ -15,21 +30,19 @@
 
 | Topic | Decision | Why |
 |---|---|---|
-| MCU | ✅ **ESP32-S3-WROOM-1-N16R8** (16 MB flash, 8 MB octal PSRAM) soldered on the mainboard by JLCPCB | Cheaper and thinner than a dev board, and leaves room in the enclosure. PSRAM holds LVGL frame buffers and camera frames |
-| Batteries | ✅ **4 × AA alkaline**, one flat row in a rear bay | AA stores about 2.3× the energy of AAA (≈ 9.6 Wh vs ≈ 4 Wh usable at our drain). AAA would only save ≈ 4 mm of thickness |
-| Regulators | ✅ **Two TPS63060 buck-boost converters** (input 2.5–12 V): an always-on 3.3 V rail and a 5 V rail that firmware switches off | Each holds its output across the full 6.4 V → 3.6 V alkaline curve. The common TPS63020 is **not** usable here because its input maximum is 5.5 V |
-| Display | ✅ 3.5″ IPS 480×320 SPI module, **ST7796S/U** driver | SPI uses 5 GPIOs. An 8080-parallel bus would not fit next to the camera |
-| Secondary display | ✅ 0.91″ 128×32 SSD1306 I²C OLED behind a green-tinted window | Gives the "green mini-screen" a real backlit status line |
-| Camera | ✅ OV2640 (24-pin, 0.5 mm FPC), rear-facing. 🔶 OV5640 as a drop-in option (different core-voltage LDO) | Cheapest well-supported sensor, and its JPEG output is good enough for AI identification |
-| Inputs | ✅ **TCA9555** on the mainboard (8 left buttons + 8 I/O lines) and **TCA8418** keypad scanner on the cover (14 keys) | All 22 keys and the lid sensor need only **one** ESP32 interrupt pin. The hinge carries only 8 wires |
-| LEDs | ✅ 12 addressable RGB LEDs in one daisy chain (SK6812MINI-E reverse-mount + WS2812B-2020) | Dome, R/Y/G, red dots, cover yellow LED and exterior strip all run from one GPIO |
-| Lid sensing | ✅ DRV5032FB Hall switch (≈ 0.5 µA) and a magnet in the cover | Closing the lid puts the device to sleep and opening it wakes it, so there is no "on" button to forget |
-| USB-C | ✅ Data only (native USB-Serial/JTAG). VBUS enters through a Schottky diode and **can never charge the cells** (§2.3) | Meets the no-LiPo, no-charging rule |
-| Voice | ✅ **Pre-rendered** voice readouts stored on microSD and played through I²S → MAX98357A | Works offline and costs no battery for on-device TTS. A scan result simply plays the readout for the identified entry |
-| AI scan | ✅ HTTPS → Claude Messages API (vision), model `claude-opus-5-5`, structured JSON output | One request per scan, ≈ $0.01–0.02 each (§7.4) |
-| PCB assembly | ✅ SMD parts on **one side only** per board (JLC economic PCBA). All user-facing tactile switches are 6×6 mm through-hole on the other side, hand-soldered or JLC THT | Keeps assembly cheap and keeps switch heights tunable |
-
-**Design-language note:** the shell copies the *look* of the anime clamshell (red body, lens dome, R/Y/G lights, hinged cover). It carries no official logos or wordmarks. Sprites, cries and flavour text are not shipped in this repo. Your own PC downloads them from PokeAPI onto your microSD card for personal use (§7.2).
+| MCU | ✅ ESP32-S3-WROOM-1-N16R8, soldered by JLC | 16 MB flash is enough to hold every sprite and the dex data on its own (§7.2). The 8 MB PSRAM holds sprite caches and audio buffers |
+| Content storage | ✅ **Stored on the device**, not synced: microSD for audio, plus sprites and data | Fully offline, instant, zero battery cost for networking, and no dependence on the website staying up |
+| Batteries | ✅ 4 × AA alkaline in a Keystone 2477-style PCB-mount holder on the mainboard back | About 14 h of mixed use. Body thickness 26 mm |
+| Regulators | ✅ 2 × TPS63060 (the same part, so one loading fee): `3V3_AO` always on, `5V_SW` switched | Input range 2.5–12 V covers the full 6.4 → 3.6 V alkaline curve |
+| Power switch | ✅ **None.** Closing the lid sleeps at ≈ 60 µA (§2.4) | Anime-accurate, fewer parts, nothing to forget |
+| Main display | ✅ 2.8″ IPS TFT, 320 × 240 (4:3), ST7789, SPI, bare panel → ZIF | Colour **LCD**, not OLED (§6.1). Same 4:3 shape as the anime screen |
+| Inputs | ✅ One TCA8418 on the mainboard scans a 5 × 5 matrix: 8 left-body keys + 14 cover keys | One I²C chip and one interrupt pin. The cover board has **no ICs** |
+| Lid sensing | ✅ DRV5032FB Hall switch + magnet in the cover | Closing sleeps, opening wakes |
+| LEDs | ✅ 11 discrete 0603/1206 LEDs on 7 PWM channels | All JLC basic parts except one reverse-mount LED |
+| Audio | ✅ MAX98357A I²S amplifier + SMD micro-speaker | Cries and pre-recorded voice readouts from microSD |
+| USB-C | ✅ Data only. VBUS enters through a Schottky diode and can never charge the cells (§2.3) | No-LiPo, no-charging rule |
+| PCBs | ✅ 2-layer, 1.6 mm. **All SMD on one side**. Both boards panelized into **one JLC PCBA order** | One setup fee, extended-part fees paid once, about 10 extended parts in total (§4.1) |
+| User assembly | ✅ **No soldering.** Insert 1 display flex, thread 1 harness, plug 2 connectors, press in tube and magnets, drive 6 screws | §5.6 |
 
 ---
 
@@ -37,64 +50,41 @@
 
 ```mermaid
 flowchart LR
-  subgraph BAT["Rear battery bay"]
-    AA["4× AA alkaline<br/>3.6 – 6.4 V"]
-  end
-  subgraph MAIN["MAINBOARD (left body)"]
-    RPP["Q1 AO3401A<br/>reverse-polarity +<br/>USB back-feed block"]
-    USB["USB-C (data)<br/>VBUS→PTC→B5819W"]
-    SW1["SW1 slide<br/>(EN lines)"]
-    BB3["U2 TPS63060<br/>3V3_AO (always on)"]
-    BB5["U3 TPS63060<br/>5V_SW (switched)"]
-    LS["Q2 AO3401A<br/>3V3_SW load switch"]
-    ESP["U1 ESP32-S3-WROOM-1<br/>N16R8"]
-    EXP["U5 TCA9555<br/>8 btns + I/O"]
-    HALL["U6 DRV5032FB<br/>lid sensor"]
-    AMP["U4 MAX98357A<br/>I²S Class-D"]
-    LVL["U7 74AHCT1G125<br/>3.3→5 V"]
-    LDO["U8/U9 2.8 V / 1.2 V<br/>camera LDOs"]
-    SD["microSD<br/>(SDMMC 1-bit)"]
-    DIV["VBAT divider<br/>1 M / 470 k"]
-  end
-  TFT["3.5″ IPS ST7796<br/>480×320 SPI"]
-  OLED["0.91″ SSD1306<br/>green window"]
-  CAM["OV2640<br/>rear camera"]
-  SPK["8 Ω speaker"]
-  LEDM["8× SK6812MINI-E<br/>dome ×3, R/Y/G, red dots ×2"]
-  subgraph COVER["COVER DAUGHTERBOARD (right flip cover)"]
-    KP["U11 TCA8418<br/>4×4 matrix"]
-    KEYS["0–9, 2 white, 2 dark keys"]
-    LEDC["yellow LED + 3-LED<br/>exterior strip"]
-  end
-
-  AA --> RPP --> SW1
-  USB --> RPP
-  SW1 --> BB3 & BB5
-  BB3 --> ESP & EXP & HALL & OLED & LS & DIV
-  LS --> TFT & SD & LDO --> CAM
-  BB5 --> AMP --> SPK
-  BB5 --> LVL --> LEDM --> LEDC
+  AA["4× AA alkaline<br/>3.6 – 6.4 V<br/>(PCB holder)"] --> RPP["Q1 AO3401A<br/>reverse-polarity +<br/>USB back-feed block"]
+  USB["USB-C (data)<br/>VBUS→PTC→B5819W"] --> RPP
+  RPP --> VSYS["VIN_SYS<br/>220 µF"]
+  VSYS --> U2["U2 TPS63060<br/>3V3_AO (always on)"]
+  VSYS --> U3["U3 TPS63060<br/>5V_SW (EN = GPIO16)"]
+  VSYS --> DIV["VBAT divider → GPIO1"]
+  U2 --> ESP["ESP32-S3-WROOM-1<br/>N16R8"]
+  U2 --> KP["TCA8418<br/>5×5 key matrix"]
+  U2 --> HALL["DRV5032FB<br/>lid sensor"]
+  U2 --> Q2["Q2 AO3401A<br/>3V3_SW (GPIO15)"]
+  Q2 --> TFT["2.8″ IPS ST7789<br/>320×240 (ZIF)"]
+  Q2 --> SD["microSD"]
+  U3 --> AMP["MAX98357A"] --> SPK["SMD speaker"]
+  U3 --> BL["TFT backlight<br/>(2N7002 PWM)"]
+  U3 --> DOME["Dome LEDs ×2 blue<br/>(2N7002 PWM)"]
+  ESP --> IND["R / Y / G, red dots ×2,<br/>green window ×2"]
   ESP <-->|"SPI"| TFT
-  ESP <-->|"SDMMC"| SD
-  ESP <-->|"DVP 8-bit + SCCB"| CAM
+  ESP <-->|"SDMMC 1-bit"| SD
   ESP -->|"I²S"| AMP
-  ESP <-->|"I²C 0x20/0x34/0x3C"| EXP & OLED & KP
-  KP --- KEYS
-  HALL --> EXP
-  EXP -->|"rail enables"| LS & BB5
-  ESP -.->|"8-wire harness through hollow hinge tube"| COVER
+  ESP <-->|"I²C 0x34 + INT"| KP
+  HALL --> ESP
+  KP <-->|"10-wire harness through hinge tube<br/>(8 matrix lines + LED + GND)"| COVER["COVER BOARD (passive)<br/>14 keys, yellow LED,<br/>exterior dot LED"]
+  ESP -->|"LED_COVER"| COVER
 ```
 
 ### 1.1 Power domains
 
 | Domain | Source | On in deep sleep? | Loads |
 |---|---|---|---|
-| `VIN_SYS` | Battery via Q1, or USB via D1 | — | Both converters, VBAT divider |
-| `3V3_AO` | U2 TPS63060 (3.3 V), EN from SW1 | **Yes** | ESP32-S3, TCA9555, TCA8418 (over the hinge), SSD1306 (in sleep mode), DRV5032, I²C pull-ups |
-| `3V3_SW` | Q2 load switch from `3V3_AO`, gate driven by TCA9555 P13 | No | TFT module, microSD, camera (DOVDD + LDOs) |
-| `5V_SW` | U3 TPS63060 (5.0 V), EN driven by TCA9555 P14 | No | MAX98357A, level shifter, all 12 LEDs |
+| `VIN_SYS` | Battery through Q1, or USB through D1 | — | Converters, VBAT divider |
+| `3V3_AO` | U2 TPS63060 (EN tied to `VIN_SYS`) | **Yes** | ESP32-S3, TCA8418, DRV5032, I²C pull-ups, discrete indicator LEDs (only while awake) |
+| `3V3_SW` | Q2 P-FET from `3V3_AO`. Gate pulled up, so the rail is **off when the GPIO floats in sleep** | No | TFT logic, microSD |
+| `5V_SW` | U3 TPS63060. EN pulled down, so it is **off in sleep** | No | MAX98357A, TFT backlight, dome LEDs |
 
-**Back-power rule (firmware must enforce):** before turning `3V3_SW` or `5V_SW` off, set every ESP32 pin that connects to those loads to input with no pull-ups, or drive it low. That covers camera, SD, TFT, I²S and LED data. Also drive `CAM_PWDN` and `TFT_RST` low. Otherwise the logic pins feed current backwards into the unpowered chips.
+In deep sleep every ESP32 GPIO goes high-impedance (hi-Z), so both switched rails turn themselves off through their gate/EN resistors. No GPIO hold is needed and no signal can back-power an unpowered chip.
 
 ---
 
@@ -103,428 +93,358 @@ flowchart LR
 ### 2.1 Schematic intent
 
 ```
- BAT+ ──JST-PH──► Q1 (AO3401A, D→S) ──┬──► VIN_SYS ──► 220 µF bulk ──► U2 (3V3_AO) & U3 (5V_SW)
-                     G                │
-                     │                └─ R 1 MΩ / 470 kΩ ─► GPIO1 (VBAT_SENSE, 100 nF to GND)
-         VBUS ─10 k──┤
-                    100 k
-                     │
-                    GND
- VBUS ──► F1 PTC 0.5 A ──► D1 B5819W ──► VIN_SYS
- SW1 (slide): VIN_SYS ──100 k──► U2.EN  (1 MΩ pull-down)   ── OFF = both converters disabled
- U3.EN ◄── TCA9555 P14 (100 kΩ pull-down: 5 V stays off at reset)
+ BAT+ (holder) ──► Q1 AO3401A (D→S) ──┬──► VIN_SYS ── 220 µF ──► U2 (3V3_AO, EN=VIN) / U3 (5V_SW, EN=GPIO16, 100 k pull-down)
+                    G                 │
+         VBUS ─10 k─┤                 └─ 1 MΩ / 470 kΩ ─► GPIO1 (100 nF)
+                   100 k ─ GND
+ VBUS ─► F1 PTC 0.5 A ─► D1 B5819W ─► VIN_SYS
+ 3V3_AO ─► Q2 AO3401A ─► 3V3_SW       (gate: 100 k pull-up, GPIO15 pulls low = ON)
 ```
 
-### 2.2 Reverse-polarity protection (Q1)
+### 2.2 Reverse-polarity protection
 
-The P-MOSFET's drain goes to the battery + terminal and its source to `VIN_SYS`. With the cells inserted correctly, the body diode conducts first. That pulls the source up, $V_{GS} \approx -V_{BAT}$, and the channel turns fully on (≈ 60 mΩ, ≈ 18 mV drop at 300 mA). With the cells reversed, the drain is negative, the FET stays off, and the body diode is reverse-biased. Nothing downstream ever sees a negative voltage. $|V_{GS}| \le 6.4\ \text{V}$, well inside the AO3401A's ±12 V rating.
+Same as rev A. With the cells in correctly, Q1's body diode conducts first and turns the channel on: $V_{GS}\approx-V_{BAT}$, about 60 mΩ, about 10 mV drop at 150 mA. With the cells reversed, the FET stays off and the body diode is reverse-biased. The holder is also polarity-marked, but this protects against a forced wrong insertion.
 
-### 2.3 USB isolation (no charging, ever)
+### 2.3 USB isolation
 
-USB VBUS reaches `VIN_SYS` only through **F1 (0.5 A PTC) and D1 (B5819W Schottky)**. That lets you flash firmware with no batteries fitted, and `VIN_SYS` can never push current back into the USB host.
+VBUS reaches `VIN_SYS` only through F1 + D1. Q1's gate is tied to VBUS (10 kΩ / 100 kΩ). When USB is present the gate rises, so USB can never push current *into* the cells, while the cells can still discharge through the body diode. The full truth table is the same as rev A.
 
-A conducting MOSFET passes current in both directions, so Q1 alone would let USB charge the alkalines whenever $V_{BUS} - V_F > V_{BAT}$. To prevent this, **Q1's gate is tied to VBUS** (10 kΩ from VBUS, 100 kΩ to GND):
+### 2.4 Power switch: why there isn't one
 
-| Condition | Q1 gate | Q1 state | Result |
-|---|---|---|---|
-| Batteries only | 0 V | ON | Low-loss battery path |
-| USB + weak batteries ($V_{BAT} < 4.6$ V) | ≈ 5 V ≥ source | OFF; body diode reverse-biased | USB powers the device. **Zero current into the cells** |
-| USB + fresh batteries ($V_{BAT} > 4.6$ V) | ≈ 5 V < source | Body diode / partly on, current flows *from* the cells | Cells discharge normally. D1 blocks back-feed into USB |
-| Cells reversed, with or without USB | 0 V or 5 V | OFF | Protected |
+| State | Battery draw | How you get there |
+|---|---|---|
+| Awake | ≈ 110–260 mA | Open the lid |
+| **Lid closed → deep sleep** | **≈ 60 µA** | Close the lid. The Hall sensor triggers sleep within 1 s |
+| Idle → deep sleep (lid open) | ≈ 60 µA | 90 s with no key press. Any key wakes it |
+| Storage for months | 0 | Take the batteries out |
 
-### 2.4 Converters
+At 60 µA, a set of AA cells loses $\frac{0.06\ \text{mA}\times 8760\ \text{h}}{2000\ \text{mAh}}\approx 26\,\%$ of capacity per year in sleep. That is about the same as leaving them in a drawer, so a switch would add parts, assembly, and a non-anime feature for no practical gain.
 
-| Ref | Part | Output | Mode notes |
-|---|---|---|---|
-| U2 | TPS63060DSCR | 3.3 V (always on while SW1 is ON) | Works in buck or buck-boost from 3.6 to 6.4 V. Power-save mode at light load. Input quiescent current 30 µA typ. |
-| U3 | TPS63060DSCR | 5.0 V (switched) | Boosts when $V_{IN} < 5$ V and bucks when above. Shutdown current 0.3 µA typ. |
-
-Both use the datasheet's typical application circuit with a 1.5 µH inductor (≥ 3 A saturation, shielded 4×4 mm), and `PS/SYNC` tied high for power-save mode. Resistor values for the feedback divider are fixed in Stage 2. Specs from the [TPS63060 datasheet](https://ti.com/document-viewer/lit/html/SLVSA92C/GUID-5E5A1F79-D941-4B02-BD2F-391D712C9608) and [TI product page](https://www.ti.com/product/tps63060).
-
-**Power switch:** SW1 drives the converters' **EN pins**, not the battery current. A 6 mm slide switch is rated only ≈ 0.3 A, and a depleted pack can draw ≈ 1 A during a Wi-Fi burst. With SW1 OFF, the total drain is ≈ 5 µA (two converters in shutdown plus the divider), which is far below alkaline self-discharge.
+🔶 **Optional:** the mainboard keeps an unpopulated footprint for an SMD slide switch on U2's EN pin, inside the battery bay, if you ever want a hard "ship mode".
 
 ### 2.5 Battery-level monitor
 
-$$V_{ADC} = V_{BAT}\cdot\frac{470\ \text{k}\Omega}{1\ \text{M}\Omega + 470\ \text{k}\Omega} \approx 0.32\,V_{BAT}$$
+$$V_{ADC}=V_{BAT}\cdot\frac{470\ \text{k}\Omega}{1.47\ \text{M}\Omega}\approx0.32\,V_{BAT}\qquad(2.05\ \text{V at }6.4\ \text{V},\ 1.15\ \text{V at }3.6\ \text{V})$$
 
-The divider gives 2.05 V at 6.4 V and 1.15 V at 3.6 V, both inside the ESP32-S3 ADC range at 11 dB attenuation. A 100 nF capacitor across the bottom resistor supplies the ADC's sampling charge. Continuous drain is $\frac{6.4}{1.47\,\text{M}\Omega} \approx 4.4\ \mu\text{A}$. Firmware uses factory-calibrated `adc_cali` readings averaged over 64 samples, read while the 5 V rail is idle.
-
-**Alkaline percentage table** (per-cell voltage under a light load of about 120 mA, from typical AA discharge curves; firmware interpolates):
+The divider draws about 4.4 µA. Battery percentage comes from the same alkaline lookup table as rev A, using per-cell voltage under load:
 
 | V/cell | 1.45 | 1.35 | 1.25 | 1.18 | 1.10 | 1.00 | 0.90 |
 |---|---|---|---|---|---|---|---|
 | % shown | 100 | 80 | 55 | 35 | 15 | 5 | 0 |
 
-**Thresholds:** below 4.40 V (1.10 V/cell) firmware shows a low-battery warning, dims the LEDs and caps volume. At 4.00 V it refuses camera scans. At 3.60 V it saves state and goes to deep sleep, with lid-open wake disabled until the voltage recovers.
+**Thresholds:** below 4.4 V the device warns and caps volume. At 3.6 V it saves state and goes to sleep. It wakes only when the battery voltage has recovered above 4.0 V.
 
 ### 2.6 Power budget
 
-The assumptions are listed in each row. Input power is $P_{in} = \frac{P_{3V3}+P_{5V}}{\eta}$ with a converter efficiency $\eta \approx 0.88$. Battery current is quoted at a mid-life $V_{BAT}=4.8$ V.
+The ESP32 runs at 160 MHz with Wi-Fi off. $P_{in}=\frac{P_{3V3}+P_{5V}}{\eta}$ with $\eta\approx0.88$. Battery current is quoted at $V_{BAT}=4.8$ V.
 
-| Load (rail) | Browse (mA) | Voice/cry (mA) | Camera scan + Wi-Fi (mA) |
-|---|---|---|---|
-| ESP32-S3 @ 240 MHz + PSRAM (3V3) | 70 | 75 | 180 avg (≈ 350 TX peaks) |
-| TFT logic + backlight, 50 % PWM; 90 % during scan (3V3) | 45 | 45 | 65 |
-| OLED, about 30 % pixels lit (3V3) | 8 | 8 | 8 |
-| microSD (3V3) | 3 | 15 | 3 |
-| OV2640 SVGA JPEG (3V3) | 0 | 0 | 70 |
-| Expanders, Hall, divider (3V3) | 1 | 1 | 1 |
-| **3V3 subtotal** | **127 mA → 0.42 W** | **144 mA → 0.48 W** | **327 mA → 1.08 W** |
-| 12 LEDs (5V) | 15 (dome breathing at 10 %) | 50 (voice-synced pulses) | 80 (dome at full cyan) |
-| MAX98357A + 8 Ω speaker (5V) | 2 (idle) | 120 (≈ 0.5 W average audio) | 2 |
-| **5V subtotal** | **17 mA → 0.09 W** | **170 mA → 0.85 W** | **82 mA → 0.41 W** |
-| **Battery input** $P_{in}$ | **0.58 W (≈ 120 mA)** | **1.51 W (≈ 315 mA)** | **1.69 W (≈ 352 mA)** |
-
-**Runtime.** Moderate-drain AA alkalines deliver about 2.0 Ah per cell down to 0.9 V at an average of about 1.2 V. Usable pack energy is therefore
-
-$$E \approx 4 \times 1.2\ \text{V} \times 2.0\ \text{Ah} = 9.6\ \text{Wh}$$
-
-| Usage profile | Average $P_{in}$ | Runtime $t = \frac{E}{\bar P}$ |
+| Load (rail) | Browse (mA) | Voice / cry (mA) |
 |---|---|---|
-| Browsing only | 0.58 W | ≈ 16 h |
-| Mixed: 70 % browse, 20 % voice, 10 % scan | $0.7(0.58)+0.2(1.51)+0.1(1.69) \approx 0.88$ W | **≈ 11 h** |
-| Continuous scanning | 1.69 W | ≈ 5.5 h |
+| ESP32-S3 + PSRAM (3V3) | 55 | 60 |
+| TFT logic (3V3) | 5 | 5 |
+| microSD (3V3) | 3 | 15 |
+| Indicator LEDs, average (3V3) | 3 | 8 |
+| TCA8418, Hall sensor, divider (3V3) | 1 | 1 |
+| **3V3 subtotal** | **67 mA → 0.22 W** | **89 mA → 0.29 W** |
+| TFT backlight, 4 LEDs × 20 mA at 50 % PWM (5V) | 40 | 40 |
+| Dome LEDs, breathing / voice-synced (5V) | 5 | 15 |
+| MAX98357A + speaker (5V) | 2 | 100 (≈ 0.4 W average audio) |
+| **5V subtotal** | **47 mA → 0.24 W** | **155 mA → 0.78 W** |
+| **Battery input $P_{in}$** | **0.52 W (≈ 110 mA)** | **1.22 W (≈ 255 mA)** |
 
-**Deep sleep** (lid closed or idle timeout, SW1 ON):
+Usable pack energy, for moderate-drain AA to 0.9 V per cell:
 
-| Item | Current at 3.3 V |
-|---|---|
-| ESP32-S3 module, ext1 wake, RTC peripherals off | ≈ 8 µA |
-| TCA9555 standby | ≈ 1 µA |
-| TCA8418 idle, waiting for a key press | ≈ 3–10 µA 🔶 (confirm against datasheet) |
-| SSD1306 in display-off / charge-pump-off mode | ≤ 10 µA |
-| DRV5032FB at 5 Hz sampling | ≈ 0.5 µA |
-| **Subtotal at 3V3_AO** | **≈ 25–30 µA** |
+$$E\approx4\times1.2\ \text{V}\times2.0\ \text{Ah}=9.6\ \text{Wh}$$
 
-At the battery that adds up to U2's input quiescent current (≈ 30 µA) plus the 3.3 V load reflected through light-load efficiency (≈ 25 µA) plus the divider (4.4 µA), for **≈ 60 µA total**. That gives $\frac{2000\ \text{mAh}}{0.06\ \text{mA}} \approx 33{,}000\ \text{h} \approx 3.8$ years, so standby life is limited by the cells' shelf life, not by the device. With SW1 OFF the drain is ≈ 5 µA.
+| Profile | $\bar P$ | Runtime $t=\frac{E}{\bar P}$ |
+|---|---|---|
+| Browse only | 0.52 W | ≈ 18 h |
+| Mixed: 80 % browse, 20 % audio | $0.8(0.52)+0.2(1.22)=0.66$ W | **≈ 14.5 h** |
+| Continuous audio | 1.22 W | ≈ 8 h |
 
-**Peak-current rule.** The worst case would be Wi-Fi TX, the camera and loud audio all at once, about 4.5 W in. From a depleted pack (3.6 V, ≈ 1 Ω total cell resistance) that would sag the rail by more than 1 V. Firmware therefore **never plays audio or runs LEDs above 30 % during an HTTPS upload**. It sequences capture → upload → speak, and caps the amplifier at about 1 W. A 220 µF bulk capacitor on `VIN_SYS` covers the 2–3 ms TX bursts.
+**Deep sleep.** The loads on 3V3_AO add up to about 15–20 µA: ESP32-S3 in ext1 wake (≈ 8 µA), TCA8418 idle (≈ 3–10 µA 🔶) and DRV5032 (≈ 0.5 µA). U2's own input quiescent current adds ≈ 30 µA and the divider 4.4 µA, giving **≈ 55–60 µA total**.
 
 ---
 
 ## 3. ESP32-S3 GPIO allocation
 
-The N16R8 module reserves GPIO26–32 for flash and GPIO33–37 for octal PSRAM. That leaves **31 usable pins**, not counting USB on GPIO19/20. **30 are assigned and 1 (GPIO14) is spare**, broken out to a test pad.
+**28 pins are used and 3 are spare**: 43 and 44 (UART0 test pads) and 45 (strap, left unconnected). GPIO26–37 are reserved for flash and PSRAM.
 
-| GPIO | Net | Dir | Notes / strapping |
+| GPIO | Net | Dir | Notes |
 |---|---|---|---|
-| 0 | `TFT_CS` | O | **Strap**: must be high at boot. 10 kΩ pull-up to 3V3_AO. The TFT is unpowered at boot, so it cannot pull this pin. The BOOT pad (SW10) shorts it low for USB-download recovery |
+| 0 | `TFT_CS` | O | **Strap**: 10 kΩ pull-up keeps it high at boot. A BOOT pad shorts it to GND for USB recovery |
 | 1 | `VBAT_SENSE` | AI | ADC1_CH0 |
-| 2 | `KEY_INT` | I | TCA9555 INT ⊕ TCA8418 INT (both open-drain, wired-OR), 10 kΩ pull-up. **ext1 wake, ANY_LOW** |
-| 3 | `LED_DATA` | O | Through U7 (74AHCT1G125) to the SK6812 chain. 100 kΩ pull-down. JTAG strap pin; ignored unless the eFuse is burned |
-| 4 | `CAM_SIOD` | IO | Camera SCCB on its own pins, with pull-ups on 3V3_SW. This prevents back-feeding through I²C (§1.1) |
-| 5 | `CAM_SIOC` | O | |
-| 6 | `CAM_VSYNC` | I | Camera pin map follows the proven Freenove ESP32-S3-WROOM CAM layout |
-| 7 | `CAM_HREF` | I | |
-| 8 | `CAM_Y4` (D2) | I | |
-| 9 | `CAM_Y3` (D1) | I | |
-| 10 | `CAM_Y5` (D3) | I | |
-| 11 | `CAM_Y2` (D0) | I | |
-| 12 | `CAM_Y6` (D4) | I | |
-| 13 | `CAM_PCLK` | I | |
-| 14 | *spare* | — | Test pad TP14 (ADC2_CH3) |
-| 15 | `CAM_XCLK` | O | 20 MHz from LEDC |
-| 16 | `CAM_Y9` (D7) | I | |
-| 17 | `CAM_Y8` (D6) | I | |
-| 18 | `CAM_Y7` (D5) | I | |
-| 19 | `USB_D−` | IO | Native USB-Serial/JTAG through USBLC6-2 ESD protection |
-| 20 | `USB_D+` | IO | |
-| 21 | `TFT_DC` | O | |
-| 38 | `SD_CMD` | IO | SDMMC 1-bit at 40 MHz. 10 kΩ pull-ups on 3V3_SW (D1–D3 also pulled up) |
+| 2 | `KEY_INT` | I | TCA8418 INT (open-drain), 10 kΩ pull-up. **ext1 wake, ANY_LOW** when the lid is open |
+| 3 | `LID` | I | DRV5032FB push-pull output: **high = lid open**. **ext1 wake, ANY_HIGH** when the lid is closed |
+| 4 | `PWM_DOME` | O | 2N7002 → 2 × blue LED from 5V_SW |
+| 5 | `LED_RED` | O | Status red (direct drive, about 4 mA) |
+| 6 | `LED_YEL` | O | Status yellow |
+| 7 | `LED_GRN` | O | Status green |
+| 8 | `LED_DOTS` | O | 2 × red dots above the screen |
+| 9 | `LED_COVER` | O | Through the hinge: cover yellow LED + exterior dot. RTC-capable, so the ultra-low-power (ULP) core can blink a heartbeat while asleep (optional) |
+| 10 | `TFT_SCK` | O | SPI2 at 80 MHz |
+| 11 | `TFT_MOSI` | O | |
+| 12 | `TFT_DC` | O | |
+| 13 | `TFT_RST` | O | |
+| 14 | `PWM_BL` | O | 2N7002 → TFT backlight, LEDC at 20 kHz |
+| 15 | `EN_3V3_SW_N` | O | Q2 gate. Floating = off |
+| 16 | `EN_5V` | O | U3 EN. Floating = off |
+| 17 | `I2S_BCLK` | O | |
+| 18 | `I2S_LRCLK` | O | |
+| 21 | `I2S_DOUT` | O | |
+| 38 | `SD_CMD` | IO | SDMMC 1-bit. Pull-ups on 3V3_SW |
 | 39 | `SD_CLK` | O | |
 | 40 | `SD_D0` | IO | |
-| 41 | `TFT_MOSI` | O | SPI2 via GPIO matrix, 80 MHz |
-| 42 | `TFT_SCK` | O | |
-| 43 | `I2C_SDA` | IO | Shared with U0TXD. The ROM boot log toggles SDA while SCL is idle, which produces only START/STOP conditions and is harmless. **Console must be USB-CDC** |
-| 44 | `I2C_SCL` | O | Shared with U0RXD. 4.7 kΩ pull-ups on both lines to 3V3_AO. 400 kHz |
-| 45 | `I2S_DOUT` | O | **Strap** (VDD_SPI): must be low at boot. 100 kΩ pull-down, and the amplifier input does not drive this pin |
-| 46 | `TFT_BL` | O | LEDC PWM at 20 kHz. **Strap**, but only matters when GPIO0 is low. 100 kΩ pull-down, so the backlight is off at reset |
-| 47 | `I2S_BCLK` | O | |
-| 48 | `I2S_LRCLK` | O | |
+| 41 | `SD_DET` | I | Pull-up on 3V3_SW |
+| 42 | `VBUS_DET` | I | 100 k / 200 k divider from VBUS |
+| 46 | `LED_WINDOW` | O | 2 × green LEDs behind the green status window. **Strap**, but only matters when GPIO0 is low. Internal pull-down = off at boot |
+| 47 | `I2C_SDA` | IO | 4.7 kΩ pull-up to 3V3_AO. TCA8418 only, 400 kHz |
+| 48 | `I2C_SCL` | O | |
+| 43 / 44 | spare | — | UART0 TX/RX test pads for debug |
+| 45 | spare | — | Strap (VDD_SPI), left unconnected |
+| 19 / 20 | `USB_D− / D+` | IO | Native USB-Serial/JTAG through USBLC6-2 |
 
-### 3.1 TCA9555 I/O expander (mainboard, I²C 0x20, on 3V3_AO)
+**Wake strategy:** the ext1 wake is configured differently for each kind of sleep. If the lid is closed, wake on `LID` going high. If the device went idle with the lid open, wake on `KEY_INT` going low.
 
-| Pin | Net | Dir | Notes |
+### 3.1 TCA8418 key matrix (mainboard, I²C 0x34)
+
+| | C0 | C1 | C2 | C3 | C4 | Location |
+|---|---|---|---|---|---|---|
+| **R0** | 1 | 2 | 3 | 4 | 5 | Cover |
+| **R1** | 6 | 7 | 8 | 9 | 0 | Cover |
+| **R2** | WHITE_L (Back) | WHITE_R (OK) | DARK_1 (Mode) | DARK_2 (Search) | — | Cover |
+| **R3** | UP | DOWN | LEFT | RIGHT | — | Main body |
+| **R4** | A (round) | VOICE (red pill) | REG (blue pill) | MENU (small red) | — | Main body |
+
+Rows R0–R2 and columns C0–C4 run to the cover (8 lines). Rows R3–R4 stay on the mainboard and share C0–C3 there. The TCA8418 debounces in hardware and queues key events in a 10-deep FIFO.
+
+🔶 One LCSC listing marks the TCA8418 "NRND" ([C138713](https://www.lcsc.com/product-image/C138713.html)). It is in stock, and Stage 2 will confirm the lifecycle before ordering.
+
+### 3.2 Hinge harness: 10 conductors, JST-SH 1.0 mm at **both** ends (no soldering)
+
+| Pin | 1–3 | 4–8 | 9 | 10 |
+|---|---|---|---|---|
+| Signal | R0, R1, R2 | C0–C4 | `LED_COVER` | GND |
+
+The harness is made of pre-crimped loose SH leads (28–30 AWG silicone). You thread the bare crimped contacts through the 4.57 mm bore, then click them into the housings (§5.4). The bundle is about 2.9 mm in diameter.
+
+### 3.3 LEDs (all discrete)
+
+| Ref | Location | Part | Drive |
 |---|---|---|---|
-| P00–P03 | `BTN_UP/DOWN/LEFT/RIGHT` | I | D-pad. 10 kΩ pull-ups to 3V3_AO, switch to GND |
-| P04 | `BTN_A` | I | Large circular action/scan button |
-| P05 | `BTN_VOICE` | I | Red pill |
-| P06 | `BTN_REG` | I | Blue pill (Registered toggle) |
-| P07 | `BTN_MENU` | I | Small red indicator button under the speaker grille |
-| P10 | `LID_N` | I | DRV5032FB push-pull output, low when the lid is closed (magnet present) |
-| P11 | `SD_DET_N` | I | Pull-up goes to **3V3_SW**, so it reads low in sleep and causes no wake or leakage |
-| P12 | `VBUS_DET` | I | 100 k / 200 k divider from VBUS. Plugging in USB wakes the device |
-| P13 | `EN_3V3_SW_N` | O | Gate of Q2. 100 kΩ pull-up keeps the rail off at power-on reset (POR) |
-| P14 | `EN_5V` | O | U3 EN. 100 kΩ pull-down keeps the rail off at POR |
-| P15 | `CAM_PWDN` | O | High = sensor standby. Held low whenever 3V3_SW is off |
-| P16 | `TFT_RST_N` | O | Held low whenever 3V3_SW is off |
-| P17 | *spare* | — | Test pad |
+| D_DOME1/2 | Behind the blue scanner dome | 0603 blue (JLC basic) | 5V_SW, 2N7002, PWM |
+| D_R / D_Y / D_G | Three status lights beside the dome | 0603 red / yellow / green (basic) | GPIO direct, PWM |
+| D_DOT1/2 | Two red dots above the screen | 0603 red (basic) | GPIO direct |
+| D_WIN1/2 | Green status window | 0603 green (basic) | GPIO direct |
+| D_CY | Cover inner yellow light | 0603 yellow (basic) | `LED_COVER` |
+| D_CX | Cover **exterior** dot, visible when closed | 1206 **reverse-mount** yellow (shines through a PCB hole) | `LED_COVER`, in parallel with D_CY |
 
-### 3.2 TCA8418 keypad controller (cover board, I²C 0x34)
-
-The keys sit in a 4 × 4 matrix (ROW0–3 × COL0–3) with 2 positions unused. The TCA8418 scans and debounces the keys in hardware and queues events in a 10-deep FIFO, so firmware cannot miss a key press. ([LCSC C138713](https://www.lcsc.com/product-image/C138713.html) — one LCSC mirror marks the TCA8418 as "not recommended for new designs". 🔶 Stage 2 will lay out a TCA9555-based matrix footprint as a fallback.)
-
-| | COL0 | COL1 | COL2 | COL3 |
-|---|---|---|---|---|
-| **ROW0** | 1 | 2 | 3 | 4 |
-| **ROW1** | 5 | 6 | 7 | 8 |
-| **ROW2** | 9 | 0 | WHITE_L (Back) | WHITE_R (OK) |
-| **ROW3** | DARK_1 (Mode) | DARK_2 (Scan) | — | — |
-
-### 3.3 Hinge harness (8 conductors, JST-SH 1.0 mm on the mainboard, soldered pads on the cover)
-
-| Pin | Signal | Notes |
-|---|---|---|
-| 1 | `3V3_AO` | TCA8418 supply, < 1 mA |
-| 2 | `GND` | |
-| 3 | `I2C_SDA` | |
-| 4 | `I2C_SCL` | |
-| 5 | `KEY_INT` | TCA8418 INT, open-drain, wired-OR on the mainboard |
-| 6 | `5V_SW` | Cover LEDs, ≤ 150 mA at full white |
-| 7 | `LED_DATA_C` | DOUT of the last mainboard LED (#8) |
-| 8 | `GND` | LED current return |
-
-The wires are 28–30 AWG silicone, ≈ 0.75 mm OD each, for a bundle of about 2.6 mm. That passes through a stainless tube with 4.57 mm ID (§5.3).
-
-### 3.4 LED chain (one GPIO, 12 LEDs, 5 V)
-
-| # | Location | Part | Board / side | Role |
-|---|---|---|---|---|
-| 1–3 | Behind the cyan scanner dome | SK6812MINI-E (reverse-mount, shines through a PCB cut-out) | Mainboard / SMD side faces rear | Cyan glow, scan sweep, voice pulse |
-| 4–6 | Red, yellow, green status lenses | SK6812MINI-E | Mainboard | Flash in sync with voice and scan |
-| 7–8 | Two red dots above the screen | SK6812MINI-E | Mainboard | "Talking" indicators |
-| 9 | Yellow indicator lens, cover inner face | SK6812MINI-E (shines inward through cut-out) | Cover / SMD on outer side | Notification / keypad-buffer status |
-| 10–12 | Exterior LED strip on the closed cover | WS2812B-2020 (top-emitting, faces outward) | Cover / SMD on outer side | Open/close sweep, low-battery blink |
-
-Brightness is capped in firmware: 25 % default, 60 % maximum. Full white on all 12 LEDs would be 720 mA, which neither the battery nor the hinge wire is sized for.
+The dome and status LEDs pulse with the voice envelope (§7.4).
 
 ---
 
-## 4. Board-level summary (input to Stage 2)
+## 4. Boards (input to Stage 2)
 
-| Board | Size 🔶 | Layers | SMD side | THT side |
-|---|---|---|---|---|
-| **Mainboard** | ≈ 110 × 158 mm, shaped to the body | 4 (signal / GND / power / signal) for camera DVP and USB integrity | **Rear** (faces battery and back shell): ESP32-S3, converters, amp, expander, SD, USB-C, FPC, JST, SK6812MINI-E ×8 (reverse-mount) | **Front**: 8 tactile switches (6×6×7 mm), TFT header, OLED header |
-| **Cover daughterboard** | ≈ 104 × 112 mm | 2 | **Outer** (faces cover's outer shell): TCA8418, SK6812MINI-E, WS2812B-2020 ×3, passives, harness pads | **Inner**: 14 tactile switches |
+| Board | Size 🔶 | SMD side (JLC) | Other side |
+|---|---|---|---|
+| **Mainboard** | ≈ 94 × 130 mm, 2-layer | **Front** (faces the screen): ESP32-S3, converters, amp, TCA8418, SMD speaker, microSD, USB-C, ZIF, JST-SH, 8 SMD tactile switches, LEDs | **Rear**: only the 4×AA THT holder, soldered by JLC (THT / global sourcing) |
+| **Cover board** | ≈ 82 × 96 mm, 2-layer | **Inner** (faces the keypad): 14 SMD tactile switches, JST-SH, 2 LEDs, 3 resistors | Nothing |
 
-**Keep-outs:** No parts taller than 1.0 mm on the mainboard rear inside the battery-bay footprint (the bay floor sits 1.4 mm behind the PCB). The ESP32-S3 antenna sits at the **top edge**, outside any copper or battery area, with ≥ 15 mm clearance and no ground pour. The antenna faces a plastic-only region of the shell beside the dome.
+**Keep-outs:** The ESP32 antenna sits at the top edge in the dome band, with ≥ 15 mm of no copper beyond it. Nothing taller than 2.2 mm goes under the TFT footprint, because the TFT rests on a printed spacer frame. THT battery pins land outside the switch areas.
+
+### 4.1 Keeping JLC PCBA cheap
+
+- **Panelize** both boards into one 2-layer panel (about 180 × 132 mm, joined with V-score/mouse bites). That gives one order, **one setup fee**, and each extended part is paid once.
+- **About 10 extended parts:** ESP32-S3 module, TPS63060 (counted once for both), MAX98357A, TCA8418, DRV5032, USB-C, microSD socket, ZIF connector, JST-SH 10P (counted once for both boards), SMD speaker, reverse-mount LED. Everything else (LEDs, R/C, AO3401A, 2N7002, USBLC6, tactile switches) is a basic part or a preferred-extended part, to be checked in Stage 2.
+- **One THT part** (the battery holder). If JLC cannot source it, the fallback is 2 solder joints by hand.
+- JLC economic PCBA assembles at least **2 boards**, so the second set of parts gives you a spare device or spare boards.
 
 ---
 
-## 5. Mechanical envelope 🔶 (preliminary; `PCB_DIMENSIONS.json` will supersede it)
+## 5. Mechanical envelope 🔶 (anime-traced; `PCB_DIMENSIONS.json` will supersede it)
 
-**Coordinate system:** the origin is at the bottom-left corner of the main body's front face. +X points right, +Y up, and +Z out of the front face toward the user, so the inside of the body is at negative Z. Units are mm.
+**Coordinates:** the origin is the bottom-left corner of the main body's front face. +X points right, +Y up, +Z toward the user. Units are mm.
 
-### 5.1 Overall form
+### 5.1 Form (from the two reference images)
 
 | Part | W × H × D | Notes |
 |---|---|---|
-| Main (left) body | **118 × 166 × 30** | Pokédex red. The top band (Y 128–166) stays visible when the device is closed and carries the dome and R/Y/G lights |
-| Flip cover (right) | **118 × 128 × 13** | Hinged on the main body's **right edge (X = 118)**. It swings right to open; when closed it covers the screen and controls. The free top corner has a 22 mm × 45° chamfer that matches a step in the main body |
-| Closed stack | 118 × 166 × ≈ 44 | Includes a 1 mm closing lip |
-| Mass 🔶 | ≈ 330 g with 4 × AA (≈ 92 g) | |
+| **Main body (left)** | **100 × 136 × 26** | Pokédex red. A top band (Y 112–136) carries the dome and lights and stays visible when the device is closed. A diagonal shoulder groove runs from the band down to the hinge |
+| **Hinge spine** | Ø12 barrel along X = 106, Y 4–108 | Separate cylindrical spine between the halves, as in the anime |
+| **Cover (right)** | **88 × 104 × 7.5** | **Thin**, with no batteries or ICs. The hinge-side top corner has a 16 mm × 45° chamfer that follows the main body's shoulder |
+| Closed | 112 × 136 × ≈ 34 | |
+| Mass 🔶 | ≈ 230 g with cells | |
 
-### 5.2 Z-stack of the main body
+### 5.2 Z-stack
 
-| Z (mm) | Layer |
+**Main body (26 mm):**
+
+| Layer | Thickness (mm) |
 |---|---|
-| 0 to −2.0 | Front plate (Matte Black bezel inserts in the red plate) |
-| −2.0 to −7.5 | TFT module (glass + backlight + PCB) in a front-plate pocket |
-| −7.5 to −10.0 | Header spacer (low-profile socket strip) |
-| −10.0 to −11.6 | **Mainboard** (THT switches on the front; caps have 8 mm plungers) |
-| −11.6 to −15.0 | SMD components: ESP32 (3.1 mm) and USB-C (3.3 mm) placed **above** the battery zone |
-| −13.0 to −27.5 | **4 × AA bay** (flat row, Ø14.5 mm cells), lower-rear region only |
-| −27.5 to −30.0 | Battery door / rear shell |
+| Front plate | 1.6 |
+| TFT glass and backlight | 2.4 |
+| Printed spacer frame (SMD parts ≤ 2.2 mm underneath) | 2.5 |
+| Mainboard | 1.6 |
+| AA holder (Keystone 2477 height) | 16.0 |
+| Rear shell with snap battery door | 1.6 |
+| Clearances | ≈ 0.3 |
 
-### 5.3 Key positions (front face unless noted)
+**Cover (7.5 mm):**
 
-| Feature | Centre (X, Y) | Size | Notes |
+| Layer | Thickness (mm) |
+|---|---|
+| Inner plate (keys flush) | 1.5 |
+| Key-cap flange | 0.8 |
+| SMD tactile switch, 5.1 × 5.1 × 1.5 | 1.5 |
+| Cover board | 1.6 |
+| Clearance | 0.4 |
+| Outer shell | 1.6 |
+
+### 5.3 Main body front face
+
+| Feature | Centre (X, Y) | Size | Finish |
 |---|---|---|---|
-| Scanner dome | (25, 146) | Ø32 lens, Ø40 silver ring | Translucent cyan diffuser plus optional clear acrylic dome. 3 LEDs behind a 10 mm light cavity |
-| R / Y / G lights | (52, 154) / (62, 154) / (72, 154) | Ø5 | Coloured translucent light pipes |
-| Power slide switch | Top edge, X = 96 | 8 × 4 slot | |
-| Screen window | (59, 91) | 75 × 51 (active area 73.4 × 49.0) | Black bezel plate 104 × 70 |
-| Red indicator dots | (52, 121) / (66, 121) | Ø2.5 | Inside the bezel, above the window |
-| Speaker grille | (42, 59) | 22 × 7 slots | 28 mm speaker sits in front of the mainboard |
-| Red indicator button (MENU) | (76, 59) | Ø6 | |
-| Large action button (A / SCAN) | (22, 28) | Ø22 | Matte Black |
-| Red pill (VOICE) / blue pill (REG) | (50, 42) / (78, 42) | 22 × 7 | |
-| Green OLED window | (64, 24) | 30 × 11 | Translucent green filter over the white OLED |
-| D-pad | (98, 24) | 28 × 28 cross | Matte Black |
-| Battery bay (rear) | (59, 36) | 64 × 60 opening | Door with one M2.5 screw into a brass insert, plus 2 hook tabs |
-| Camera (rear) | (59, 146) | Ø8 lens, Ø16 bezel | Above the battery bay; 40 mm FPC to the mainboard |
-| USB-C (left side wall) | Y = 112, Z = −13 | 9.5 × 3.8 slot | |
-| microSD (left side wall) | Y = 92, Z = −13 | 13 × 2.5 slot | Push-push |
-| Hinge axis | X = 118, Z = −4 | Ø6.35 tube | Y 4 – 124 |
-| Latch magnets | Main (4, 64) ↔ cover free edge | 1/4″ × 1/4″ N45 | |
-| Lid-sense magnet / Hall IC | Main (4, 100) | | ≥ 30 mm from the latch magnet, which never moves relative to the Hall IC |
+| Scanner dome | (20, 124) | Ø22 lens, Ø28 ring | Translucent blue/cyan print + optional clear acrylic dome. Silver silk ring |
+| Red / yellow / green lights | (42, 130) / (50, 130) / (58, 130) | Ø4 | Translucent light pipes |
+| Bezel (white/light grey, rounded) | (48, 76) | 74 × 60 | Light-grey PLA |
+| Screen window | (48, 78) | 59 × 44.5 (active 57.6 × 43.2) | Glossy black surround |
+| Red dots above the screen | (42, 103) / (54, 103) | Ø2 | Lit |
+| Speaker grille (bezel, bottom-right) | (74, 51) | 5 slots, 10 × 6 | Speaker underneath on the PCB |
+| Small red MENU button (bezel, bottom-left) | (16, 50) | Ø5 | |
+| Black round A button | (16, 26) | Ø16 | Matte black |
+| Red pill / blue pill | (38, 36) / (58, 36) | 16 × 4 | |
+| Green status window | (48, 19) | 30 × 12 | Translucent green |
+| D-pad | (82, 22) | 24 × 24 cross | Matte black |
+| USB-C / microSD (left side wall) | Y = 92 / Y = 72 | 9.5 × 3.8 / 13 × 2.5 slots | |
+| Battery door (rear) | (50, 36) | 68 × 62 | Snap latch, no screw |
+| Latch magnet (body) / Hall IC (on PCB) | (3, 30) / (3, 90) | 1/4″ × 1/8″ | Magnet pressed in; ≥ 30 mm from the Hall IC |
 
-### 5.4 Hollow-core steel-pin barrel hinge
+### 5.4 Hinge
 
-The hinge pin is a **stainless tube, 1/4″ OD × 0.18″ (4.57 mm) ID**, about 120 mm long. It passes through four printed knuckles: K1 (body, top), K2 (cover), K3 (body) and K4 (cover, bottom).
+The hinge is a **stainless tube, 1/4″ OD × 0.18″ ID**, 104 mm long, running through 4 printed knuckles: K1 (body) and K3 (body) are fixed, K2 and K4 (cover) rotate. The tube is pressed into K1 and glued with a drop of CA glue.
 
-- K1 is **fixed to the tube** with a press fit and a drop of CA glue. The cover knuckles K2 and K4 rotate on the tube with 0.2 mm clearance.
-- The harness enters the **top open end** of the tube through a printed elbow channel in K1, runs inside the tube, and leaves the **bottom open end** through an elbow in K4 into the cover.
-- Opening the cover through 180° only **twists** the bundle along about 110 mm of length. The wires never bend at a sharp radius, and the tube needs no cross-drilling.
+The harness enters the tube's top end through an elbow in K1 and leaves the bottom end through an elbow in K4. The wires **only twist** (180° over about 100 mm), with no sharp bends. The Ø12 printed barrel around the tube gives the chunky anime spine.
 
-### 5.5 Cover inner face (cover coordinates with the cover open; X = 0 at the hinge)
+### 5.5 Cover inner face (X = 0 at the hinge, cover open)
 
 | Feature | Centre (X, Y) | Size |
 |---|---|---|
-| Decorative black panel | (59, 110) | 92 × 18 |
-| Blue keypad, 2 rows × 5 (1–5 / 6–9, 0) | X = 21, 40, 59, 78, 97; Y = 88 and 73 | 15 × 11 keys |
-| White square keys (Back / OK) | (33, 52) / (55, 52) | 13 × 13 |
-| Yellow LED lens | (82, 52) | Ø5 |
-| Dark mode keys (MODE / SCAN) | (35, 30) / (83, 30) | 32 × 8 |
-| Exterior LED strip (outer face) | (59, 112) | 44 × 3 slit, 3 LEDs |
+| Black screen panel (decorative glossy black; 🔶 optional real OLED later) | (46, 86) | 64 × 20 |
+| Blue keypad 2 × 5 (1–5 / 6–0) | X = 20, 33, 46, 59, 72; Y = 63, 52 | 11 × 9 keys |
+| White square keys | (20, 37) / (33, 37) | 10 × 10 |
+| Dark rectangular keys | (24, 15) / (52, 15) | 22 × 7 |
+| Yellow light | (74, 15) | Ø5 |
+| Exterior dot (outer face) | (74, 23) | Ø3 |
+| Latch magnet / Hall sense magnet | Free edge, facing (3, 30) / (3, 90) when closed | 1/4″ × 1/8″ |
+
+### 5.6 What you assemble (no soldering)
+
+1. Slide the TFT flex into the ZIF connector and close the latch. Lay the TFT on its spacer frame.
+2. Thread the 10 pre-crimped harness leads through the hinge tube, then click them into the two JST-SH housings.
+3. Press the tube into K1 with a drop of CA glue, and press 3 magnets into their pockets.
+4. Plug both housings into their boards. Drop the mainboard into the front plate and the cover board into its inner plate.
+5. Drive 6 thread-forming screws: 4 for the main body, 2 for the cover.
+6. Snap on the battery door. Insert 4 × AA and the microSD card.
 
 ---
 
-## 6. UI design (LVGL 9, 480 × 320 landscape)
+## 6. UI design (LVGL 9, 320 × 240 landscape)
 
-### 6.1 Visual language (from the web app screenshots)
+### 6.1 Displays
+
+The main screen is a colour **IPS LCD** (backlit TFT), **not OLED**. Colour OLEDs at 2.8″ are not a commodity hobby part; small ones (1.5″, 128 × 128) cost about $15–20 and are smaller than the anime screen. IPS gives wide viewing angles, deep colour and good daylight readability at the lowest cost.
+
+The green window is a backlit status light by default. 🔶 Optional upgrade: a 0.96″ monochrome OLED behind it.
+
+### 6.2 Visual language (matches the web app)
 
 | Token | Value | Use |
 |---|---|---|
-| `shell_red` | `#D7263D` | Frames, headers |
-| `lcd_green` | `#C5D6A1` with a 1 px dot-matrix overlay | Screen background (matches the web app's pages) |
-| `lcd_ink` | `#1D2B17` | Text, 2 px tile borders |
-| `lcd_dim` | `#6E7F57` | Secondary text ("No.001") |
-| `accent_blue` | `#3D6EBF` | Buttons, selection |
-| `accent_yellow` | `#F3C63F` | "Registered" badge |
-| `scan_cyan` | `#36C5F0` | Scan mode, voice waveform |
-| Type colours | The 18 standard type colours as 10 px squares | Same as the web app's type chips |
-| Fonts | **Press Start 2P** (OFL) for headings, **VT323** (OFL) for body | Converted with `lv_font_conv` at 8/12/16/24 px |
+| `lcd_green` | `#C5D6A1` with a dot-matrix overlay | Screen background |
+| `lcd_ink` | `#1D2B17` | Text, 2 px borders |
+| `lcd_dim` | `#6E7F57` | "No.001" labels |
+| `shell_red` | `#D7263D` | Headers |
+| `accent_blue` | `#3D6EBF` | Selection |
+| `accent_yellow` | `#F3C63F` | ★ Registered |
+| Type chips | The 18 standard type colours | Same squares as the web app |
+| Fonts | Press Start 2P + VT323 (both OFL), converted with `lv_font_conv` | |
 
-Pixel sprites are drawn at **2× nearest-neighbour scale** (96 → 192 px) to keep them crisp.
+Sprites are 96 px, drawn at 1× in the grid and 2× (192 px) on the entry screen.
 
-### 6.2 Screens (wireframes)
+### 6.3 Screens (320 × 240)
 
-**INDEX** (mirrors the web app's "National Index" spread; 6 tiles per page)
+**INDEX:** 4 tiles per page (2 × 2), 257 pages.
 ```
-┌──────────────────────────────────────────────────────────────┐
-│ NATIONAL INDEX            TYPE:Any GEN:All     1–6 / 1025   │  ← header (red)
-│ ·········································································│
-│ ┌────────────┐ ┌────────────┐ ┌────────────┐                │
-│ │No.001      │ │No.002      │ │No.003      │                │
-│ │  [sprite]  │ │  [sprite]  │ │  [sprite]  │   ★ = registered│
-│ │ Bulbasaur ★│ │  Ivysaur   │ │  Venusaur  │                │
-│ │   ■ ■      │ │   ■ ■      │ │   ■ ■      │                │
-│ └────────────┘ └────────────┘ └────────────┘                │
-│ ┌────────────┐ ┌────────────┐ ┌────────────┐                │
-│ │No.004 ...  │ │No.005 ...  │ │No.006 ...  │                │
-│ └────────────┘ └────────────┘ └────────────┘                │
-│ PAGE 1/171   ◄► page  ▲▼ row  A open  hold-A random          │
-└──────────────────────────────────────────────────────────────┘
+┌──────────────────────────────────────┐
+│ NATIONAL INDEX        1–4 / 1025     │
+│ ┌────────────────┐ ┌────────────────┐│
+│ │No.001  [sprite]│ │No.002  [sprite]││
+│ │Bulbasaur ★  ■■ │ │Ivysaur      ■■ ││
+│ └────────────────┘ └────────────────┘│
+│ ┌────────────────┐ ┌────────────────┐│
+│ │No.003  ...     │ │No.004  ...     ││
+│ └────────────────┘ └────────────────┘│
+│ B index · A open · hold A random     │
+└──────────────────────────────────────┘
 ```
-**ENTRY** has four tabs. The MODE key (DARK_1) or D-pad ◄► cycles through them. Each tab is described below.
+
+**ENTRY** has four tabs. MODE (DARK_1) or D-pad ◄► cycles them.
 
 | Tab | Contents |
 |---|---|
-| **INFO** | 2× sprite · `No.025` · name · genus ("Mouse Pokémon") · type chips · height (m) and weight (kg) · abilities (hidden ability marked) · flavour text in a scrolling box · `REGISTERED ✓/—` badge |
-| **STATS** | Six horizontal bars (HP/Atk/Def/SpA/SpD/Spe) scaled to 255, with base-stat total and numeric values. Bars animate in from 0 |
-| **MOVES** | Scrollable list: level / move name / type chip / power / accuracy. Filter cycles through Level-up → TM → Egg (blue pill held) |
-| **EVO** | Evolution chain shown as horizontal sprite nodes with method labels (`Lv.16`, `Thunder Stone`, `Friendship`). Up/Down picks a node; A jumps to it |
+| **INFO** | 2× sprite · No. · name · genus · type chips · height and weight · abilities (hidden ability marked) · scrolling flavour text with live voice waveform · ★ Registered |
+| **STATS** | 6 animated bars plus base-stat total (BST) |
+| **MOVES** | Scrolling list: level / move / type / power / accuracy. Hold REG to cycle Level → TM → Egg |
+| **EVO** | Chain of sprite nodes with method labels. A jumps to the selected node |
 
-```
-┌──────────────────────────────────────────────────────────────┐
-│ No.025  PIKACHU                       [INFO]STATS MOVES EVO  │
-│ ┌──────────┐  Mouse Pokémon            ■ ELECTRIC            │
-│ │          │  HT 0.4 m   WT 6.0 kg                           │
-│ │ [sprite] │  ABIL Static / Lightning Rod (H)                │
-│ │   2×     │ ┌──────────────────────────────────────────────┐│
-│ └──────────┘ │ flavour text (scrolls while voice plays)     ││
-│  ★ REGISTERED│ ▁▃▅▇▅▃▁▃▅▇▅▃▁  ← live voice waveform          ││
-│              └──────────────────────────────────────────────┘│
-│ B index  ◄► tab  VOICE read  REG toggle  0-9 jump            │
-└──────────────────────────────────────────────────────────────┘
-```
+**KEYPAD OVERLAY:** typing a digit on the cover opens `JUMP TO No. 0 2 5 _` with a live name preview. It jumps on OK, on the 4th digit, or after 1.5 s idle. BACK deletes a digit.
 
-**KEYPAD OVERLAY** appears from any screen when a digit is pressed:
-```
-                ┌───────────────────────┐
-                │  JUMP TO No. 0 2 5 _  │   OK = go · BACK = ⌫ · auto-go 1.5 s
-                │  ▸ Pikachu            │   (live name preview from index)
-                └───────────────────────┘
-```
-Digits fill a 4-digit buffer (1–1025). The overlay jumps on OK, on the 4th digit, or after 1.5 s of inactivity once the buffer holds a valid number. A number above 1025 shakes the box and lights the yellow LED red.
+**SEARCH** (DARK_2): T9 multi-tap name search on the cover keypad (2 = ABC …) with a live filtered list.
 
-**MENU** (red indicator button) is a list of the web app's controls:
-`Search name (T9 multi-tap on keypad) · Type filter · Gen filter (1–9 via keypad) · Sort (No./Name/Height/Weight/BST) · Registered only · Random · Sound On/Off & volume · Brightness · Wi-Fi setup · Sleep timeout · Battery & about`
+**MENU** (small red button): Type filter · Gen filter (keypad 1–9) · Sort (No./Name/Height/Weight/BST) · Registered only · Random · Sound / volume · Brightness · Sleep timeout · Battery · About. Optional Wi-Fi items appear only if Wi-Fi is enabled (§7.5).
 
-**SCAN** (DARK_2, or hold the large button for 1 s):
-```
-┌──────────────────────────────────────────────────────────────┐
-│ SCANNING…  ◜◝ ◟◞        [live 320×240 preview, centred]     │
-│              ┌───────────────────────┐                       │
-│              │                       │  A = capture          │
-│              │   [ camera preview ]  │  B = cancel           │
-│              │                       │                       │
-│              └───────────────────────┘                       │
-│ ▕██████████░░░░░░▏ uploading…  (dome sweeps cyan)            │
-└──────────────────────────────────────────────────────────────┘
-```
-The result card shows `IDENTIFIED: No.025 Pikachu · 92 %`, auto-opens the ENTRY screen, and plays the voice readout. If there is no match, it shows `NO POKÉMON DETECTED` and the reason, and blinks the red status LED.
+### 6.4 Control map
 
-**OLED status line (128 × 32)**
-```
-No.025 ★  INFO      ▮▮▮▯ 72%
-♪ ON   WiFi ▂▄▆    REG 152/1025
-```
-
-### 6.3 Control map
-
-| Control | Short press | Long press (≥ 1 s) |
+| Control | Short press | Long press |
 |---|---|---|
-| D-pad | Navigate (Index: ◄► page, ▲▼ row) | Repeat |
-| Large round button | **A**: select / open | **Random** entry (matches the web app's "A RANDOM") |
-| Red pill | **VOICE**: play/stop readout | Play cry only |
-| Blue pill | **REG**: toggle Registered/Caught | Cycle the moves filter (Moves tab) |
-| Red indicator button | **MENU** | Mute / unmute |
-| 0–9 (cover) | Keypad jump (T9 letters in Search) | — |
-| White left | **BACK** (B / ⌫; returns to Index, like "B INDEX") | Home (Index page 1) |
-| White right | **OK** / confirm | — |
-| Dark 1 | **MODE**: INFO → STATS → MOVES → EVO | Previous tab |
-| Dark 2 | **SCAN** | Re-scan the last photo |
-| Lid close / open | Sleep / wake | — |
+| D-pad | Navigate / page | Repeat |
+| Black round **A** | Select / open | **Random** entry |
+| Red pill | **VOICE** readout, play/stop | Cry only |
+| Blue pill | **REG** toggle Registered | Moves filter |
+| Small red button | **MENU** | Mute |
+| 0–9 | Jump-to-number / T9 | — |
+| White L / White R | **BACK** (B / ⌫) / **OK** | Home / — |
+| Dark 1 / Dark 2 | **MODE** (tabs) / **SEARCH** | Previous tab / clear search |
+| Lid | Close = sleep, open = wake | — |
 
-### 6.4 State machine
+### 6.5 State machine
 
 ```mermaid
 stateDiagram-v2
   [*] --> Boot
   Boot --> Sleep: lid closed
-  Boot --> Index: lid open (splash 1.2 s, LED sweep)
+  Boot --> Index: lid open (1 s splash, LED sweep)
   Index --> Entry: A / OK
   Entry --> Index: BACK
-  Entry --> Entry: MODE (Info→Stats→Moves→Evo) / ◄► / jump via Evo
-  Index --> KeypadOverlay: digit
-  Entry --> KeypadOverlay: digit
-  KeypadOverlay --> Entry: OK / 4th digit / 1.5 s
-  KeypadOverlay --> Index: BACK on empty buffer
+  Entry --> Entry: MODE / ◄► / Evo jump
+  Index --> Keypad: digit
+  Entry --> Keypad: digit
+  Keypad --> Entry: OK / 4th digit / 1.5 s
+  Keypad --> Index: BACK on empty
+  Index --> Search: DARK_2
+  Search --> Entry: OK on result
+  Search --> Index: BACK
   Index --> Menu: MENU
   Entry --> Menu: MENU
-  Menu --> Index: apply filter / sort / search
-  Menu --> Settings
-  Settings --> Menu: BACK
-  Index --> ScanPreview: SCAN
-  Entry --> ScanPreview: SCAN
-  ScanPreview --> Uploading: A (capture JPEG)
-  ScanPreview --> Index: BACK
-  Uploading --> ScanResult: HTTP 200
-  Uploading --> ScanError: timeout / no Wi-Fi / refusal
-  ScanResult --> Entry: auto 1.5 s (plays voice)
-  ScanError --> ScanPreview: A retry
-  Entry --> Speaking: VOICE
+  Menu --> Index: apply / BACK
+  Entry --> Speaking: VOICE / jump with auto-voice on
   Speaking --> Entry: end / VOICE
   state "Any awake state" as Any
-  Any --> Sleep: lid closed / idle 90 s
+  Any --> Sleep: lid closed / 90 s idle
   Any --> LowBattery: V_bat < 3.6 V
-  Sleep --> Boot: KEY_INT (lid open, key, USB)
-  LowBattery --> [*]: save state, deep sleep
+  Sleep --> Boot: lid opens (LID↑) or key (KEY_INT↓)
+  LowBattery --> Sleep: save state
 ```
-
-Idle behaviour: after 30 s with no input the backlight dims to 15 %. After 90 s (configurable from 30 s to 10 min) the device deep-sleeps. Wake returns to the last screen, which is restored from RTC memory and NVS.
 
 ---
 
@@ -534,106 +454,73 @@ Idle behaviour: after 30 s with no input the backlight dims to 15 %. After 90 s 
 
 | Layer | Choice |
 |---|---|
-| Build | PlatformIO, `espressif32` platform, Arduino-ESP32 3.x core (ESP-IDF 5.x). `arduino-cli` build kept in CI for verification |
-| Console | **USB-CDC on boot** (`ARDUINO_USB_CDC_ON_BOOT=1`), because UART0 pins are the I²C bus |
-| Display | LovyanGFX (ST7796, SPI DMA) feeding LVGL 9 with two 480 × 40 partial buffers in internal RAM; sprite caches in PSRAM |
-| Camera | `esp32-camera` (SVGA JPEG for upload, QVGA RGB565 for preview) |
-| Audio | I²S standard mode, 16 kHz mono WAV streamed from SD. An RMS envelope at 30 Hz drives the waveform widget and LEDs |
-| Input | Interrupt-driven task on `KEY_INT`: drains the TCA8418 FIFO and diffs the TCA9555 port |
-| LEDs | RMT-driven SK6812 (GRB) with an effect engine (breath, sweep, voice-sync, blink) |
-| Net | WiFiManager captive portal for setup. `HTTPClient` + `WiFiClientSecure` with a pinned root CA bundle |
-| Storage | microSD (FAT32) for content; NVS for settings, the Registered bitset (1025 bits = 129 bytes) and the API key |
-| Power | `pm_manager`: rail sequencing, back-power-safe pin parking, ext1 wake, battery sampling |
+| Build | PlatformIO, Arduino-ESP32 3.x (ESP-IDF 5.x), USB-CDC console; verified with `arduino-cli` |
+| Display | LovyanGFX ST7789 → LVGL 9, 2 × 320 × 30 partial buffers |
+| Audio | I²S, 16 kHz mono WAV from SD. RMS envelope at about 30 Hz drives the LEDs and waveform |
+| Input | INT-driven TCA8418 FIFO reader |
+| Power | Rail sequencing, ext1 wake by lid state, battery sampling |
+| Storage | NVS: settings + Registered bitset (129 bytes) |
 
-FreeRTOS tasks: `ui` on core 1 (prio 5), `audio` on core 0 (prio 6), `input` on core 0 (prio 7), `led` on core 0 (prio 3), `net` on core 0 (prio 4, created on demand).
+### 7.2 On-device storage (answers "sync vs. store locally")
 
-### 7.2 SD card content layout (generated by `tools/build_sd.py` on your PC, from PokeAPI)
+| Content | Size for 1025 entries | Where |
+|---|---|---|
+| Sprites (96 × 96, palette PNG, decoded at run time) | ≈ 1.5–3 MB | **ESP32 flash** (LittleFS) **or** SD |
+| Dex data (types, stats, abilities, evolution, moves, flavour text), compact binary | ≈ 1.5 MB | Flash or SD |
+| Cries (16 kHz mono) | ≈ 30–50 MB | **SD** |
+| Voice readouts (≈ 8–10 s each) | ≈ 300–350 MB | **SD** |
 
-```
-/dex/index.bin          1025 × 48-byte records: id, name[16], type1, type2, gen, height_dm,
-                         weight_hg, bst, color, flags  → loaded to PSRAM for search/sort/filter
-/dex/0025.json          full entry (schema below)
-/sprite/0025.bin        96×96 LVGL RGB565A8 (27.6 KB), drawn 2×
-/cry/0025.wav           16 kHz mono PCM
-/voice/0025.wav         pre-rendered readout: "Pikachu. The Mouse Pokémon. <flavour text>"
-/ui/                    fonts, frame graphics, boot chime
-```
+With 16 MB of flash, all sprites and data fit on the chip itself, so browsing works even with no card. The **audio needs the microSD card**.
 
-The 1025 entries total roughly 400 MB, which fits a 16 GB card easily. The voice files can come from any offline TTS engine on your PC; the script defaults to Piper, which is open-source.
+Live syncing from the website would need Wi-Fi for every entry. That means about 1–2 s per page, roughly 3× the battery draw, a network connection, and dependence on the site and API staying up. Local storage is simpler, faster and free.
 
-### 7.3 Entry schema (`/dex/NNNN.json`)
+`tools/build_sd.py` runs once on your PC. It pulls the data from PokeAPI, converts the sprites, transcodes the cries, and renders the voice readouts with a **free offline TTS engine (Piper)**. **There is no API cost at any point.** Nothing copyrighted is committed to this repository; the script fetches it for your personal card.
 
-```json
-{
-  "id": 25, "name": "Pikachu", "genus": "Mouse Pokémon", "gen": 1,
-  "types": ["electric"], "height_m": 0.4, "weight_kg": 6.0,
-  "abilities": [{"name": "Static", "hidden": false}, {"name": "Lightning Rod", "hidden": true}],
-  "stats": {"hp": 35, "atk": 55, "def": 40, "spa": 50, "spd": 50, "spe": 90},
-  "evolution": [{"id": 172, "name": "Pichu"},
-                {"id": 25, "name": "Pikachu", "method": "Friendship"},
-                {"id": 26, "name": "Raichu", "method": "Thunder Stone"}],
-  "moves": [{"name": "Thunder Shock", "type": "electric", "method": "level", "level": 1,
-             "power": 40, "acc": 100}],
-  "flavor": "<short flavour text from PokeAPI>"
-}
-```
+### 7.3 Entry schema
 
-The **Registered / Caught** flag lives in NVS, not on the SD card, so it survives a card swap.
+The entry schema is the same JSON as rev A (id, name, genus, gen, types, height, weight, abilities, stats, evolution, moves, flavour text), packed into binary for flash.
 
-### 7.4 AI camera identification
+### 7.4 LED and voice synchronisation
 
-The camera captures an 800 × 600 JPEG (quality 12, ≈ 40–60 KB). Firmware base64-encodes it in PSRAM and sends **one** HTTPS request to the Claude Messages API. The ESP32 has no official SDK, so this is raw HTTP with these headers: `x-api-key`, `anthropic-version: 2026-10-21`, and `anthropic-beta: server-side-fallback-2026-07-01`.
+The audio task computes an RMS value for each 512-sample block and drives:
 
-| Field | Value |
-|---|---|
-| `model` | `claude-opus-5-5`. Configurable in Settings / NVS as `AI_MODEL` |
-| `output_config` | `{"effort": "low", "format": {json_schema}}` |
-| JSON schema | `{"match": bool, "dex_id": int, "name": string, "confidence": number, "reason": string}` |
-| Prompt | The photo, plus: "Identify which single Pokémon (National Dex 1–1025) is depicted (card, toy, figure, screen or drawing). If none, match=false." |
-| `fallbacks` | `"default"`. If the model declines (`stop_reason: "refusal"`), the API retries server-side on a fallback model. The firmware still checks `stop_reason` before parsing |
-| `max_tokens` | 2048, which leaves room for thinking. Thinking is always on with this model and `effort: low` keeps it short |
-| Cost | Image ≈ 640 input tokens, plus ≈ 150 prompt tokens, plus ≈ 300–600 output tokens. At $4 input / $20 output per million tokens that is **≈ $0.01–0.02 per scan** |
-| Key storage | Entered once over the USB serial CLI (`setkey sk-ant-…`) and stored in NVS. Never written to the repo. 🔶 Optional: route through your own relay or cloud function so the key never sits on the device |
-
-If `confidence < 0.6`, the result screen offers the top match but does not auto-register it.
-
-### 7.5 LED and voice synchronisation
-
-The audio task computes the RMS of each 512-sample block, about 31 Hz at 16 kHz, and publishes it on a queue.
-
-| LED group | Behaviour while audio plays |
+| LED group | Behaviour |
 |---|---|
 | Dome | Brightness = 20 % + 80 % × envelope |
-| R/Y/G and red dots | Light in sequence when the envelope exceeds 3 thresholds (the anime "talking" chatter) |
-| Waveform widget | Reads the same queue |
-| During scan | Dome runs a rotating cyan sweep; the green light blinks at 2 Hz while uploading |
-| Scan result | Green flash on success, red flash on failure |
+| R / Y / G and red dots | "Talking" chase above 3 thresholds |
+| Green window | On while awake |
+| Cover yellow LED | Lights while the keypad buffer is non-empty; blinks on an invalid number |
+| Exterior dot | Optional 5 ms heartbeat every 4 s while asleep (ULP core; < 1 µA average) |
+
+### 7.5 Wi-Fi (optional, off by default)
+
+Wi-Fi is used only for two optional features:
+
+- **Registered-list sync** with the web app (❓ needs the web app's backend details).
+- **OTA firmware updates.**
+
+Neither involves a paid API.
 
 ---
 
 ## 8. Web-app parity checklist
 
-The checklist was built from the screenshots and your feature list. The live site could not be reached from this environment.
-
-| Web app feature | Device implementation |
+| Web app | Device |
 |---|---|
-| National Index 1–1025, paged spreads ("1–24 / 1025", "Spread 1/43") | INDEX grid: 6 per page, 171 pages; header shows range / 1025 |
-| Search by name, #, type, gen | Keypad jump (#), T9 name search, Type/Gen filters in MENU |
-| TYPE / GEN / SORT dropdowns | MENU lists; sort by No./Name/Height/Weight/BST |
-| RANDOM button | Hold the large A button |
-| SOUND ON/OFF | MENU → Sound. Long-press the red indicator button to mute |
-| Type colour squares on tiles | Same 10 px chips |
-| "Hover for quick look" | Selected tile shows a quick-look strip on the OLED (name, types, BST) |
-| "B INDEX · A RANDOM" hint bar | Same hint bar along the bottom of the screen |
-| AI scan, TTS readout, entry #, species, types, height/weight, stats, evolution, abilities, moves, Registered/Caught | Covered in §6–§7 |
-| SIGN IN / votes ("VOTES OFFLINE") | ❓ See open items |
+| National Index 1–1025, paged | INDEX, 4 per page |
+| Search by name / # / type / gen | T9 search, keypad jump, Type/Gen filters |
+| TYPE / GEN / SORT | MENU |
+| RANDOM | Hold A |
+| SOUND ON/OFF | MENU / hold small red button |
+| Type chips, "B INDEX · A RANDOM" hint bar | Same |
+| Sign in / votes | ❓ Optional Wi-Fi sync |
 
 ---
 
-## 9. Open items for your review
+## 9. Open items
 
-1. ❓ **Web-app sync.** Should the device sync its Registered set (and votes?) with `registered-to-pokedex.web.app`? If the app uses Firebase Auth/Firestore, I can add a device-link flow in Stage 5. I would need the app's Firebase project config and data model.
-2. 🔶 **Display module.** Please confirm the exact Amazon listing you buy. I'll caliper-check its PCB outline, header position and whether it has a 3.3 V regulator-bypass jumper before Stage 2 freezes `PCB_DIMENSIONS.json`.
-3. 🔶 **Body thickness of 30 mm.** This is driven by AA cells under the mainboard. AAA would give about 26 mm at ≈ 45 % of the runtime.
-4. 🔶 **TCA8418 lifecycle.** It is still stocked at LCSC, but one listing marks it NRND. Keep it, with a fallback footprint, or move the cover keys to a second TCA9555 at 0x21?
-5. **Tooling for Stages 2–4.** The EasyEDA Pro, Onshape and Bambu Lab MCP servers are **not connected** in this session. Stage 2 (schematic/PCB), Stage 3 (FeatureScript) and Stage 4 (`.3mf` plates) need them connected, or I can produce importable source files instead: EasyEDA-compatible netlist/JSON, FeatureScript text, and STL/3MF generated locally.
+1. ❓ **Web-app sync** of Registered/votes: do you want it? If so, I need the app's backend (for example, its Firebase project config).
+2. 🔶 **Display panel.** Stage 2 will lock one specific 2.8″ IPS ST7789 18-pin FPC panel, with a datasheet, so the ZIF pin-out matches. Candidate: [LCSC C5329584](https://www.lcsc.com/product-detail/C5329584.html), but its listing conflicts on 2.4″ vs 2.8″, so it needs verifying.
+3. 🔶 **Battery holder.** Keystone 2477 is on Digi-Key; JLC global sourcing is to be confirmed. Fallback: you solder 2 pins.
+4. 🔶 **Cover's black screen.** Decorative by default. A real display would need 3 more harness wires and about $9.
+5. **Stages 2–4 tooling.** The EasyEDA Pro, Onshape and Bambu Lab MCP servers are not connected in this session.
