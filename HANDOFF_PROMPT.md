@@ -57,6 +57,24 @@ Complete the design task through the EasyEDA Pro desktop client's command line (
 Suggested project names (confirm at D0): `pokedex-mainboard` and `pokedex-cover`.
 
 
+### B1. Onshape API budget (applies to all of Stage 3)
+
+Onshape enforces an **annual** API-call quota on API-key calls. Per [Onshape's API limits page](https://onshape-public.github.io/docs/auth/limits), it is about **2,500 calls/year** on Free, EDU Student and Standard; 5,000 per user on Professional; and 10,000 on Enterprise. You may use the whole quota, but the project **must fit inside it**, because there is no top-up until the year resets. Treat every call as expensive:
+
+1. **Confirm the budget at D0.** Ask me for my plan and how many calls I've already used this year (shown on my Onshape account page). Budget = remaining quota − a **10 % reserve** for post-test-print fixes.
+2. **Write FeatureScript locally first.** Author all parametric features in `mechanical/featurescript/*.fs` in the repo. Review and lint them offline, and push each Feature Studio in **one** update. Do not iterate by trial-and-error against the API.
+3. **One source of parameters.** Drive every part from a single variable table / configuration generated from `PCB_DIMENSIONS.json`. A dimension change should then be one update, not one call per feature.
+4. **Batch reads and exports:**
+   - Read part lists, mass properties and bounding boxes once per milestone, not after every edit.
+   - Export all STLs from a Part Studio in as few translation requests as possible.
+   - Download each translation once; never poll in tight loops (use spaced status checks).
+5. **Few documents.** One Onshape document with one Part Studio per assembly region (main body, hinge, cover, small parts) and one Assembly for the interference check.
+6. **Log every call.** Append each call to `mechanical/onshape_api_log.csv` (time, tool or endpoint, purpose, running total). Report the running total at each commit.
+7. **Checkpoint at 50 % of the budget.** Report progress against the plan.
+8. **Hard stop at 90 %.** That is gate D6: stop and ask before spending more.
+9. **On HTTP 429 or any limit error:** back off and stop retrying; tell me. Never loop retries.
+10. **If the remaining budget can't finish Stage 3,** stop and propose alternatives, e.g. finishing the geometry locally with CadQuery/build123d from the same FeatureScript parameters and exporting STEP/STL without the API.
+
 ### Stage 2: PCBs in EasyEDA Pro (via `easyeda-pro`, per B0)
 
 1. **Mainboard schematic.** Follow PROJECT_SPEC §1–§4: ESP32-S3-N16, TLV62569 + 2.2 µH inductor, AO3401A reverse-polarity FET with VBUS-gated gate, SS14 VBUS diode, Q2 3V3_SW load switch, ST7789 ZIF J2, hinge ZIF J3, USB-C J1 (CC 5.1 k ×2), H-bridge, 2N7002 backlight/dome drivers, 10 tactile switches (8 keys + lid + BOOT), 9 LEDs, THT pads BAT± and SPK A/B with strain-relief holes, VBAT divider 1 M/470 k + 100 nF, 3 spare GPIO test pads.
@@ -68,7 +86,7 @@ Suggested project names (confirm at D0): `pokedex-mainboard` and `pokedex-cover`
 7. **Export:** Gerbers, BOM and CPL in JLC format into `hardware/`, plus `PCB_DIMENSIONS.json` (outlines, mounting/snap points, every switch/LED/ZIF/USB/THT-pad position, panel position, battery bay).
 8. **Cost check.** Re-price with the JLC quote tool if reachable, otherwise from the parts library. Update `BOM.md` with confirmed numbers and keep the total ≤ $100 after coupons.
 
-### Stage 3: Enclosure in Onshape (FeatureScript, driven by `PCB_DIMENSIONS.json`)
+### Stage 3: Enclosure in Onshape (FeatureScript, driven by `PCB_DIMENSIONS.json`, within the B1 API budget)
 
 1. **Parts:**
    - Main front plate and rear shell. The rear shell has a snap battery door for a 1 × 4 flat AA holder.
@@ -148,7 +166,8 @@ Write it for a beginner, with these sections:
 
 | Gate | When | What to give me |
 |---|---|---|
-| **D0** | Before the first EasyEDA Pro design command | The `easyeda-pro doctor` result and the proposed project names and details, for me to confirm (rule B0.2) |
+| **D0** | Before the first EasyEDA Pro design command | The `easyeda-pro doctor` result and the proposed project names and details, for me to confirm (rule B0.2). Also ask for my Onshape plan and the API calls already used this year (rule B1.1) |
+| **D6** | Onshape API usage reaches 90 % of the agreed budget, or any limit/429 error | Calls used, what's left to build, and options |
 | **D1** | Before placing or paying for any order (JLCPCB, AliExpress, Amazon), or applying coupons at checkout | The final cart, quote and coupon mapping |
 | **D2** | After Stage 2 DRC/ERC passes | Renders of both boards and the BOM/CPL. I'll eyeball them before Stage 3 locks to `PCB_DIMENSIONS.json` |
 | **D3** | When the print package is ready | The STL list + `PRINT_SETTINGS.md` summary + test-print order, so I can slice and print myself |
