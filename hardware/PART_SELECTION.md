@@ -1,0 +1,47 @@
+# Stage 2 part selection — findings (2026-11-30)
+
+Sources: the EasyEDA Pro system library (`lib_Device.getByLcscIds`, which returns the **JLCPCB Part Class**) and the JLCPCB parts search API (`selectSmtComponentList/v2`: `componentLibraryType: "base"` for Basic, `preferredComponentFlag: true` for Preferred Extended), queried 2026-11-30. Lookup script: `hardware/eda_scripts/lib_lookup.js`.
+
+## Confirmed as specified
+
+| Ref | Part | LCSC | Class | JLC price (1+) | Notes |
+|---|---|---|---|---|---|
+| U1 | ESP32-S3-WROOM-1-N16 | C2913199 | Extended | $4.92 | 870 in stock |
+| J2/J3/J4 | AFC07-S18FCC-00 18P 0.5 mm ZIF, bottom contact | C11054 | Extended | $0.075 | 14 668 in stock |
+| J1 | USB-TYPE-C-019 16P | C2927039 | Extended | — | No Basic or Preferred USB-C exists |
+| SW | TS-1187A-B-A-B 5.1 × 5.1 mm | C318884 | **Basic** | | |
+| Q (N) | AO3400A | C20917 | **Basic** | | |
+| Q (P) | AO3401A | C15127 | **Basic** | | |
+| Q | 2N7002 | C8545 | **Basic** | | |
+| D1 | **SS14** (SMA) | C2480 | **Basic** | $0.019 | ✅ open item closed. B5819W (C64885) is only Preferred Extended |
+| R/C | 0603 1 %, 0603/0805 MLCC | C25804, C25803, C22935, C23178, C23186, C21190, C22775, C22961, C14663, C15849, C19702, C45783 | **Basic** | | |
+
+## Problems found
+
+### P1 — TLV62569 cannot take 4 × AA (⚠ D5: contradicts a §A decision)
+The library and TI datasheet give **VIN 2.5–5.5 V** (abs. max 6 V). Four fresh alkalines are 6.0–6.4 V open-circuit, and the device sits open-circuit in deep sleep. Candidates with 100 % duty mode and 3–17 V input (both Extended, so the Extended count does not change):
+
+| Part | LCSC | JLC $ | Iq | Package | Output |
+|---|---|---|---|---|---|
+| **TPS629210DRLR** | C5219301 | 0.50 | **4 µA** | SOT-583 (leaded) | adjustable (FB divider) |
+| TPS62162DSGR | C40256 | 1.14 | 17 µA | WSON-8 2 × 2 + EP | fixed 3.3 V |
+
+### P2 — No Basic or Preferred 2.2 µH power inductor exists (⚠ D5: +1 Extended part)
+JLC's Basic library has only two inductors (10 µH multilayer chips). No Preferred-Extended power inductor matches. Best Extended part: **SMNR4020-2.2UH** (C135262, 4 × 4 × 2 mm, 3.4 A, 46 mΩ, $0.053, 116 k in stock). This is the contingency fee the BOM already carried: +$3.07 (+35 % duty).
+
+### P3 — LEDs (no gate: all Basic)
+JLC has exactly six Basic LEDs: red 0603 (C2286), white 0603 (C2290), yellow 0805 (C2296), green 0805 (C2297), white 0805 (C34499) and red 0805 (C84256). **There is no Basic blue LED.**
+→ The dome uses **white C2290 behind the translucent-blue dome**, and the cover's yellow light uses yellow 0805 C2296. Green window and G light: C2297. Red R light and dots: C2286. The yellow Y light: C2296.
+
+### P4 — Display panel (⚠ needs a decision)
+No 2.8″ ST7789 panel with an **18-pin** 0.5 mm FPC *and* a published pin table was found. The only 2.8″ IPS ST7789 panel with a readable datasheet is:
+
+**Tailor Pixels TTH028BVS-01**: 2.8″ IPS, 240 × 320, ST7789V2, 4-wire SPI, outline 50.0 × 69.2 × 2.4 mm, active area 43.2 × 57.6 mm, 500 cd/m², **16-pin** FPC:
+
+| Pin | 1–2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15–16 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Signal | LEDK | NC | VCC | NC | RESET | CS | SCK | DC (LSA0) | SDA | TE | GND | IOVCC | NC | LEDA |
+
+The backlight is parallel LEDs at 15–20 mA each; the datasheet gives no Vf. The FPC pitch is only on the drawing, which could not be rendered here (expected 0.5 mm; confirm with the seller).
+
+If chosen, both ZIFs and the hinge FFC become **16-pin** (AFC07-S16FCC-00, C11053, $0.097, still one Extended fee per board). The hinge needs 12 signals, leaving 4 spare.
