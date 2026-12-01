@@ -20,26 +20,26 @@ MAIN_OUTLINE = [(3, 10), (97, 10), (97, 110), (3, 110)]
 COVER_OUTLINE = [(3, 6.5), (85, 6.5), (85, 100), (16, 100), (3, 87)]   # 13 mm 45° chamfer, hinge-side top
 
 # Display: TTH028BVS-01, 69.2 x 50 module in landscape, centred on the screen window (48, 78)
-TFT = {"center": (48, 78), "size": (69.2, 50.0), "fpc_exit": "+X"}
+TFT = {"center": (48, 78), "size": (69.2, 50.0), "fpc_exit": "-X"}   # panel rotated so its 50 mm tail folds under to J2
 TFT_BOX = (48 - 34.6, 78 - 25, 48 + 34.6, 78 + 25)   # X 13.4..82.6, Y 53..103
 
 MAIN = {
     # MCU block (under the TFT; needs the 3.5 mm spacer: module is 3.1 mm tall)
-    "U1": (31, 76, 0), "C6": (19.5, 85.5, 90), "C7": (19.5, 82.3, 90), "R7": (19.5, 79.1, 90),
-    "C8": (19.5, 75.9, 90), "R8": (41.5, 64, 90),
-    "SW10": (8, 60, 0), "J5": (8, 76, 90),
+    "U1": (31, 76, 0), "C6": (19.0, 88.4, 0), "C7": (19.0, 86.6, 0), "R7": (15.0, 88.4, 0),
+    "C8": (15.0, 86.6, 0), "R8": (41.5, 64, 90),   # C6/C7/R7/C8 above pin 1: the left pin column escapes west
+    "SW10": (39.5, 57.5, 0), "J5": (52, 95, 0),   # debug pads moved off the ESP32 escape path
     # USB-C + VBUS
     "J1": (7.6, 92, 270), "R5": (12.5, 97.5, 90), "R6": (12.5, 86.5, 90),
-    "D1": (16.5, 92, 90), "C5": (16.5, 87.5, 90),
+    "D1": (16.0, 99.5, 0), "C5": (16.0, 102.0, 0),
     # Battery input + reverse-polarity FET
     "J6": (27, 45, 0), "Q1": (33, 47.5, 0), "R3": (33, 51.5, 0), "R4": (36.5, 51.5, 0),
     # Buck (TPS629210) under the TFT
     "C1": (46.5, 64.5, 90), "C2": (46.5, 59.5, 90), "U2": (51, 62, 0), "L1": (56.5, 62, 0),
     "C3": (61.5, 64.5, 90), "C4": (61.5, 59.5, 90), "R1": (51, 65.5, 0), "R2": (51, 58.5, 0),
     # Battery sense
-    "R9": (44, 71.5, 90), "R10": (44, 74.7, 90), "C9": (44, 77.9, 90),
+    "R9": (44.5, 89.5, 90), "R10": (44.5, 86.3, 90), "C9": (47.0, 86.3, 90),
     # Display rail, connector, backlight
-    "J2": (76, 78, 270), "Q2": (69.5, 70, 0), "R11": (69.5, 73.5, 0), "C10": (69.5, 86, 90),
+    "J2": (53.5, 78, 90), "Q2": (69.5, 70, 0), "R11": (69.5, 73.5, 0), "C10": (69.5, 86, 90),   # J2: cable from -X (tail exits the panel's left edge, folds under, ~40 mm run)
     "C11": (72, 86, 90), "R12": (68, 82, 90), "Q7": (68, 77, 0), "R13": (64.5, 77, 90),
     # Hinge FFC connector (cable toward the hinge, +X)
     "J3": (92, 70, 270),

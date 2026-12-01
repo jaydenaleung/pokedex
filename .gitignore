@@ -13,3 +13,5 @@ __pycache__/
 # --- Local CAD scratch
 mechanical/.build/
 hardware/tools/astar.dll
+firmware/.arduino/
+firmware/arduino_build.log

@@ -1,3 +1,8 @@
 time_utc,tool_or_endpoint,purpose,calls_this_entry,running_total
 2026-11-30T04:35:25Z,mcp__onshape__get_api_usage,D0 quota check (0/2500 used at time of call),1,1
 2026-11-30T06:58:16Z,mcp__onshape__test_featurescript,get FeatureScript libraryVersion (3132),1,2
+2026-11-30T13:33:31Z,mcp__onshape__list_feature_studios,check user document af86bfc4.. workspace,~2,~4
+2026-11-30T13:33:31Z,mcp__onshape__test_feature,first test of pokedex.fs (BOOLEAN_INPUTS_NOT_SOLID found),~9,~13
+2026-11-30T13:33:31Z,mcp__onshape__test_feature,re-test after fix: evaluated OK,~9,~22
+2026-11-30T13:33:31Z,mcp__onshape__create_feature_studio,push pokedex.fs -> element c5838a3693cd6fd21a10abf1,~2,~24
+2026-11-30T13:33:31Z,mcp__onshape__get_api_usage,milestone check: server reports 25 used / 2500,1,25

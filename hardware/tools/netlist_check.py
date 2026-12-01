@@ -16,17 +16,17 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "netlist"))
 import design  # noqa: E402
 
-# PROJECT_SPEC.md §3 (rev C.2): GPIO -> net
+# PROJECT_SPEC.md §3 (rev C.3): GPIO -> net
 SPEC_GPIO = {
-    "IO0": "TFT_CS", "IO1": "VBAT_SENSE", "IO2": "COL0", "IO4": "COL1", "IO5": "COL2",
-    "IO6": "COL3", "IO7": "COL4", "IO3": "LID",
-    "IO8": "ROW0", "IO9": "ROW1", "IO10": "ROW2", "IO11": "ROW3", "IO12": "ROW4",
-    "IO13": "TFT_SCK", "IO14": "TFT_MOSI", "IO15": "TFT_DC", "IO16": "TFT_RST",
-    "IO17": "PWM_BL", "IO18": "EN_3V3_SW_N", "IO21": "PWM_DOME",
-    "IO35": "AUD_AH", "IO36": "AUD_AL", "IO37": "AUD_BH", "IO38": "AUD_BL",
-    "IO39": "LED_R", "IO40": "LED_Y", "IO41": "LED_G", "IO42": "LED_DOTS",
-    "IO45": "LED_WINDOW", "IO47": "LED_COVER",
-    "TXD0": "UART_TX", "RXD0": "UART_RX", "IO46": "TP_IO46", "IO48": "TFT_TE",
+    "IO0": "COL4", "IO18": "COL0", "IO3": "COL1", "IO10": "COL2", "IO17": "COL3", "IO8": "LID",
+    "IO48": "ROW0", "IO47": "ROW1", "IO13": "ROW2", "IO12": "ROW3", "IO16": "ROW4",
+    "IO2": "VBAT_SENSE",
+    "IO40": "TFT_SCK", "IO38": "TFT_MOSI", "IO39": "TFT_DC", "IO42": "TFT_RST", "IO41": "TFT_CS", "IO37": "TFT_TE",
+    "IO36": "PWM_BL", "IO35": "EN_3V3_SW_N", "IO4": "PWM_DOME",
+    "IO11": "AUD_AH", "IO9": "AUD_AL", "IO21": "AUD_BH", "IO14": "AUD_BL",
+    "IO6": "LED_R", "IO7": "LED_Y", "IO1": "LED_G", "IO5": "LED_DOTS",
+    "IO46": "LED_WINDOW", "IO45": "LED_COVER",
+    "TXD0": "UART_TX", "RXD0": "UART_RX", "IO15": "TP_IO15",
     "IO19": "USB_DN", "IO20": "USB_DP",
     "3V3": "3V3", "GND": "GND", "EN": "EN_ESP",
 }

@@ -2,12 +2,40 @@
 
 | | |
 |---|---|
-| **Revision** | **C.1** (for review, before PCB layout) |
+| **Revision** | **C.3** (implemented; see the C.2 and C.3 tables) |
 | **Date** | 2026-11-30 |
 | **Scope** | System architecture, power, pin-out, mechanical envelope, UI and state machine |
 | **Companion docs** | [`BOM.md`](BOM.md) rev C, which includes JLCPCB PCB + PCBA + tariff + shipping in the $100 |
 
 > **Status legend.** ✅ = fixed decision · 🔶 = preliminary, confirm at the next stage · ❓ = open question for you.
+
+### Rev C.3 changes (mainboard routing, 2026-11-30)
+
+| Area | Rev C.2 | Rev C.3 | Why |
+|---|---|---|---|
+| GPIO allocation | Grouped by function | Re-assigned by `hardware/tools/pin_assign.py` (§3) | The old map sent display, key and LED nets out of the wrong module edges; the board could not be routed on 2 layers |
+| BOOT switch SW10 | (8, 60), on GPIO0 = TFT_CS | (39.5, 57.5), on GPIO0 = COL4 | Next to GPIO0. Internal; pressing it reads as the COL4 keys |
+| Debug pads J5 | (88.5, 50): GND, 3V3, TX, RX, IO46, TE | (52, 95): GND, 3V3, TX, RX, GPIO0, GPIO15 | Next to UART0; GPIO0 allows manual download mode |
+| VBAT divider R9/R10/C9 | Right of the module, y 71–78 | Right of the module, y 86–90 | Next to its new GPIO (IO2) and clear of the display-signal escape |
+| Panel NC pins 3/5/14 | Tied together | One stub net each (3 ERC "dangling" warnings, intended) | The tie had to run round the whole FPC pin row |
+
+### Rev C.2 changes (Stage 2–5 implementation, 2026-11-30)
+
+Rev C.1 text below is kept for history; where they differ, **this table wins**. Gate decisions are logged in `GATES.md`.
+
+| Area | Rev C.1 | Rev C.2 | Why |
+|---|---|---|---|
+| Buck | TLV62569 | **TPS629210DRLR** (C5219301), FB 1 M / 220 k → 3.33 V, MODE = GND | TLV62569 VIN max 5.5 V < 6.4 V fresh 4 × AA |
+| Inductor | SWPA4030 (Basic?) | **SMNR4020-2.2UH** (C135262), Extended | JLC has no Basic/Preferred 2.2 µH power inductor |
+| Display | 18-pin panel TBD | **Tailor Pixels TTH028BVS-01**, 16-pin 0.5 mm, mounted with its tail on the **left**, rotation 3 | Only 2.8″ ST7789 panel with a documented pin-out |
+| ZIFs / hinge FFC | AFC07 18-pin | **ZX-0.5FPC-2H-HFJ16P** 16-pin double-sided contact (C19191130); hinge FFC 16-pin Type A, cover pin k = main pin 17 − k | Contact side can't be wrong; one part number |
+| Backlight | 3V3_SW + R | **VIN_SYS → R12 22 Ω 1206 → LEDA**, battery-compensated PWM (≤ 70 mA avg) | Panel Vf 3.2 V @ 20 mA, too little headroom from 3.3 V |
+| USB-C | USB-TYPE-C-019 | **TYPE-C-31-M-12** (C165948) | Old part's symbol/footprint pin mismatch |
+| TE | spare pad | **GPIO48 = TFT_TE** | Tear-free flushes |
+| LEDs | blue/yellow/green 0603 | Basic only: **white** behind the blue dome, red 0603, yellow/green 0805 | No Basic blue LED exists |
+| Z-stack | spacer 2.5 mm, body 26 mm | **spacer 3.5 mm, body 27 mm** | ESP32 module (3.1 mm) sits under the TFT |
+| Red dots | Y 103 | **Y 104.5** | TFT module ends at Y 103 |
+| Magnets | main (3, 30) | main **(15.5, 7), (15.5, 40)**; cover (84.5, 3), (84.5, 36) | (3, 30) is not under the closed cover |
 
 ### Rev C changes, and why
 
@@ -150,26 +178,28 @@ $$E\approx4\times1.2\ \text{V}\times2.0\ \text{Ah}=9.6\ \text{Wh}$$
 
 ## 3. ESP32-S3-WROOM-1-N16 GPIO allocation
 
-GPIO26–32 are reserved for flash. The N16 has no PSRAM, so **GPIO35–37 are free**. That gives 34 usable pins (excluding USB on 19/20): **30 used, 4 spare**.
+GPIO26–32 are reserved for flash. The N16 has no PSRAM, so **GPIO35–37 are free**. That gives 34 usable pins (excluding USB on 19/20): **31 used, 1 spare** (+ UART0).
+
+**Rev C.3:** the allocation was re-done by `hardware/tools/pin_assign.py` (crossing-minimising assignment) so that each net leaves the module on the side that faces its destination: display signals on the right edge in the same order as the FPC, status LEDs on the upper-left edge, audio and key rows on the bottom edge. Rules kept: columns and LID on RTC GPIOs (ext1 wake), VBAT on ADC1, straps only on nets that read correctly at reset. Rows only need digital pad hold in sleep, so they can sit on any GPIO.
 
 | GPIO | Net | Notes |
 |---|---|---|
-| 0 | `TFT_CS` | Strap: 10 k pull-up. BOOT pad to GND for recovery |
-| 1 | `VBAT_SENSE` | ADC1_CH0 |
-| 2, 4, 5, 6, 7 | `COL0–COL4` | Inputs with internal pull-ups. All RTC-capable, so they serve as **ext1 ANY_LOW** wake when the lid is open |
-| 3 | `LID` | Tactile switch to GND, 1 MΩ pull-up. Low = closed. **ext1 ANY_HIGH** wake when the lid is closed |
-| 8–12 | `ROW0–ROW4` | Open-drain scan outputs, held low during sleep so any key pulls a column low |
-| 13 / 14 / 15 / 16 | `TFT_SCK / MOSI / DC / RST` | SPI2 at 80 MHz |
-| 17 | `PWM_BL` | 2N7002 → backlight |
-| 18 | `EN_3V3_SW_N` | Q2 gate. Floating = off |
-| 21 | `PWM_DOME` | 2N7002 → 2 blue LEDs |
-| 35 / 36 / 37 / 38 | `AUD_AH / AUD_AL / AUD_BH / AUD_BL` | MCPWM complementary pairs with 300 ns dead time, ≈ 48 kHz, 3-level modulation (zero current at idle). P-gate 100 k pull-up and N-gate 100 k pull-down keep the bridge OFF at reset |
-| 39 / 40 / 41 | `LED_R / LED_Y / LED_G` | Status lights, direct drive ≈ 4 mA |
-| 42 | `LED_DOTS` | 2 red dots above the screen |
-| 45 | `LED_WINDOW` | Green status window. Strap: the LED + resistor to GND keeps it low at boot ✓ |
-| 47 | `LED_COVER` | Cover yellow light, through the FFC |
-| 43 / 44 | spare | UART0 debug pads |
-| 46, 48 | spare | Test pads |
+| 0 | `COL4` | Strap: 10 k pull-up (R8). BOOT switch (SW10, inside the shell) to GND for recovery; it reads as COL4 keys while pressed |
+| 18 / 3 / 10 / 17 / 0 | `COL0 / COL1 / COL2 / COL3 / COL4` | Inputs with internal pull-ups. All RTC-capable, so they serve as **ext1 ANY_LOW** wake when the lid is open |
+| 8 | `LID` | Tactile switch to GND, 1 MΩ pull-up. Low = closed. **ext1 ANY_HIGH** wake when the lid is closed |
+| 48 / 47 / 13 / 12 / 16 | `ROW0 / ROW1 / ROW2 / ROW3 / ROW4` | Open-drain scan outputs, held low during sleep (digital pad hold) so any key pulls a column low |
+| 2 | `VBAT_SENSE` | ADC1_CH1 |
+| 40 / 38 / 39 / 42 / 41 / 37 | `TFT_SCK / MOSI / DC / RST / CS / TE` | SPI2 through the GPIO matrix at 40 MHz |
+| 36 | `PWM_BL` | AO3400A → backlight |
+| 35 | `EN_3V3_SW_N` | Q2 gate. Floating = off |
+| 4 | `PWM_DOME` | 2N7002 → 2 white LEDs behind the blue dome |
+| 11 / 9 / 21 / 14 | `AUD_AH / AUD_AL / AUD_BH / AUD_BL` | MCPWM complementary pairs with 300 ns dead time, ≈ 48 kHz, 3-level modulation (zero current at idle). P-gate 100 k pull-up and N-gate 100 k pull-down keep the bridge OFF at reset |
+| 6 / 7 / 1 | `LED_R / LED_Y / LED_G` | Status lights, direct drive ≈ 4 mA |
+| 5 | `LED_DOTS` | 2 red dots above the screen |
+| 46 | `LED_WINDOW` | Green status window. Strap: the LED + resistor to GND keeps it low at boot ✓ |
+| 45 | `LED_COVER` | Cover yellow light, through the FFC. Strap (VDD_SPI): LED + resistor to GND keeps it low at boot ✓ |
+| 43 / 44 | `UART_TX / UART_RX` | UART0 debug pads (J5, with GND, 3V3, GPIO0) |
+| 15 | spare | Test pad J5.6 |
 | 19 / 20 | `USB_D− / D+` | Native USB-Serial/JTAG |
 
 ### 3.1 Key matrix (diode-free; firmware masks the ghosting that 3-key combinations can cause)

@@ -68,7 +68,7 @@ bool begin() {
   ledcAttach(pins::PWM_BL, BL_CH_FREQ, 10);
   ledcWrite(pins::PWM_BL, 0);
   if (!tft.init()) return false;
-  tft.setRotation(1);                       // landscape: FPC on the right (hinge side)
+  tft.setRotation(3);                       // landscape; panel mounted with its FPC on the left
   tft.fillScreen(TFT_BLACK);
 
   lv_init();
@@ -80,10 +80,22 @@ bool begin() {
   return true;
 }
 
+// Backlight = 4 parallel white LEDs (Vf 3.2 V) fed from VIN_SYS (3.6-6.4 V) through R12 = 22 ohm.
+// Peak current depends on the battery, so the PWM duty is scaled to keep the average at
+// pct% of BL_FULL_MA (datasheet: 15-20 mA per LED). Call again when the battery voltage changes.
+static uint8_t blPct = 0;
+constexpr float BL_VF = 3.2f, BL_R = 22.0f, BL_FULL_MA = 70.0f;
+
 void setBacklight(uint8_t pct) {
   if (pct > 100) pct = 100;
-  ledcWrite(pins::PWM_BL, (uint32_t)pct * 1023 / 100);
+  blPct = pct;
+  float peak = (power::packVolts() - BL_VF) / BL_R * 1000.0f;   // mA when the FET is on
+  float duty = peak > 1.0f ? (BL_FULL_MA * pct / 100.0f) / peak : 1.0f;
+  if (duty > 1.0f) duty = 1.0f;                                  // weak cells: as bright as they allow
+  ledcWrite(pins::PWM_BL, (uint32_t)(duty * 1023.0f));
 }
+
+void refreshBacklight() { setBacklight(blPct); }
 
 void sleep() {
   setBacklight(0);

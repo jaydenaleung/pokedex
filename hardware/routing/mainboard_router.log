@@ -1,0 +1,6 @@
+[mainboard] fan-out: 38 ESP32 pins escaped; []
+[mainboard] first pass: 2 failed ['3V3_SW', 'COL0'] in 11835s
+  [1] 3V3_SW: unroutable even on an empty board
+  [2] COL0: ripped ['COL1', 'ROW2', 'ROW3', 'LID', 'USB_DN', 'ROW4', 'COL2', 'COL3'] -> pending [] (11870s)
+[mainboard] after rip-up: 0 failed [] in 11870s
+mainboard tracks 336 vias 196 failed []

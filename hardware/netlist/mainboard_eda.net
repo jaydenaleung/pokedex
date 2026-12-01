@@ -2433,11 +2433,11 @@ Channel ID
 DESIGNATOR
 R12
 FOOTPRINT
-R0603
+R1206
 PARTTYPE
-0603WAF220KT5E
+1206W4F220JT5E
 DESCRIPTION
-Type:Thick Film Resistor Resistance:2.2Ω Tolerance:±1% Tolerance:±1% Power(Watts):100mW Voltage-Supply(Max):75V Temperature Coefficient:±400ppm/℃ Temperature Coefficient:±400ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃
+Type:Thick Film Resistor Resistance:22Ω Tolerance:±1% Tolerance:±1% Power(Watts):250mW Voltage-Supply(Max):200V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃
 Component Kind
 Standard
 Unique ID
@@ -2447,49 +2447,49 @@ yes
 Convert to PCB
 yes
 Device
-0603WAF220KT5E
+1206W4F220JT5E
 PCB Layer
 Default
 Symbol
-0603WAF220KT5E
+1206W4F220JT5E
 Designator
 R12
-Supplier
-LCSC
+LCSC Part Name
+厚膜电阻 22Ω ±1%
+Supplier Part
+C17958
 Manufacturer
 UNI-ROYAL(厚声)
 Manufacturer Part
-0603WAF220KT5E
-Supplier Part
-C22939
-Value
-2.2Ω
+1206W4F220JT5E
+Supplier Footprint
+1206
 JLCPCB Part Class
 Basic Part
-LCSC Part Name
-厚膜电阻 2.2Ω ±1%
-Supplier Footprint
-0603
 Datasheet
-https://item.szlcsc.com/datasheet/0603WAF220KT5E/23666.html
+https://item.szlcsc.com/datasheet/1206W4F220JT5E/18646.html
+Supplier
+LCSC
 3D Model Title
-R0603
+R1206_L3.2-W1.6-H0.6
 Type
 Thick Film Resistor
+Value
+22Ω
 Tolerance
 ±1%
 Power(Watts)
-100mW
+250mW
 Voltage-Supply(Max)
-75V
+200V
 Temperature Coefficient
-±400ppm/℃
+±100ppm/℃
 Operating Temperature
 -55℃~+155℃
 Name
-2.2Ω
+22Ω
 Description
-Type:Thick Film Resistor Resistance:2.2Ω Tolerance:±1% Tolerance:±1% Power(Watts):100mW Voltage-Supply(Max):75V Temperature Coefficient:±400ppm/℃ Temperature Coefficient:±400ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃
+Type:Thick Film Resistor Resistance:22Ω Tolerance:±1% Tolerance:±1% Power(Watts):250mW Voltage-Supply(Max):200V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃
 Reuse Block
 
 Group ID
@@ -5877,26 +5877,47 @@ R7-2 0603WAF1002T5E-2 Input
 C8-1 CL10A105KB8NNNC-1 Passive 
 )
 (
-COL1 
+PWM_DOME 
 U1-4 ESP32-S3-WROOM-1-N16-IO4 Passive 
-J3-7 ZX-0.5FPC-2H-HFJ16P-7 Passive 
-SW2-4 TS-1187A-B-A-B-D Passive 
-SW2-3 TS-1187A-B-A-B-C Passive 
-SW6-4 TS-1187A-B-A-B-D Passive 
-SW6-3 TS-1187A-B-A-B-C Passive 
+Q8-1 2N7002_C8545-G Passive 
+R20-1 0603WAF1003T5E-1 Input   
 )
 (
-COL2 
+LED_DOTS 
 U1-5 ESP32-S3-WROOM-1-N16-IO5 Passive 
-J3-8 ZX-0.5FPC-2H-HFJ16P-8 Passive 
-SW3-4 TS-1187A-B-A-B-D Passive 
-SW3-3 TS-1187A-B-A-B-C Passive 
-SW7-4 TS-1187A-B-A-B-D Passive 
-SW7-3 TS-1187A-B-A-B-C Passive 
+R24-1 0603WAF3300T5E-1 Input   
+R25-1 0603WAF3300T5E-1 Input   
+)
+(
+LED_R 
+U1-6 ESP32-S3-WROOM-1-N16-IO6 Passive 
+R21-1 0603WAF3300T5E-1 Input   
+)
+(
+LED_Y 
+U1-7 ESP32-S3-WROOM-1-N16-IO7 Passive 
+R22-1 0603WAF3300T5E-1 Input   
+)
+(
+TP_IO15 
+U1-8 ESP32-S3-WROOM-1-N16-IO15 Passive 
+J5-6 HX PZ2.54-1x6P ZZ-6 Passive 
+)
+(
+ROW4 
+U1-9 ESP32-S3-WROOM-1-N16-IO16 Passive 
+SW5-2 TS-1187A-B-A-B-B Passive 
+SW5-1 TS-1187A-B-A-B-A Passive 
+SW6-2 TS-1187A-B-A-B-B Passive 
+SW6-1 TS-1187A-B-A-B-A Passive 
+SW7-2 TS-1187A-B-A-B-B Passive 
+SW7-1 TS-1187A-B-A-B-A Passive 
+SW8-2 TS-1187A-B-A-B-B Passive 
+SW8-1 TS-1187A-B-A-B-A Passive 
 )
 (
 COL3 
-U1-6 ESP32-S3-WROOM-1-N16-IO6 Passive 
+U1-10 ESP32-S3-WROOM-1-N16-IO17 Passive 
 J3-9 ZX-0.5FPC-2H-HFJ16P-9 Passive 
 SW4-4 TS-1187A-B-A-B-D Passive 
 SW4-3 TS-1187A-B-A-B-C Passive 
@@ -5904,36 +5925,20 @@ SW8-4 TS-1187A-B-A-B-D Passive
 SW8-3 TS-1187A-B-A-B-C Passive 
 )
 (
-COL4 
-U1-7 ESP32-S3-WROOM-1-N16-IO7 Passive 
-J3-10 ZX-0.5FPC-2H-HFJ16P-10 Passive 
-)
-(
-TFT_DC 
-U1-8 ESP32-S3-WROOM-1-N16-IO15 Passive 
-J2-9 ZX-0.5FPC-2H-HFJ16P-9 Passive 
-)
-(
-TFT_RST 
-U1-9 ESP32-S3-WROOM-1-N16-IO16 Passive 
-J2-6 ZX-0.5FPC-2H-HFJ16P-6 Passive 
-)
-(
-PWM_BL 
-U1-10 ESP32-S3-WROOM-1-N16-IO17 Passive 
-Q7-1 AO3400A_C20917-G Passive 
-R13-1 0603WAF1003T5E-1 Input   
-)
-(
-EN_3V3_SW_N 
+COL0 
 U1-11 ESP32-S3-WROOM-1-N16-IO18 Passive 
-Q2-1 AO3401A_C15127-G Passive 
-R11-2 0603WAF1003T5E-2 Input   
+J3-6 ZX-0.5FPC-2H-HFJ16P-6 Passive 
+SW1-4 TS-1187A-B-A-B-D Passive 
+SW1-3 TS-1187A-B-A-B-C Passive 
+SW5-4 TS-1187A-B-A-B-D Passive 
+SW5-3 TS-1187A-B-A-B-C Passive 
 )
 (
-ROW0 
+LID 
 U1-12 ESP32-S3-WROOM-1-N16-IO8 Passive 
-J3-3 ZX-0.5FPC-2H-HFJ16P-3 Passive 
+SW9-2 TS-1187A-B-A-B-B Passive 
+SW9-1 TS-1187A-B-A-B-A Passive 
+R28-2 0603WAF1004T5E-2 Input   
 )
 (
 USB_DN 
@@ -5948,30 +5953,44 @@ J1-A6 TYPE-C-31-M-12-DP1 Passive
 J1-B6 TYPE-C-31-M-12-DP2 Passive 
 )
 (
-LID 
+COL1 
 U1-15 ESP32-S3-WROOM-1-N16-IO3 Passive 
-SW9-2 TS-1187A-B-A-B-B Passive 
-SW9-1 TS-1187A-B-A-B-A Passive 
-R28-2 0603WAF1004T5E-2 Input   
+J3-7 ZX-0.5FPC-2H-HFJ16P-7 Passive 
+SW2-4 TS-1187A-B-A-B-D Passive 
+SW2-3 TS-1187A-B-A-B-C Passive 
+SW6-4 TS-1187A-B-A-B-D Passive 
+SW6-3 TS-1187A-B-A-B-C Passive 
 )
 (
-TP_IO46 
+LED_WINDOW 
 U1-16 ESP32-S3-WROOM-1-N16-IO46 Passive 
-J5-5 HX PZ2.54-1x6P ZZ-5 Passive 
+R26-1 0603WAF1000T5E-1 Input   
+R27-1 0603WAF1000T5E-1 Input   
 )
 (
-ROW1 
+AUD_AL 
 U1-17 ESP32-S3-WROOM-1-N16-IO9 Passive 
-J3-4 ZX-0.5FPC-2H-HFJ16P-4 Passive 
+Q3-1 AO3400A_C20917-G Passive 
+R15-1 0603WAF1003T5E-1 Input   
 )
 (
-ROW2 
+COL2 
 U1-18 ESP32-S3-WROOM-1-N16-IO10 Passive 
-J3-5 ZX-0.5FPC-2H-HFJ16P-5 Passive 
+J3-8 ZX-0.5FPC-2H-HFJ16P-8 Passive 
+SW3-4 TS-1187A-B-A-B-D Passive 
+SW3-3 TS-1187A-B-A-B-C Passive 
+SW7-4 TS-1187A-B-A-B-D Passive 
+SW7-3 TS-1187A-B-A-B-C Passive 
+)
+(
+AUD_AH 
+U1-19 ESP32-S3-WROOM-1-N16-IO11 Passive 
+Q5-1 AO3401A_C15127-G Passive 
+R14-2 0603WAF1003T5E-2 Input   
 )
 (
 ROW3 
-U1-19 ESP32-S3-WROOM-1-N16-IO11 Passive 
+U1-20 ESP32-S3-WROOM-1-N16-IO12 Passive 
 SW1-2 TS-1187A-B-A-B-B Passive 
 SW1-1 TS-1187A-B-A-B-A Passive 
 SW2-2 TS-1187A-B-A-B-B Passive 
@@ -5982,102 +6001,87 @@ SW4-2 TS-1187A-B-A-B-B Passive
 SW4-1 TS-1187A-B-A-B-A Passive 
 )
 (
-ROW4 
-U1-20 ESP32-S3-WROOM-1-N16-IO12 Passive 
-SW5-2 TS-1187A-B-A-B-B Passive 
-SW5-1 TS-1187A-B-A-B-A Passive 
-SW6-2 TS-1187A-B-A-B-B Passive 
-SW6-1 TS-1187A-B-A-B-A Passive 
-SW7-2 TS-1187A-B-A-B-B Passive 
-SW7-1 TS-1187A-B-A-B-A Passive 
-SW8-2 TS-1187A-B-A-B-B Passive 
-SW8-1 TS-1187A-B-A-B-A Passive 
-)
-(
-TFT_SCK 
+ROW2 
 U1-21 ESP32-S3-WROOM-1-N16-IO13 Passive 
-J2-8 ZX-0.5FPC-2H-HFJ16P-8 Passive 
-)
-(
-TFT_MOSI 
-U1-22 ESP32-S3-WROOM-1-N16-IO14 Passive 
-J2-10 ZX-0.5FPC-2H-HFJ16P-10 Passive 
-)
-(
-PWM_DOME 
-U1-23 ESP32-S3-WROOM-1-N16-IO21 Passive 
-Q8-1 2N7002_C8545-G Passive 
-R20-1 0603WAF1003T5E-1 Input   
-)
-(
-LED_COVER 
-U1-24 ESP32-S3-WROOM-1-N16-IO47 Passive 
-J3-11 ZX-0.5FPC-2H-HFJ16P-11 Passive 
-)
-(
-TFT_TE 
-U1-25 ESP32-S3-WROOM-1-N16-IO48 Passive 
-J2-11 ZX-0.5FPC-2H-HFJ16P-11 Passive 
-J5-6 HX PZ2.54-1x6P ZZ-6 Passive 
-)
-(
-LED_WINDOW 
-U1-26 ESP32-S3-WROOM-1-N16-IO45 Passive 
-R26-1 0603WAF1000T5E-1 Input   
-R27-1 0603WAF1000T5E-1 Input   
-)
-(
-TFT_CS 
-U1-27 ESP32-S3-WROOM-1-N16-IO0 Passive 
-J2-7 ZX-0.5FPC-2H-HFJ16P-7 Passive 
-R8-2 0603WAF1002T5E-2 Input   
-SW10-2 TS-1187A-B-A-B-B Passive 
-SW10-1 TS-1187A-B-A-B-A Passive 
-)
-(
-AUD_AH 
-U1-28 ESP32-S3-WROOM-1-N16-IO35 Passive 
-Q5-1 AO3401A_C15127-G Passive 
-R14-2 0603WAF1003T5E-2 Input   
-)
-(
-AUD_AL 
-U1-29 ESP32-S3-WROOM-1-N16-IO36 Passive 
-Q3-1 AO3400A_C20917-G Passive 
-R15-1 0603WAF1003T5E-1 Input   
-)
-(
-AUD_BH 
-U1-30 ESP32-S3-WROOM-1-N16-IO37 Passive 
-Q6-1 AO3401A_C15127-G Passive 
-R16-2 0603WAF1003T5E-2 Input   
+J3-5 ZX-0.5FPC-2H-HFJ16P-5 Passive 
 )
 (
 AUD_BL 
-U1-31 ESP32-S3-WROOM-1-N16-IO38 Passive 
+U1-22 ESP32-S3-WROOM-1-N16-IO14 Passive 
 Q4-1 AO3400A_C20917-G Passive 
 R17-1 0603WAF1003T5E-1 Input   
 )
 (
-LED_R 
+AUD_BH 
+U1-23 ESP32-S3-WROOM-1-N16-IO21 Passive 
+Q6-1 AO3401A_C15127-G Passive 
+R16-2 0603WAF1003T5E-2 Input   
+)
+(
+ROW1 
+U1-24 ESP32-S3-WROOM-1-N16-IO47 Passive 
+J3-4 ZX-0.5FPC-2H-HFJ16P-4 Passive 
+)
+(
+ROW0 
+U1-25 ESP32-S3-WROOM-1-N16-IO48 Passive 
+J3-3 ZX-0.5FPC-2H-HFJ16P-3 Passive 
+)
+(
+LED_COVER 
+U1-26 ESP32-S3-WROOM-1-N16-IO45 Passive 
+J3-11 ZX-0.5FPC-2H-HFJ16P-11 Passive 
+)
+(
+COL4 
+U1-27 ESP32-S3-WROOM-1-N16-IO0 Passive 
+J3-10 ZX-0.5FPC-2H-HFJ16P-10 Passive 
+R8-2 0603WAF1002T5E-2 Input   
+SW10-2 TS-1187A-B-A-B-B Passive 
+SW10-1 TS-1187A-B-A-B-A Passive 
+J5-5 HX PZ2.54-1x6P ZZ-5 Passive 
+)
+(
+EN_3V3_SW_N 
+U1-28 ESP32-S3-WROOM-1-N16-IO35 Passive 
+Q2-1 AO3401A_C15127-G Passive 
+R11-2 0603WAF1003T5E-2 Input   
+)
+(
+PWM_BL 
+U1-29 ESP32-S3-WROOM-1-N16-IO36 Passive 
+Q7-1 AO3400A_C20917-G Passive 
+R13-1 0603WAF1003T5E-1 Input   
+)
+(
+TFT_TE 
+U1-30 ESP32-S3-WROOM-1-N16-IO37 Passive 
+J2-11 ZX-0.5FPC-2H-HFJ16P-11 Passive 
+)
+(
+TFT_MOSI 
+U1-31 ESP32-S3-WROOM-1-N16-IO38 Passive 
+J2-10 ZX-0.5FPC-2H-HFJ16P-10 Passive 
+)
+(
+TFT_DC 
 U1-32 ESP32-S3-WROOM-1-N16-IO39 Passive 
-R21-1 0603WAF3300T5E-1 Input   
+J2-9 ZX-0.5FPC-2H-HFJ16P-9 Passive 
 )
 (
-LED_Y 
+TFT_SCK 
 U1-33 ESP32-S3-WROOM-1-N16-IO40 Passive 
-R22-1 0603WAF3300T5E-1 Input   
+J2-8 ZX-0.5FPC-2H-HFJ16P-8 Passive 
 )
 (
-LED_G 
+TFT_CS 
 U1-34 ESP32-S3-WROOM-1-N16-IO41 Passive 
-R23-1 0603WAF1000T5E-1 Input   
+J2-7 ZX-0.5FPC-2H-HFJ16P-7 Passive 
 )
 (
-LED_DOTS 
+TFT_RST 
 U1-35 ESP32-S3-WROOM-1-N16-IO42 Passive 
-R24-1 0603WAF3300T5E-1 Input   
-R25-1 0603WAF3300T5E-1 Input   
+J2-6 ZX-0.5FPC-2H-HFJ16P-6 Passive 
 )
 (
 UART_RX 
@@ -6090,20 +6094,16 @@ U1-37 ESP32-S3-WROOM-1-N16-TXD0 Passive
 J5-3 HX PZ2.54-1x6P ZZ-3 Passive 
 )
 (
-COL0 
-U1-38 ESP32-S3-WROOM-1-N16-IO2 Passive 
-J3-6 ZX-0.5FPC-2H-HFJ16P-6 Passive 
-SW1-4 TS-1187A-B-A-B-D Passive 
-SW1-3 TS-1187A-B-A-B-C Passive 
-SW5-4 TS-1187A-B-A-B-D Passive 
-SW5-3 TS-1187A-B-A-B-C Passive 
-)
-(
 VBAT_SENSE 
-U1-39 ESP32-S3-WROOM-1-N16-IO1 Passive 
+U1-38 ESP32-S3-WROOM-1-N16-IO2 Passive 
 R9-2 0603WAF1004T5E-2 Input   
 R10-1 0603WAF4703T5E-1 Input   
 C9-1 CC0603KRX7R9BB104-1 Passive 
+)
+(
+LED_G 
+U1-39 ESP32-S3-WROOM-1-N16-IO1 Passive 
+R23-1 0603WAF1000T5E-1 Input   
 )
 (
 VBUS 
@@ -6114,14 +6114,17 @@ D1-2 SS14_C2480-A Passive
 C5-1 CL10A105KB8NNNC-1 Passive 
 )
 (
-USB_SBU 
+USB_SBU2 
 J1-B8 TYPE-C-31-M-12-SBU2 Passive 
-J1-A8 TYPE-C-31-M-12-SBU1 Passive 
 )
 (
 CC1 
 J1-A5 TYPE-C-31-M-12-CC1 Passive 
 R5-1 0603WAF5101T5E-1 Input   
+)
+(
+USB_SBU1 
+J1-A8 TYPE-C-31-M-12-SBU1 Passive 
 )
 (
 CC2 
@@ -6135,10 +6138,8 @@ J2-2 ZX-0.5FPC-2H-HFJ16P-2 Passive
 Q7-3 AO3400A_C20917-D Passive 
 )
 (
-TFT_NC 
+TFT_NC3 
 J2-3 ZX-0.5FPC-2H-HFJ16P-3 Passive 
-J2-5 ZX-0.5FPC-2H-HFJ16P-5 Passive 
-J2-14 ZX-0.5FPC-2H-HFJ16P-14 Passive 
 )
 (
 3V3_SW 
@@ -6147,13 +6148,20 @@ J2-13 ZX-0.5FPC-2H-HFJ16P-13 Passive
 Q2-3 AO3401A_C15127-D Passive 
 C10-1 CL10A106KP8NNNC-1 Passive 
 C11-1 CC0603KRX7R9BB104-1 Passive 
-R12-1 0603WAF220KT5E-1 Input   
+)
+(
+TFT_NC5 
+J2-5 ZX-0.5FPC-2H-HFJ16P-5 Passive 
+)
+(
+TFT_NC14 
+J2-14 ZX-0.5FPC-2H-HFJ16P-14 Passive 
 )
 (
 BL_A 
 J2-15 ZX-0.5FPC-2H-HFJ16P-15 Passive 
 J2-16 ZX-0.5FPC-2H-HFJ16P-16 Passive 
-R12-2 0603WAF220KT5E-2 Input   
+R12-2 1206W4F220JT5E-2 Input   
 )
 (
 VBAT_RAW 
@@ -6175,6 +6183,7 @@ U2-7 TPS629210DRLR-EN Passive
 C1-1 CL21A226MAQNNNE-1 Passive 
 C2-1 CL21A226MAQNNNE-1 Passive 
 R9-1 0603WAF1004T5E-1 Input   
+R12-1 1206W4F220JT5E-1 Input   
 )
 (
 FB_BUCK 

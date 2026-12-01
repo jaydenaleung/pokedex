@@ -45,3 +45,21 @@ No 2.8″ ST7789 panel with an **18-pin** 0.5 mm FPC *and* a published pin table
 The backlight is parallel LEDs at 15–20 mA each; the datasheet gives no Vf. The FPC pitch is only on the drawing, which could not be rendered here (expected 0.5 mm; confirm with the seller).
 
 If chosen, both ZIFs and the hinge FFC become **16-pin** (AFC07-S16FCC-00, C11053, $0.097, still one Extended fee per board). The hinge needs 12 signals, leaving 4 spare.
+
+### P4 resolved — TTH028BVS-01 confirmed (research, 2026-11-30)
+
+Source: Tailor Pixels datasheet V2 (2023-06-08), mechanical drawing p.5, pin table p.6–7.
+
+| Fact | Value |
+|---|---|
+| FPC | 16 pins, **0.50 mm pitch**, 0.25 mm fingers, tail 8.50 mm wide, contacts 3.0 mm long, **0.30 ± 0.03 mm** thick at the contacts (PI stiffener 0.2) — fits the 0.5 mm / 0.3 mm ZIF |
+| Pin 1 | **right-hand side** when looking at the screen (front) with the tail pointing down; fingers on the front (viewing) side, stiffener on the back |
+| Tail | exits the short (50 mm) edge, centred, 50 mm long from the module edge |
+| Backlight | **4 white LEDs in parallel**, common anode, **Vf 3.2 V @ 20 mA each** (80 mA total); datasheet recommends 15–20 mA per LED, constant current |
+| Supplies | VCC 2.4–3.3 V, IOVCC 1.65–3.3 V |
+| Buying | Tailor Pixels inquiry form only (US$3.50–5.50). No AliExpress listing under this part number. The maithoga 2.8″ 16-pin ST7789T3 lookalike (AliExpress 3256808932959932) has the same outline but a **different pinout — not a drop-in** |
+
+**Backlight change (autonomous, see GATES.md):** Vf 3.2 V fails the spec's ≤ 3.1 V rule for 3.3 V drive. The
+backlight anode now comes from **VIN_SYS through R12 = 22 Ω 1206 (C17958, Basic, 0.25 W)**; the firmware scales
+the PWM duty with the measured battery voltage so the average stays ≤ 70 mA (peak ≈ 32 mA per LED on fresh
+cells). The spec's TPS61040 fallback would have added two Extended parts and broken the $100 budget.

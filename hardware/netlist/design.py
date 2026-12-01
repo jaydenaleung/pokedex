@@ -30,7 +30,7 @@ LED_GRN = "C2297"       # KT-0805G                             Basic
 HDR2 = "C32713268"      # 1x2 2.54 mm header footprint, used as THT wire pads (not placed)
 HDR6 = "C32713272"      # 1x6 2.54 mm header footprint, debug pads (not placed)
 R = {"2R2": "C22939", "100R": "C22775", "330R": "C23138", "1k": "C21190",
-     "5k1": "C23186", "10k": "C25804", "100k": "C25803", "220k": "C22961",
+     "5k1": "C23186", "10k": "C25804", "22R1206": "C17958", "100k": "C25803", "220k": "C22961",
      "470k": "C23178", "1M": "C22935"}
 C = {"100n": "C14663", "1u": "C15849", "10u": "C19702", "22u": "C45783"}
 
@@ -62,17 +62,17 @@ def key(ref, label, row, col):
 
 
 # ---------------------------------------------------------------- MAINBOARD
-ESP_PINS = {
+ESP_PINS = {   # rev C.3: assigned by tools/pin_assign.py so every net leaves the module on the side facing it
     "GND": "GND", "3V3": "3V3", "EN": "EN_ESP",
-    "IO0": "TFT_CS", "IO1": "VBAT_SENSE", "IO2": "COL0", "IO3": "LID",
-    "IO4": "COL1", "IO5": "COL2", "IO6": "COL3", "IO7": "COL4",
-    "IO8": "ROW0", "IO9": "ROW1", "IO10": "ROW2", "IO11": "ROW3", "IO12": "ROW4",
-    "IO13": "TFT_SCK", "IO14": "TFT_MOSI", "IO15": "TFT_DC", "IO16": "TFT_RST",
-    "IO17": "PWM_BL", "IO18": "EN_3V3_SW_N", "IO19": "USB_DN", "IO20": "USB_DP",
-    "IO21": "PWM_DOME",
-    "IO35": "AUD_AH", "IO36": "AUD_AL", "IO37": "AUD_BH", "IO38": "AUD_BL",
-    "IO39": "LED_R", "IO40": "LED_Y", "IO41": "LED_G", "IO42": "LED_DOTS",
-    "IO45": "LED_WINDOW", "IO46": "TP_IO46", "IO47": "LED_COVER", "IO48": "TFT_TE",
+    "IO0": "COL4", "IO1": "LED_G", "IO2": "VBAT_SENSE", "IO3": "COL1",
+    "IO4": "PWM_DOME", "IO5": "LED_DOTS", "IO6": "LED_R", "IO7": "LED_Y",
+    "IO8": "LID", "IO9": "AUD_AL", "IO10": "COL2", "IO11": "AUD_AH", "IO12": "ROW3",
+    "IO13": "ROW2", "IO14": "AUD_BL", "IO15": "TP_IO15", "IO16": "ROW4",
+    "IO17": "COL3", "IO18": "COL0", "IO19": "USB_DN", "IO20": "USB_DP",
+    "IO21": "AUD_BH",
+    "IO35": "EN_3V3_SW_N", "IO36": "PWM_BL", "IO37": "TFT_TE", "IO38": "TFT_MOSI",
+    "IO39": "TFT_DC", "IO40": "TFT_SCK", "IO41": "TFT_CS", "IO42": "TFT_RST",
+    "IO45": "LED_COVER", "IO46": "LED_WINDOW", "IO47": "ROW1", "IO48": "ROW0",
     "TXD0": "UART_TX", "RXD0": "UART_RX",
 }
 
@@ -83,9 +83,9 @@ HINGE_MAIN = {1: "GND", 2: "GND", 3: "ROW0", 4: "ROW1", 5: "ROW2",
               11: "LED_COVER", 12: "GND", 13: "GND", 14: "GND", 15: "GND", 16: "GND"}  # spares grounded (shield)
 
 # Display: Tailor Pixels TTH028BVS-01, 16-pin FPC (datasheet §4).
-TFT_FPC = {1: "BL_K", 2: "BL_K", 3: "TFT_NC", 4: "3V3_SW", 5: "TFT_NC", 6: "TFT_RST",
+TFT_FPC = {1: "BL_K", 2: "BL_K", 3: "TFT_NC3", 4: "3V3_SW", 5: "TFT_NC5", 6: "TFT_RST",
            7: "TFT_CS", 8: "TFT_SCK", 9: "TFT_DC", 10: "TFT_MOSI", 11: "TFT_TE",
-           12: "GND", 13: "3V3_SW", 14: "TFT_NC", 15: "BL_A", 16: "BL_A"}  # panel NC pins tied together, no load
+           12: "GND", 13: "3V3_SW", 14: "TFT_NC14", 15: "BL_A", 16: "BL_A"}  # panel NC pins: one stub net each (tying them together blocked J2 escape routing)
 
 
 def zif(ref, mapping):
@@ -100,10 +100,10 @@ MAIN = [
     {"ref": "U1", "lcsc": ESP32, "pins": ESP_PINS, "group": "mcu"},
     cap("C6", "10u", "3V3"), cap("C7", "100n", "3V3"),
     res("R7", "10k", "3V3", "EN_ESP"), cap("C8", "1u", "EN_ESP"),
-    res("R8", "10k", "3V3", "TFT_CS"),
-    key("SW10", "BOOT", "TFT_CS", "GND"),
+    res("R8", "10k", "3V3", "COL4"),        # GPIO0 strap pull-up (COL4 sits on GPIO0)
+    key("SW10", "BOOT", "COL4", "GND"),
     {"ref": "J5", "lcsc": HDR6, "bom": False, "value": "DEBUG",
-     "pins": {"1": "GND", "2": "3V3", "3": "UART_TX", "4": "UART_RX", "5": "TP_IO46", "6": "TFT_TE"}},
+     "pins": {"1": "GND", "2": "3V3", "3": "UART_TX", "4": "UART_RX", "5": "COL4", "6": "TP_IO15"}},   # 5 = GPIO0/BOOT
     # --- power input
     {"ref": "J6", "lcsc": HDR2, "bom": False, "value": "BAT", "pins": {"1": "VBAT_RAW", "2": "GND"}},
     fet("Q1", PMOS, "QG1", "VBAT_RAW", "VIN_SYS"),
@@ -128,7 +128,7 @@ MAIN = [
                                          "A5": "CC1", "B5": "CC2",
                                          "A6": "USB_DP", "B6": "USB_DP",
                                          "A7": "USB_DN", "B7": "USB_DN",
-                                         "A8": "USB_SBU", "B8": "USB_SBU"}},  # SBU unused: tied together, no load
+                                         "A8": "USB_SBU1", "B8": "USB_SBU2"}},  # SBU unused: one stub net each (a tie had to cross the 0.5 mm pad row)
     res("R5", "5k1", "CC1", "GND"), res("R6", "5k1", "CC2", "GND"),
     # --- switched rail for the display
     fet("Q2", PMOS, "EN_3V3_SW_N", "3V3_SW", "3V3"),
@@ -136,7 +136,10 @@ MAIN = [
     cap("C10", "10u", "3V3_SW"), cap("C11", "100n", "3V3_SW"),
     # --- display + backlight
     zif("J2", TFT_FPC),
-    res("R12", "2R2", "3V3_SW", "BL_A"),
+    # Backlight: TTH028BVS-01 = 4 LEDs in parallel, Vf 3.2 V @ 20 mA each (datasheet) -> too little headroom
+    # from 3.3 V. Fed from VIN_SYS (3.6-6.4 V) through 22 R / 1206 (0.25 W); firmware scales the PWM duty
+    # with the measured battery voltage so the average current stays <= 70 mA.
+    res("R12", "22R1206", "VIN_SYS", "BL_A"),
     fet("Q7", NMOS, "PWM_BL", "BL_K", "GND"),
     res("R13", "100k", "PWM_BL", "GND"),
     # --- hinge FFC

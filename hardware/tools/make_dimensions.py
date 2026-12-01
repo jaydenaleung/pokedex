@@ -85,7 +85,7 @@ def main():
         "mainboard": main_b,
         "cover": cover_b,
         "display": {"part": "Tailor Pixels TTH028BVS-01", "module": [69.2, 50.0, 2.4], "active": [57.6, 43.2],
-                    "center": list(layout.TFT["center"]), "orientation": "landscape, FPC exits +X then folds 180° under to J2",
+                    "center": list(layout.TFT["center"]), "orientation": "landscape, FPC (50 mm tail, pin 1 right in panel front view) exits the LEFT short edge (-X), folds 180° under the panel to J2 at (53.5, 78)",
                     "window": {"center": [48, 78], "size": [59, 44.5]}},
         "front_features": {
             "dome": {"center": [20, 124], "lens_d": 22, "ring_d": 28, "leds": ["D2", "D3"]},
@@ -102,7 +102,7 @@ def main():
             "dpad": {"center": [82, 22], "size": 24, "switches": {"up": "SW1", "down": "SW2", "left": "SW3", "right": "SW4"}},
             "usb_c_slot": {"wall": "left", "y": 92, "size": [9.5, 3.8], "z_center": 1.6},
             "lid_plunger": {"center": [92, 100], "d": 3, "switch": "SW9"},
-            "boot_button": {"center": [8, 60], "access": "internal (shell open)"},
+            "boot_button": {"center": [39.5, 57.5], "access": "internal (shell open)"},
         },
         "speaker": {"d": 15, "h": 4.0, "center": [74, 45], "leads_to": "J7"},
         "battery_bay": {"holder": "1 x 4 AA side-by-side, wire leads", "outer": [62, 57, 15.5], "center": [50, 36],

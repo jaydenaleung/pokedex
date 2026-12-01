@@ -38,7 +38,7 @@ QueueHandle_t jobs;
 
 bool IRAM_ATTR onSample(gptimer_handle_t, const gptimer_alarm_event_data_t*, void*) {
   int16_t s = 0;
-  if (tail != head) { s = ring[tail & (RING - 1)]; ++tail; }
+  if (tail != head) { s = ring[tail & (RING - 1)]; tail = tail + 1; }
   int32_t d = pc::threeLevelDuty(s, PWM_PERIOD, volume, MAX_DUTY_PCT);
   mcpwm_comparator_set_compare_value(cmpA, d > 0 ? (uint32_t)d : 1);
   mcpwm_comparator_set_compare_value(cmpB, d < 0 ? (uint32_t)-d : 1);
@@ -60,7 +60,7 @@ void push(const int16_t* s, size_t n) {
       vTaskDelay(1);
     }
     ring[head & (RING - 1)] = s[i];
-    ++head;
+    head = head + 1;
   }
 }
 

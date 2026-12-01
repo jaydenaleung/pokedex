@@ -500,6 +500,7 @@ void tick(uint32_t now) {
   }
   if (now - lastBatt > 2000 && battLbl) {
     lastBatt = now;
+    display::refreshBacklight();   // battery-compensated backlight duty
     pc::BattState st = power::state();
     lv_label_set_text_fmt(battLbl, "%s %d%%", st == pc::BattState::USB ? LV_SYMBOL_USB : LV_SYMBOL_BATTERY_FULL,
                           power::percent());

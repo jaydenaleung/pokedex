@@ -4,7 +4,7 @@ const a = __CLI__.args || {};
 await eda.dmt_EditorControl.openDocument(a.page);
 await new Promise(r => setTimeout(r, 2000));
 await eda.sch_Document.save();
-await new Promise(r => setTimeout(r, 8000));
+await new Promise(r => setTimeout(r, 15000));   // editor needs time to settle after a big build
 const netlist = await eda.sch_Netlist.getNetlist('Protel2');
 let saved = null;
 if (a.out) {

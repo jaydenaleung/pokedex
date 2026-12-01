@@ -40,3 +40,26 @@ Details in `hardware/PART_SELECTION.md`.
 | 7 Manual | Not written yet |
 
 Open questions: (1) Onshape document URL for the FeatureScript push; (2) confirm TTH028BVS-01 FPC pitch 0.5 mm and pin-1 side; (3) D2 board review once the mainboard is routed; (4) OK to install arduino-cli.
+
+## Session 2 decisions (2026-11-30, user answers: Onshape URL given, research delegated, arduino-cli OK, D2 OK)
+
+| Item | Decision |
+|---|---|
+| Onshape | Feature Studio "Pokedex enclosure (generated)" created in document af86bfc4…, element c5838a3693cd6fd21a10abf1 (feature tested OK in a real Part Studio first). API used: 25 / 2,500 |
+| Display | TTH028BVS-01 confirmed: 0.5 mm pitch, 0.3 mm contacts, pin 1 on the right (front view, tail down) — `hardware/PART_SELECTION.md` |
+| Backlight | (autonomous) R12 22 Ω 1206 from VIN_SYS instead of 2.2 Ω from 3V3_SW (Vf 3.2 V needs headroom); firmware battery-compensated PWM |
+| Mainboard | (autonomous) placement reworked for routability: ESP32 decoupling above pin 1, debug pads J5 moved to (88.5, 50), D1/C5 near the USB-C; GND routed as pad stubs + vias into both pours |
+
+## Session 2 status (2026-11-30, end)
+
+| Stage | State |
+|---|---|
+| 2 PCBs | **Both boards routed. EasyEDA DRC 0 errors, 0 ratlines.** Mainboard: 2,118 track segments, 234 vias; Gerber/BOM/CPL/PDF in `hardware/mainboard/`, JLC BOM/CPL 74 placements. Cover: unchanged (DRC 0) |
+| Spec | Rev C.3: GPIO map re-assigned for routability (`hardware/tools/pin_assign.py`), BOOT/J5/VBAT divider moved, panel NC and USB SBU pins as single-pin stubs (5 intended ERC "dangling" warnings) |
+| 3/4 | Enclosure checks re-run after the BOOT move: PASS, 0 clashes |
+| 5 Firmware | `pio run` SUCCESS and `arduino-cli compile` SUCCESS with the C.3 pin map; host tests 108/108 |
+| BOM | Live JLC prices: ≈ $91–98 after coupons with batteries bought (≈ $86–92 with your own AA), **plus TTH028BVS-01 shipping (unknown)** |
+
+**Ground on the mainboard is routed as tracks.** The headless EasyEDA session cannot fill copper pours (pour rebuild, fills and regions all fail without the editor canvas), so the GND pours in the project are outlines only; GND connectivity is proven by tracks and DRC. If you open the PCB in the EasyEDA app and press *Rebuild Copper Region* (Shift+B), the pours fill and add ground plane on both layers — recommended before ordering; re-run DRC afterwards.
+
+Open questions: (1) TTH028BVS-01 shipping cost from Tailor Pixels decides whether the budget holds; (2) rebuild the pours in the EasyEDA app before ordering (D1 is yours: no orders placed); (3) Onshape: add the "Pokedex enclosure" feature to your Part Studio (element c5838a3693cd6fd21a10abf1).

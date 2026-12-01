@@ -43,7 +43,7 @@ Parts: 39 bodies; STL: 44; reference solids: 97.
 | light_yellow__translucent_yellow.stl | ✅ | ✅ | 365.7 | (np.float64(6.6), np.float64(25.5), np.float64(4.0)) | ✅ | 0.0 |
 | main_front__black_surround.stl | ✅ | ✅ | 860.8 | (np.float64(64.0), np.float64(49.5), np.float64(1.6)) | ✅ | 0.0 |
 | main_front__lightgrey_bezel.stl | ✅ | ✅ | 1901.9 | (np.float64(74.0), np.float64(60.0), np.float64(1.6)) | ✅ | 0.0 |
-| main_front__red.stl | ✅ | ✅ | 17405.8 | (np.float64(100.0), np.float64(136.0), np.float64(9.5)) | ✅ | 0.0 |
+| main_front__red.stl | ✅ | ✅ | 17412.6 | (np.float64(100.0), np.float64(136.0), np.float64(9.5)) | ✅ | 0.0 |
 | main_front__silver_ring.stl | ✅ | ✅ | 354.5 | (np.float64(28.0), np.float64(28.0), np.float64(1.6)) | ✅ | 0.0 |
 | main_rear__red.stl | ✅ | ✅ | 29740.4 | (np.float64(100.0), np.float64(136.0), np.float64(20.5)) | ✅ | 0.0 |
 | menu_button__red.stl | ✅ | ✅ | 81.5 | (np.float64(6.6), np.float64(6.1), np.float64(6.3)) | ✅ | -0.0 |
@@ -57,4 +57,4 @@ Parts: 39 bodies; STL: 44; reference solids: 97.
 |---|---|---|---|
 | hinge_main__red | axle_tube | 14.078 | allowed (press fit) |
 
-**Result:** PASS — 0 mesh issues, 0 clashes. Run time 51 s.
+**Result:** PASS — 0 mesh issues, 0 clashes. Run time 34 s.

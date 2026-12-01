@@ -6,7 +6,8 @@
 
 namespace display {
 bool begin();                       // power the rail, init panel + LVGL
-void setBacklight(uint8_t pct);     // 0..100 (PWM on the low-side FET)
+void setBacklight(uint8_t pct);     // 0..100 (PWM on the low-side FET, battery-compensated)
+void refreshBacklight();            // re-apply after the battery voltage changed
 void sleep();                       // panel off, rail off
 void tick();                        // lv_timer_handler()
 }
