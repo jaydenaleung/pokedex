@@ -63,3 +63,23 @@ Source: Tailor Pixels datasheet V2 (2023-06-08), mechanical drawing p.5, pin tab
 backlight anode now comes from **VIN_SYS through R12 = 22 Ω 1206 (C17958, Basic, 0.25 W)**; the firmware scales
 the PWM duty with the measured battery voltage so the average stays ≤ 70 mA (peak ≈ 32 mA per LED on fresh
 cells). The spec's TPS61040 fallback would have added two Extended parts and broken the $100 budget.
+
+### P5 — Display moved to LCSC: HS24CG003-ARX (rev C.4, 2026-12-01)
+
+The user asked to buy only from known distributors. Every in-stock 320 × 240 colour panel on LCSC was checked
+(category "LCD, OLED, Graphic", filter 320x240, pinout/footprint read from each part's EasyEDA data):
+
+| LCSC | Part | Format | Verdict |
+|---|---|---|---|
+| **C5329583** | **HS24CG003-ARX** 2.4″ IPS ST7789T3, $4.06, 214 in stock | **Bare panel, 16-pin 1.0 mm FPC**, resistive touch (unused) | **Chosen** |
+| C5329587 / C5329586 | HS24S010B 2.4″ / HS20S010B 2.0″ | Module board with 2.54 mm headers | Hand-soldered headers |
+| C18198244 / C2939938 | HS28B02A / HS280S010B 2.8″ | 56 × 86 / 55 × 91 mm module boards with headers | Too big |
+| C18198245 | HS28QI084RX 2.8″ ILI9341V | 16-bit parallel only | Not enough GPIOs |
+| C5329584 | HS280S030RX 2.8″ ST7789 | Same active area as before | Out of stock |
+
+Datasheet (LCSC PDF, text layer): outline 42.72 × 60.26 mm, active 36.72 × 48.96 mm, all-direction viewing,
+4 white LEDs in parallel (Vf 2.8–3.2 V, 80 mA total max), pins 1 GND, 2 GND, 3–6 touch, 7 GND, 8 VCC, 9 SDI,
+10 DC, 11 SCL, 12 CS, 13 RST, 14 FMARK (described as NC), 15 LED-K, 16 LED-A. Geometry from the EasyEDA footprint:
+1.0 mm pitch, 17.9 mm tail from the short edge, contacts offset 4.4–21.4 mm from the panel's left edge (front view,
+tail down; pin 1 on the right). **Thickness is not printed in the text layer: 3.9 mm assumed (with the touch layer).**
+J2 = HDGC 1.0-B-16PWB (C2915496, Extended): double-sided contacts, so the face of the folded tail does not matter.

@@ -63,3 +63,15 @@ Open questions: (1) Onshape document URL for the FeatureScript push; (2) confirm
 **Ground on the mainboard is routed as tracks.** The headless EasyEDA session cannot fill copper pours (pour rebuild, fills and regions all fail without the editor canvas), so the GND pours in the project are outlines only; GND connectivity is proven by tracks and DRC. If you open the PCB in the EasyEDA app and press *Rebuild Copper Region* (Shift+B), the pours fill and add ground plane on both layers — recommended before ordering; re-run DRC afterwards.
 
 Open questions: (1) TTH028BVS-01 shipping cost from Tailor Pixels decides whether the budget holds; (2) rebuild the pours in the EasyEDA app before ordering (D1 is yours: no orders placed); (3) Onshape: add the "Pokedex enclosure" feature to your Part Studio (element c5838a3693cd6fd21a10abf1).
+
+## Session 3 decisions (2026-12-01, user: "keep it to buyers I know"; "switch the design to the HS24CG003-ARX")
+
+| Item | Decision |
+|---|---|
+| Display | **HS HS24CG003-ARX (LCSC C5329583)**, 2.4″ IPS, replaces TTH028BVS-01 (rev C.4, see PROJECT_SPEC.md) |
+| J2 | (autonomous) HDGC 1.0-B-16PWB C2915496, 1.0 mm dual-contact right angle (+1 Extended fee) |
+| Backlight | (autonomous) R12 + R29 = 2 × 22 Ω Basic in series (panel 80 mA abs. max); firmware BL_R = 44 |
+| Body | 28.5 mm deep for the thicker panel (3.9 mm assumed) |
+| Result | Mainboard re-routed: EasyEDA DRC 0, ratlines 0. Enclosure checks PASS. Budget ≈ $97–104 after coupons with batteries bought, ≈ $92–99 with your own AA |
+
+Open questions: (1) confirm the panel thickness on arrival (3.9 mm assumed; the pocket depth is `z_stack_main.tft` in `hardware/tools/make_dimensions.py`); (2) rebuild the pours in the EasyEDA app before ordering; (3) the Onshape Feature Studio still holds the 2.8″ version: re-push `mechanical/featurescript/pokedex.fs` when you want it in Onshape.

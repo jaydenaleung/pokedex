@@ -89,12 +89,12 @@ Estimates come from mesh volume × infill fraction (≈ 6 min/cm³ at 0.16–0.2
 | Plate | Parts | Filaments | Est. mass | Est. time |
 |---|---|---|---|---|
 | Plate 0 — test coupons (print first) | `coupon_ffc_slot__any.stl`, `coupon_hinge__red.stl`, `coupon_keycap_fit__red.stl`, `coupon_snap_clip__red.stl`, `coupon_tolerance__any.stl`, `keycap_1__blue.stl` | PLA Basic Blue, PLA Basic any colour, PLA Matte Pokédex red | 7 g | 0.7 h |
-| Plate 1 — main front (multi-colour: red, light grey, black, silver) | `main_front__black_surround.stl`, `main_front__lightgrey_bezel.stl`, `main_front__red.stl`, `main_front__silver_ring.stl` | PLA Matte Charcoal / black, PLA Matte Light grey, PLA Matte Pokédex red, PLA Silk Silver | 14 g | 1.0 h |
+| Plate 1 — main front (multi-colour: red, light grey, black, silver) | `main_front__black_surround.stl`, `main_front__lightgrey_bezel.stl`, `main_front__red.stl`, `main_front__silver_ring.stl` | PLA Matte Charcoal / black, PLA Matte Light grey, PLA Matte Pokédex red, PLA Silk Silver | 16 g | 1.1 h |
 | Plate 2 — cover inner (multi-colour: red, black) | `cover_inner__black_screen.stl`, `cover_inner__red.stl` | PLA Matte Charcoal / black, PLA Matte Pokédex red | 8 g | 0.5 h |
-| Plate 3 — red structure | `battery_door__red.stl`, `cover_outer__red.stl`, `hinge_cover__red.stl`, `hinge_main__red.stl`, `main_rear__red.stl`, `menu_button__red.stl`, `pill_red__red.stl` | PLA Matte Pokédex red | 51 g | 3.2 h |
+| Plate 3 — red structure | `battery_door__red.stl`, `cover_outer__red.stl`, `hinge_cover__red.stl`, `hinge_main__red.stl`, `main_rear__red.stl`, `menu_button__red.stl`, `pill_red__red.stl` | PLA Matte Pokédex red | 52 g | 3.2 h |
 | Plate 4 — buttons & keys (black, blue, white) | `a_button__black.stl`, `dpad__black.stl`, `keycap_0__blue.stl`, `keycap_2__blue.stl`, `keycap_3__blue.stl`, `keycap_4__blue.stl`, `keycap_5__blue.stl`, `keycap_6__blue.stl`, `keycap_7__blue.stl`, `keycap_8__blue.stl`, `keycap_9__blue.stl`, `keycap_back__white.stl`, `keycap_mode__black.stl`, `keycap_ok__white.stl`, `keycap_search__black.stl`, `lid_plunger__black.stl`, `pill_blue__blue.stl` | PLA Basic Blue, PLA Basic White, PLA Matte Charcoal / black | 7 g | 1.3 h |
 | Plate 5 — light guides (translucent PETG) | `cover_light__translucent_yellow.stl`, `dome_lens__translucent_blue.stl`, `dome_lightguide__translucent_blue.stl`, `green_window__translucent_green.stl`, `light_green__translucent_green.stl`, `light_red__translucent_red.stl`, `light_yellow__translucent_yellow.stl`, `red_dots__translucent_red.stl` | PETG Translucent Translucent blue, PETG Translucent Translucent green, PETG Translucent Translucent red, PETG Translucent Translucent yellow / orange | 7 g | 0.9 h |
-| **Total** | 44 STLs | | **95 g** | **7.6 h** |
+| **Total** | 44 STLs | | **98 g** | **7.8 h** |
 
 ## Test prints — run these first
 

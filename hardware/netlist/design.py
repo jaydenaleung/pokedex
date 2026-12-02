@@ -82,10 +82,12 @@ HINGE_MAIN = {1: "GND", 2: "GND", 3: "ROW0", 4: "ROW1", 5: "ROW2",
               6: "COL0", 7: "COL1", 8: "COL2", 9: "COL3", 10: "COL4",
               11: "LED_COVER", 12: "GND", 13: "GND", 14: "GND", 15: "GND", 16: "GND"}  # spares grounded (shield)
 
-# Display: Tailor Pixels TTH028BVS-01, 16-pin FPC (datasheet §4).
-TFT_FPC = {1: "BL_K", 2: "BL_K", 3: "TFT_NC3", 4: "3V3_SW", 5: "TFT_NC5", 6: "TFT_RST",
-           7: "TFT_CS", 8: "TFT_SCK", 9: "TFT_DC", 10: "TFT_MOSI", 11: "TFT_TE",
-           12: "GND", 13: "3V3_SW", 14: "TFT_NC14", 15: "BL_A", 16: "BL_A"}  # panel NC pins: one stub net each (tying them together blocked J2 escape routing)
+# Display: HS HS24CG003-ARX (LCSC C5329583), 2.4" IPS ST7789T3, 16-pin 1.0 mm FPC (datasheet §6).
+# Pins 3-6 are the resistive touch films (unused): grounded with the panel GND pins.
+TFT_FPC = {1: "GND", 2: "GND", 3: "GND", 4: "GND", 5: "GND", 6: "GND", 7: "GND", 8: "3V3_SW",
+           9: "TFT_MOSI", 10: "TFT_DC", 11: "TFT_SCK", 12: "TFT_CS", 13: "TFT_RST", 14: "TFT_TE",
+           15: "BL_K", 16: "BL_A"}
+FPC10 = "C2915496"      # HDGC 1.0-B-16PWB 16P 1.0 mm dual-contact right-angle SMD   Extended
 
 
 def zif(ref, mapping):
@@ -135,11 +137,14 @@ MAIN = [
     res("R11", "100k", "3V3", "EN_3V3_SW_N"),
     cap("C10", "10u", "3V3_SW"), cap("C11", "100n", "3V3_SW"),
     # --- display + backlight
-    zif("J2", TFT_FPC),
+    # J2 sits at 90 deg with its opening toward the panel's right edge: connector pin 1 is at the bottom,
+    # where the folded tail brings panel pin 16 -> connector pin k = panel pin 17 - k
+    {"ref": "J2", "lcsc": FPC10, "pins": {str(17 - k): v for k, v in TFT_FPC.items()}},
     # Backlight: TTH028BVS-01 = 4 LEDs in parallel, Vf 3.2 V @ 20 mA each (datasheet) -> too little headroom
     # from 3.3 V. Fed from VIN_SYS (3.6-6.4 V) through 22 R / 1206 (0.25 W); firmware scales the PWM duty
     # with the measured battery voltage so the average current stays <= 70 mA.
-    res("R12", "22R1206", "VIN_SYS", "BL_A"),
+    res("R12", "22R1206", "VIN_SYS", "BL_MID"),   # 2 x 22 R in series: peak <= 80 mA (panel abs. max) on fresh cells
+    res("R29", "22R1206", "BL_MID", "BL_A"),
     fet("Q7", NMOS, "PWM_BL", "BL_K", "GND"),
     res("R13", "100k", "PWM_BL", "GND"),
     # --- hinge FFC

@@ -13,7 +13,7 @@ Reference designators (J1, R12, …) match the silkscreen and `hardware/netlist/
 | Item | Notes |
 |---|---|
 | Mainboard + cover board | From JLCPCB, all SMD parts already fitted |
-| 2.8″ IPS panel TTH028BVS-01 | 16-pin FPC |
+| 2.4″ IPS panel HS24CG003-ARX (LCSC C5329583) | 16-pin 1.0 mm FPC, 17.9 mm tail |
 | 16-pin 0.5 mm FFC, Type A (same-side contacts), 150 mm | Hinge cable |
 | 1 × 4 AA holder with wire leads, 8 Ω ≤ 15 mm speaker with leads | |
 | 6 mm OD stainless tube, cut to 104 mm | Hinge axle (file the ends smooth) |
@@ -104,7 +104,7 @@ More than 0.5 mA means the firmware did not reach deep sleep — check the seria
 
 ## 3. Connectors
 
-### 3.1 ZIF connectors (J2 display, J3 hinge, J4 cover)
+### 3.1 ZIF connectors (J3 hinge, J4 cover)
 
 These are **flip-lock** (back-flip) connectors: lift the dark lid at the *back* of the connector by
 about 90° with a fingernail, slide the cable in from the **front** (the side with the solder legs) until it
@@ -114,11 +114,12 @@ Never pull a cable with the lid closed.
 
 ### 3.2 Display FPC → J2
 
-The panel sits face-up behind the bezel window; its FPC leaves the panel's right-hand short edge (toward the
-hinge), folds **180° under** the panel and enters J2 from the right. Pin 1 of the panel (LEDK) must meet
-pin 1 of J2. Per the datasheet, pin 1 is on the **right** when you look at the screen with the tail pointing
-down, and the gold fingers are on the viewing side. If the screen stays dark but the backlight lights, or nothing lights: power off, open the lid,
-**flip the FPC over** (insert it upside down) — on a double-sided connector that reverses the pin order.
+J2 is a 1.0 mm **non-latching, double-sided-contact** connector (no lid): the tail is held by friction.
+The panel sits face-up behind the bezel window; its 17.9 mm tail leaves the panel's right-hand short edge
+(toward the hinge), folds **180° under** the panel and pushes into J2's opening, which faces that edge.
+Push it in straight until it bottoms out (≈ 2.5 mm of gold showing at most). Either face of the tail may
+face up. The order is fixed by the fold: panel pin 16 (backlight anode) lands on J2 pin 1 (the end toward
+the board's bottom edge). Do not twist the tail.
 
 ### 3.3 Hinge FFC clock-spring (J3 → J4)
 
@@ -165,7 +166,7 @@ A good joint is a small shiny cone. Trim the excess lead to 1 mm.
 | Backlight | MENU ▸ Brightness (10–100 %) | ≈ 0.6 mA per % — 40 % roughly doubles battery life vs 100 % |
 | LED level | MENU ▸ LED level | Dome + lights ≈ 10–20 mA at 60 % |
 | Sleep timeout | MENU ▸ Sleep after (30–300 s) | Shorter = longer battery life |
-| Backlight current (hardware) | R12 (22 Ω, 1206) from the battery rail; the firmware scales the PWM with battery voltage (`BL_FULL_MA` = 70 mA in `src/display.cpp`) | Raise `BL_FULL_MA` to 80 for the datasheet maximum (20 mA per LED); lower it for battery life |
+| Backlight current (hardware) | R12 + R29 (2 × 22 Ω, 1206) from the battery rail; the firmware scales the PWM with battery voltage (`BL_FULL_MA` = 70 mA in `src/display.cpp`) | 80 mA total is the panel maximum (20 mA per LED); lower `BL_FULL_MA` for battery life |
 
 Expected runtime with alkaline AA at 50 % backlight, 60 % LEDs: **≈ 24 h** of mixed use; standby ≈ 4–5 years.
 
@@ -176,7 +177,7 @@ Expected runtime with alkaline AA at 50 % backlight, 60 % LEDs: **≈ 24 h** of 
 | Nothing at all, 0 mA | Cells reversed / dead, or lid closed | Check cell orientation; open the lid (lid closed = deep sleep) |
 | `3V3` = 0 V with good battery | Q1 not conducting, or buck not starting | Check `VIN_SYS`; check U2 soldering (JLC photos), R1/R2 |
 | Not detected on USB | Charge-only cable; or bootloader needed | Use a data cable; hold BOOT while plugging in |
-| Backlight on, screen black | Display FPC pin order reversed or not seated | §3.2: reseat / flip the FPC |
+| Backlight on, screen black | Display tail not fully seated in J2 | §3.2: push the tail fully home |
 | Screen garbled / wrong colours | SPI too fast for the FPC | Lower `freq_write` in `src/display.cpp` to 26 MHz |
 | Some cover keys dead | Hinge FFC not fully seated, or creased | Reseat J3/J4; replace the FFC if creased |
 | Two keys trigger together | Ghosting when 3+ keys pressed | Expected (diode-free matrix); release and press one key at a time |

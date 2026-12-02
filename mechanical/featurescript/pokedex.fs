@@ -79,8 +79,8 @@ export const pokedexEnclosure = defineFeature(function(context is Context, id is
     }
     {
     pdxPoly(context, id + "front_plate", [vector(0.0000, 0.0000), vector(100.0000, 0.0000), vector(100.0000, 112.0000), vector(76.0000, 136.0000), vector(0.0000, 136.0000)], -1.6000, 0.0000);
-    pdxPoly(context, id + "front_wall", [vector(0.0000, 0.0000), vector(100.0000, 0.0000), vector(100.0000, 112.0000), vector(76.0000, 136.0000), vector(0.0000, 136.0000)], -9.1000, -1.6000);
-    pdxPoly(context, id + "front_wall_hollow", [vector(1.6000, 1.6000), vector(98.4000, 1.6000), vector(98.4000, 111.3400), vector(75.3400, 134.4000), vector(1.6000, 134.4000)], -10.1000, -1.6000);
+    pdxPoly(context, id + "front_wall", [vector(0.0000, 0.0000), vector(100.0000, 0.0000), vector(100.0000, 112.0000), vector(76.0000, 136.0000), vector(0.0000, 136.0000)], -10.6000, -1.6000);
+    pdxPoly(context, id + "front_wall_hollow", [vector(1.6000, 1.6000), vector(98.4000, 1.6000), vector(98.4000, 111.3400), vector(75.3400, 134.4000), vector(1.6000, 134.4000)], -11.6000, -1.6000);
     pdxSubtract(context, id + "front_wall_hollow_sub", id + "front_wall", id + "front_wall_hollow");
     pdxRect(context, id + "bezel_hole", 11.0000, 46.0000, 74.0000, 60.0000, -2.6000, 1.0000);
     pdxSubtract(context, id + "bezel_hole_sub", id + "front_plate", id + "bezel_hole");
@@ -106,22 +106,22 @@ export const pokedexEnclosure = defineFeature(function(context is Context, id is
     pdxSubtract(context, id + "dpad_v_sub", id + "front_plate", id + "dpad_v");
     pdxCircle(context, id + "lid_hole", 92.0000, 100.0000, 1.7000, -2.6000, 1.0000);
     pdxSubtract(context, id + "lid_hole_sub", id + "front_plate", id + "lid_hole");
-    pdxCircle(context, id + "standoff_6_13", 6.0000, 13.0000, 2.0000, -7.5000, -1.6000);
-    pdxCircle(context, id + "standoff_95_55", 95.0000, 55.0000, 2.0000, -7.5000, -1.6000);
-    pdxCircle(context, id + "standoff_33_108p5", 33.0000, 108.5000, 2.0000, -7.5000, -1.6000);
+    pdxCircle(context, id + "standoff_6_13", 6.0000, 13.0000, 2.0000, -9.0000, -1.6000);
+    pdxCircle(context, id + "standoff_95_55", 95.0000, 55.0000, 2.0000, -9.0000, -1.6000);
+    pdxCircle(context, id + "standoff_33_108p5", 33.0000, 108.5000, 2.0000, -9.0000, -1.6000);
     pdxRect(context, id + "bezel_inlay", 11.0000, 46.0000, 74.0000, 60.0000, -1.6000, 0.0000);
-    pdxRect(context, id + "bezel_inlay_cut", 16.0000, 53.2500, 64.0000, 49.5000, -2.6000, 1.0000);
+    pdxRect(context, id + "bezel_inlay_cut", 20.4000, 56.5000, 55.2000, 43.0000, -2.6000, 1.0000);
     pdxSubtract(context, id + "bezel_inlay_cut_sub", id + "bezel_inlay", id + "bezel_inlay_cut");
-    pdxRect(context, id + "screen_surround", 16.0000, 53.2500, 64.0000, 49.5000, -1.6000, 0.0000);
-    pdxRect(context, id + "screen_window", 18.5000, 55.7500, 59.0000, 44.5000, -2.6000, 1.0000);
+    pdxRect(context, id + "screen_surround", 20.4000, 56.5000, 55.2000, 43.0000, -1.6000, 0.0000);
+    pdxRect(context, id + "screen_window", 22.9000, 59.0000, 50.2000, 38.0000, -2.6000, 1.0000);
     pdxSubtract(context, id + "screen_window_sub", id + "screen_surround", id + "screen_window");
-    pdxPoly(context, id + "rear_back", [vector(0.0000, 0.0000), vector(100.0000, 0.0000), vector(100.0000, 112.0000), vector(76.0000, 136.0000), vector(0.0000, 136.0000)], -27.0000, -25.4000);
-    pdxPoly(context, id + "rear_wall", [vector(0.0000, 0.0000), vector(100.0000, 0.0000), vector(100.0000, 112.0000), vector(76.0000, 136.0000), vector(0.0000, 136.0000)], -25.4000, -9.1000);
-    pdxPoly(context, id + "rear_wall_hollow", [vector(1.6000, 1.6000), vector(98.4000, 1.6000), vector(98.4000, 111.3400), vector(75.3400, 134.4000), vector(1.6000, 134.4000)], -27.0000, -8.1000);
+    pdxPoly(context, id + "rear_back", [vector(0.0000, 0.0000), vector(100.0000, 0.0000), vector(100.0000, 112.0000), vector(76.0000, 136.0000), vector(0.0000, 136.0000)], -28.5000, -26.9000);
+    pdxPoly(context, id + "rear_wall", [vector(0.0000, 0.0000), vector(100.0000, 0.0000), vector(100.0000, 112.0000), vector(76.0000, 136.0000), vector(0.0000, 136.0000)], -26.9000, -10.6000);
+    pdxPoly(context, id + "rear_wall_hollow", [vector(1.6000, 1.6000), vector(98.4000, 1.6000), vector(98.4000, 111.3400), vector(75.3400, 134.4000), vector(1.6000, 134.4000)], -28.5000, -9.6000);
     pdxSubtract(context, id + "rear_wall_hollow_sub", id + "rear_wall", id + "rear_wall_hollow");
-    pdxRect(context, id + "door_opening", 16.0000, 5.0000, 68.0000, 62.0000, -28.0000, -25.3900);
+    pdxRect(context, id + "door_opening", 16.0000, 5.0000, 68.0000, 62.0000, -29.5000, -26.8900);
     pdxSubtract(context, id + "door_opening_sub", id + "rear_back", id + "door_opening");
-    pdxRect(context, id + "battery_door", 16.2000, 5.2000, 67.6000, 61.6000, -27.0000, -25.4000);
+    pdxRect(context, id + "battery_door", 16.2000, 5.2000, 67.6000, 61.6000, -28.5000, -26.9000);
     pdxKnuckle(context, id + "K1", 106.0000, 4.0000, 34.0000, 6.0000, 2.9750);
     pdxKnuckle(context, id + "K2", 106.0000, 34.4000, 60.6000, 6.0000, 3.2000);
     pdxKnuckle(context, id + "K3", 106.0000, 61.0000, 79.0000, 6.0000, 3.2000);

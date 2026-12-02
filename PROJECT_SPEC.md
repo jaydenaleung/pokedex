@@ -2,12 +2,23 @@
 
 | | |
 |---|---|
-| **Revision** | **C.3** (implemented; see the C.2 and C.3 tables) |
+| **Revision** | **C.4** (implemented; see the C.2, C.3 and C.4 tables) |
 | **Date** | 2026-11-30 |
 | **Scope** | System architecture, power, pin-out, mechanical envelope, UI and state machine |
 | **Companion docs** | [`BOM.md`](BOM.md) rev C, which includes JLCPCB PCB + PCBA + tariff + shipping in the $100 |
 
 > **Status legend.** ✅ = fixed decision · 🔶 = preliminary, confirm at the next stage · ❓ = open question for you.
+
+### Rev C.4 changes (display from LCSC, 2026-12-01)
+
+| Area | Rev C.3 | Rev C.4 | Why |
+|---|---|---|---|
+| Display | Tailor Pixels TTH028BVS-01, 2.8″, 16-pin 0.5 mm, tail left | **HS HS24CG003-ARX (LCSC C5329583)**, 2.4″ IPS ST7789T3, 69 × 50 → **60.26 × 42.72 × ≈ 3.9 mm**, 16-pin **1.0 mm** FPC, 17.9 mm tail leaving the **right** edge and folding under the panel; firmware rotation 1 | Buy from a known distributor (LCSC, ships with the JLC order); fixed price $4.06, 214 in stock |
+| J2 | ZX-0.5FPC-2H-HFJ16P (shared with J3) | **HDGC 1.0-B-16PWB (C2915496)**, 1.0 mm dual-contact right-angle, at (64, 69) rotated 90°, opening toward the panel edge; connector pin k = panel pin 17 − k | Panel pitch; +1 Extended part |
+| Backlight | R12 = 22 Ω | **R12 + R29 = 2 × 22 Ω** (Basic C17958) in series | Panel I<sub>F</sub> abs. max 80 mA total: peak ≤ 80 mA on fresh cells; 33/39/47 Ω 1206 are Extended |
+| Touch pins 3–6 | — | Grounded with the panel GND pins | Resistive touch layer unused |
+| Main body | 27 mm deep, TFT 2.4 | **28.5 mm** deep, TFT 3.9 (assumed with touch layer — verify on the part) | Panel thickness |
+| Screen window | 59 × 44.5 | 50.2 × 38.0 (active area 48.96 × 36.72 assumed centred) | Smaller panel |
 
 ### Rev C.3 changes (mainboard routing, 2026-11-30)
 
@@ -70,7 +81,7 @@ Rev C is therefore designed around **as few Extended parts as possible**.
 | Storage | ✅ All content in on-chip flash. Firmware ≈ 1.5 MB; LittleFS ≈ 14 MB, of which ≈ 9 MB is used (§7.2) |
 | Power | ✅ 4 × AA → reverse-polarity P-FET → **TLV62569** sync buck at 3.3 V. It runs at 100 % duty, so it regulates down to the 3.6 V cut-off. Wakes are driven by the lid |
 | Power switch | ✅ None. Closing the lid puts the device in deep sleep (≈ 50 µA) |
-| Display | ✅ 2.8″ IPS 320 × 240 (4:3), ST7789V, SPI, bare panel with 18-pin 0.5 mm FPC into a ZIF connector |
+| Display | ✅ 2.4″ IPS 320 × 240 (4:3), ST7789T3, SPI, bare panel HS24CG003-ARX with a 16-pin 1.0 mm FPC into a dual-contact connector (rev C.4) |
 | Inputs | ✅ 22 keys in a direct 5 × 5 GPIO matrix. Wake from sleep through ext1 on the column pins |
 | Audio | ✅ Full H-bridge (2 × AO3400A + 2 × AO3401A) driven by ESP32 MCPWM with dead-time; 8 Ω speaker; ≈ 0.5 W peak |
 | Voice | ✅ Pre-rendered on your PC (Piper TTS, free), encoded with Codec2 at 2400 bit/s (≈ 3 KB per readout). It sounds pleasantly "radio-robotic" |
@@ -92,7 +103,7 @@ flowchart LR
   VSYS --> DIV["1 M / 470 k → GPIO1"]
   BUCK --> ESP["U1 ESP32-S3-WROOM-1-N16<br/>(radio off)"]
   BUCK --> Q2["Q2 AO3401A → 3V3_SW"]
-  Q2 --> TFT["2.8″ IPS ST7789<br/>(ZIF #1)"]
+  Q2 --> TFT["2.4″ IPS ST7789<br/>(J2, 1.0 mm FPC)"]
   Q2 --> BL["Backlight<br/>2N7002 PWM"]
   BUCK --> HB["H-bridge<br/>2×AO3400A + 2×AO3401A"] --> SPK["8 Ω speaker<br/>(leads → THT pads)"]
   ESP --> LEDS["10 LEDs: dome ×2, R/Y/G,<br/>red dots ×2, green window ×2"]
@@ -224,7 +235,7 @@ GPIO26–32 are reserved for flash. The N16 has no PSRAM, so **GPIO35–37 are f
 
 | Board | Size | SMD side (JLC Economic) | Off-board plugs |
 |---|---|---|---|
-| **Mainboard** | **≤ 94 × 100 mm**, 2-layer | ESP32, buck, H-bridge, USB-C, 2 × ZIF (display, hinge), 10 tactile switches (8 keys + lid + BOOT), 9 LEDs | Display flex, FFC; **4 THT pads** for the battery and speaker leads (2.0 mm-pitch holes with strain-relief slots) |
+| **Mainboard** | **≤ 94 × 100 mm**, 2-layer | ESP32, buck, H-bridge, USB-C, display FPC connector (1.0 mm) + hinge ZIF (0.5 mm), 10 tactile switches (8 keys + lid + BOOT), 9 LEDs | Display flex, FFC; **4 THT pads** for the battery and speaker leads (2.0 mm-pitch holes with strain-relief slots) |
 | **Cover board** | **≤ 82 × 96 mm**, 2-layer | 14 tactile switches, 1 ZIF, 1 yellow LED, 1 resistor | FFC |
 
 The mainboard now spans Y 10–110 only. The dome and R/Y/G lights in the top band (Y 112–136) are fed by **printed translucent light guides** from LEDs at the board's top edge. The radio is unused, so the antenna keep-out is no longer critical.
@@ -246,16 +257,16 @@ The mainboard now spans Y 10–110 only. The dome and R/Y/G lights in the top ba
 
 | Part | W × H × D | Notes |
 |---|---|---|
-| Main body | 100 × 136 × 26 | Top band (Y 112–136) holds the dome and lights. Diagonal shoulder down to the hinge |
+| Main body | 100 × 136 × 28.5 | Top band (Y 112–136) holds the dome and lights. Diagonal shoulder down to the hinge |
 | Hinge spine | Ø12 barrel at X = 106, Y 4–108 | Hollow printed barrel with a **6 mm stainless tube axle** |
 | Cover | 88 × 104 × **7.5** | Thin, passive. Its hinge-side top corner has a 16 mm × 45° chamfer |
-| Closed | 112 × 136 × ≈ 34 | |
+| Closed | 112 × 136 × ≈ 36 | |
 
 **Z-stacks:**
 
 | Part | Layers (thickness in mm) | Total |
 |---|---|---|
-| Main body | front plate 1.6 · TFT 2.4 · spacer 2.5 · mainboard 1.6 · AA holder ≈ 16 · rear shell / door 1.6 | 26 |
+| Main body | front plate 1.6 · TFT 3.9 · spacer 3.5 · mainboard 1.6 · AA holder ≈ 16 · rear shell / door 1.6 | 28.5 (rev C.4) |
 | Cover | inner plate 1.5 · caps 0.8 · switch 1.5 · board 1.6 · gap 0.4 · outer shell 1.6 | 7.5 |
 
 The **AA holder** is a 1 × 4 side-by-side holder with wire leads, which you solder into 2 THT pads. It sits in a printed bay below the mainboard's lower half. The door is a snap fit.
@@ -273,7 +284,7 @@ The USB-C slot stays on the left wall. There is no microSD slot.
 
 ### 5.1 What you assemble (no soldering)
 
-1. Insert the display flex into ZIF #1. Rest the TFT on its spacer frame.
+1. Fold the display tail under the panel and push it fully into J2 (non-latching). Rest the TFT on its spacer frame.
 2. Insert the FFC into ZIF #2 (mainboard). Route it around the axle inside the barrel, then into ZIF #3 (cover board).
 3. Press the tube axle and the 2 magnets into place.
 4. **Solder 4 THT joints**: battery holder red/black and speaker leads into the labelled through-holes. Tuck the leads into the strain-relief slots.

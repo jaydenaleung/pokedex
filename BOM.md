@@ -1,20 +1,20 @@
-# Master Bill of Materials (Stage 6, rev C.2)
+# Master Bill of Materials (Stage 6, rev C.4)
 
 | | |
 |---|---|
 | **Date** | 2026-11-30. JLC prices are **live part-page prices** (1+ qty) read on jlcpcb.com after Stage 2; fees are JLC's published rates. Re-check in the cart before ordering (gate D1) |
 | **Budget rule** | **≤ $100 all-in**: parts for the 2 boards JLCPCB must assemble per design, PCB fabrication, PCBA fees, 35 % US duty, shipping, and off-board parts. Excluded: filament and US state sales tax (0–≈ 10 %) |
-| **Matches** | [`PROJECT_SPEC.md`](PROJECT_SPEC.md) rev C.2 and the generated `hardware/<board>/<board>_bom_jlc.csv` |
+| **Matches** | [`PROJECT_SPEC.md`](PROJECT_SPEC.md) rev C.4 and the generated `hardware/<board>/<board>_bom_jlc.csv` |
 
 ## Bottom line
 
 | | Total |
 |---|---|
-| List price, no discounts | ≈ $117 + display shipping |
-| **After your coupons** (§5), batteries bought | **≈ $91–98** + display shipping + sales tax |
-| After coupons, with AA cells you already own (§6) | **≈ $86–92** + display shipping |
+| List price, no discounts | ≈ $123 |
+| **After your coupons** (§5), batteries bought | **≈ $97–104** + sales tax |
+| After coupons, with AA cells you already own (§6) | **≈ $92–99** |
 
-🔶 **Open risk:** the TTH028BVS-01 panel is sold only through Tailor Pixels' inquiry form, so its shipping cost is unknown. With your own AA cells the budget holds if that shipping is **≤ ≈ $8** (≤ ≈ $2 in the worst duty case if you also buy batteries). The duty range is the largest unknown: JLC usually charges it on the amount you pay, which gives the low end. See GATES.md, open questions.
+Rev C.4: the display is now the LCSC HS24CG003-ARX (fixed price, ships with the JLC order), so there is no unknown shipping left. The range is the 35 % duty: JLC usually charges it on the amount you pay, which gives the low end. To stay under $100 in every case, use your own AA cells, or buy a cheaper magnet pack (§6).
 
 The only soldering you do is **4 easy through-hole joints** (battery-holder and speaker leads). Everything SMD is soldered by JLCPCB.
 
@@ -27,22 +27,22 @@ The only soldering you do is **4 easy through-hole joints** (battery-holder and 
 | PCB, 2-layer, ≤ 100 × 100 mm, 5 pcs (order through the **JLCONE app** for the $2 promo) | 2.00 | 2.00 | [JLCONE promo](https://jlcpcb.com/help/article/jlcone-desktop-app) |
 | PCBA setup | 8.18 | 8.18 | [JLC PCBA price](https://jlcpcb.com/help/article/pcb-assembly-price) |
 | Stencil | 1.53 | 1.53 | [JLC prototype assembly](https://jlcpcb.com/solutions/pcb-prototype-assembly) |
-| Extended-part loading at $3.07 each | 5 parts → 15.35 | 1 part → 3.07 | [JLC PCBA FAQ](https://jlcpcb.com/help/article/pcb-assembly-faqs) |
+| Extended-part loading at $3.07 each | 6 parts → 18.42 | 1 part → 3.07 | [JLC PCBA FAQ](https://jlcpcb.com/help/article/pcb-assembly-faqs) |
 | Solder joints at $0.0016 each (SMD pads × 2 boards) | 534 → 0.85 | 156 → 0.25 | Same |
 | Components for 2 units (§2), plus ≈ 10 % attrition and minimum-order slack | 15.10 | 1.40 | §2 |
-| **Goods** | **43.01** | **16.43** | |
+| **Goods** | **46.08** | **16.43** | |
 | **SMT coupon** | **−10.00** ("SMT Membership $10", valid to 12/27) | **−9.00** ("PCBA Special Offer $9", valid to 12/30) | Your coupons |
-| **Goods after coupons** | **33.01** | **7.43** | |
+| **Goods after coupons** | **36.08** | **7.43** | |
 
 | Cart totals | $ |
 |---|---|
-| Goods after coupons, A + B | 40.44 |
-| US duty at 35 %, pre-collected. $14.15 if charged on the value after coupons; $20.80 if on the value before | 14.15 – 20.80 |
+| Goods after coupons, A + B | 43.51 |
+| US duty at 35 %, pre-collected. $15.23 if charged on the value after coupons; $21.88 if on the value before | 15.23 – 21.88 |
 | Shipping: both batches combined in one parcel, Global Standard Direct Line | ≈ 15.00 ([comparepcb](https://comparepcb.com/pcb-shipping-to-united-states)) |
-| **JLCPCB total** | **≈ 69.59 – 76.24** |
+| **JLCPCB total** | **≈ 73.74 – 80.39** |
 
-**The 6 loading fees** (Extended parts, $3.07 each):
-- Batch A: ESP32-S3-WROOM-1-N16, TPS629210DRLR buck, SMNR4020-2.2UH inductor, USB-C C165948, 16-pin ZIF C19191130 (one fee covers both ZIFs on the mainboard).
+**The 7 loading fees** (Extended parts, $3.07 each):
+- Batch A: ESP32-S3-WROOM-1-N16, TPS629210DRLR buck, SMNR4020-2.2UH inductor, USB-C C165948, 16-pin 0.5 mm ZIF C19191130 (hinge, J3), 16-pin 1.0 mm FPC connector C2915496 (display, J2).
 - Batch B: the 16-pin ZIF again.
 - Everything else (switches, FETs, SS14, LEDs, all passives) is **Basic**: no fee.
 
@@ -54,7 +54,8 @@ The only soldering you do is **4 easy through-hole joints** (battery-holder and 
 | 2 | U2 | TI **TPS629210DRLR** 1 A sync buck, 3–17 V in, 4 µA Iq, 100 % duty | [C5219301](https://jlcpcb.com/partdetail/C5219301) | Ext | 1 / – | 0.50 | 0.50 |
 | 3 | L1 | **SMNR4020-2.2UH**, 3.4 A, 46 mΩ | [C135262](https://jlcpcb.com/partdetail/C135262) | Ext | 1 / – | 0.053 | 0.05 |
 | 4 | J1 | USB-C 16-pin receptacle TYPE-C-31-M-12 | [C165948](https://jlcpcb.com/partdetail/C165948) | Ext | 1 / – | 0.187 | 0.19 |
-| 5 | J2, J3 / J4 | FPC/FFC ZIF **16-pin** 0.5 mm, double-sided contacts | [C19191130](https://jlcpcb.com/partdetail/C19191130) | Ext | 2 / 1 | 0.149 | 0.45 |
+| 5 | J3 / J4 | FPC/FFC ZIF **16-pin** 0.5 mm, double-sided contacts (hinge) | [C19191130](https://jlcpcb.com/partdetail/C19191130) | Ext | 1 / 1 | 0.149 | 0.30 |
+| 5a | J2 | FPC **16-pin 1.0 mm**, double-sided contacts, right angle, non-latching (display) | [C2915496](https://jlcpcb.com/partdetail/C2915496) | Ext | 1 / – | 0.13 | 0.13 |
 | 6 | SW | Tactile switch TS-1187A-B-A-B | [C318884](https://jlcpcb.com/partdetail/C318884) | **Basic** | 10 / 14 | 0.02 | 0.48 |
 | 7 | Q | **AO3400A** (H-bridge low side, dome) | [C20917](https://jlcpcb.com/partdetail/C20917) | **Basic** | 3 / – | 0.08 | 0.24 |
 | 8 | Q | **AO3401A** (reverse polarity, 3V3_SW, H-bridge high side) | [C15127](https://jlcpcb.com/partdetail/C15127) | **Basic** | 4 / – | 0.04 | 0.16 |
@@ -71,14 +72,14 @@ The only soldering you do is **4 easy through-hole joints** (battery-holder and 
 
 | # | Item | Spec | Est. $ | Source |
 |---|---|---|---|---|
-| 13 | 2.8″ IPS bare panel **Tailor Pixels TTH028BVS-01** | 240 × 320, ST7789V2, 4-wire SPI, **16-pin 0.5 mm FPC**, 4 white LEDs Vf 3.2 V (handled by R12 from VIN_SYS) | 3.50–5.50 **+ shipping 🔶** | Tailor Pixels inquiry form (no store listing). ⚠ The maithoga 16-pin lookalike is **not** pin-compatible |
+| 13 | 2.4″ IPS bare panel **HS HS24CG003-ARX** | 240 × 320, ST7789T3, 4-wire SPI, **16-pin 1.0 mm FPC**, 4 white LEDs Vf 3.0 V (R12 + R29 from VIN_SYS). Buy from LCSC and choose combined shipping with the JLC order; 35 % duty included | 5.48 | [LCSC C5329583](https://www.lcsc.com/product-detail/C5329583.html) ($4.06, 214 in stock on 2026-12-01) |
 | 14 | FFC hinge cable | 0.5 mm, **16-pin**, 150 mm, Type A (same-side contacts), 10-pack | 1.00 | AliExpress, search "FFC 16pin 0.5mm 150mm type A" |
 | 15 | 4 × AA holder | 1 × 4 side-by-side, **wire leads** | 1.50 | [listing](https://www.aliexpress.us/item/3256803812810146.html) |
 | 16 | Speaker | 8 Ω 1 W, ≤ 20 mm round, **wire leads** | 1.00 | [listing](https://www.aliexpress.us/item/3256806804821675.html) |
 | 17 | Magnets | N52 disc 6 × 2 mm (**4 used**: 2 in the body, 2 in the cover) | 5.06 | [listing](https://www.aliexpress.us/item/3256809490870867.html) |
 | 18 | Hinge axle | 304 stainless tube, 6 mm OD, 250 mm | 1.10 | [listing](https://www.aliexpress.us/item/3256804035301480.html) |
 | — | AliExpress shipping / duty contingency | | 3.00 | |
-| | **Subtotal** | | **≈ 16.16 + display shipping** | |
+| | **Subtotal** | | **≈ 18.14** | |
 
 ## 4. Amazon
 

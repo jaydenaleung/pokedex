@@ -203,7 +203,7 @@ class Board:
             ys = [p["y"] * MIL for p in ps]
             ox, oy = place[ref][:2]
             along_y = (max(ys) - min(ys)) > (max(xs) - min(xs))
-            depth, half = {"J2": 1.5, "J1": 1.2}.get(ref, 0.5), 0.22   # J3 faces the board edge: keep a channel along its pads
+            depth, half = {"J2": 1.0, "J1": 1.2}.get(ref, 0.5), (0.4 if ref == "J2" else 0.22)   # J3 faces the board edge: short zone
             # nets that get a lane: multi-pad signal nets (power/GND leave on the body side, NC stubs need none)
             npads = {}
             for q in self.pads:
@@ -219,7 +219,7 @@ class Board:
                 z = (self.X >= lo) & (self.X <= hi) & (self.Y >= min(ys) - half) & (self.Y <= max(ys) + half)
                 # J2: the display bus climbs from below-left, so lanes are staggered (top pin longest) and each
                 # track levels off before the next one below it finishes climbing (no parallel 45 deg pairs at 0.5 mm)
-                stag = sorted((p for p in laned if p["net"].startswith("TFT_")), key=lambda p: p["y"]) if ref == "J2" else []
+                stag = []   # (staggered lanes were for the 0.5 mm display ZIF)
                 if ref == "J3":
                     # J3 is fed from its body side too: every pin (GND included) gets a 1 mm lane there, so no
                     # track (e.g. the GND tree) runs along the pad ends and walls the signal pins off
@@ -467,7 +467,7 @@ class Board:
                 a0, a1, b0, b1 = max(0, i - r), min(self.H, i + r + 1), max(0, j - r), min(self.W, j + r + 1)
                 yy, xx = np.mgrid[a0:a1, b0:b1]
                 self._vlg[a0:a1, b0:b1] &= ((yy - i) ** 2 + (xx - j) ** 2) * G * G >= 0.65 ** 2
-                m = (self.X - x) ** 2 + (self.Y - y) ** 2 <= (VIA_D / 2) ** 2
+                m = (self.X - x) ** 2 + (self.Y - y) ** 2 <= (VIA_D / 2 + PADR) ** 2   # same margin as other copper
                 for LL in (0, 1):
                     self.own[LL][m & (self.own[LL] == -1)] = n
                     tree[LL][m] = True
@@ -862,6 +862,29 @@ def resume(name, nets, max_iter=30):
                         t.get("fixed") and t["pts"][0] == [p["x"] * MIL, p["y"] * MIL] and t["pts"][-1] == [v["x"], v["y"]]
                         for t in b.tracks):
                     b.fan[k] = (v["x"], v["y"])
+    # nets whose old copper now clashes with a moved/new pad of another net are re-routed too
+    clash = set()
+    for t in b.tracks:
+        if t.get("fixed"):
+            continue
+        n = b.nid[t["net"]]
+        for a_, b_ in zip(t["pts"], t["pts"][1:]):
+            (i0, i1, j0, j1), m = b.seg_mask(tuple(a_), tuple(b_), t["w"] / 2 + 0.16)
+            pm = b.padmap[t["layer"], i0:i1, j0:j1][m]
+            if any(b.pads[k]["net"] != t["net"] for k in set(pm[pm >= 0].tolist())):
+                clash.add(t["net"])
+                break
+    for v in b.vias:
+        if v.get("fixed"):
+            continue
+        (i0, i1, j0, j1), m = b.seg_mask((v["x"], v["y"]), (v["x"], v["y"]), VIA_D / 2 + 0.16)
+        for L in (0, 1):
+            pm = b.padmap[L, i0:i1, j0:j1][m]
+            if any(b.pads[k]["net"] != v["net"] for k in set(pm[pm >= 0].tolist())):
+                clash.add(v["net"])
+    if clash:
+        print(f"[{name}] clashing old copper: {sorted(clash)}", flush=True)
+    nets = list(dict.fromkeys(list(nets) + sorted(clash - set(nets))))
     b.rebuild()
     t0 = time.time()
     queue, log, it = list(nets), [], 0

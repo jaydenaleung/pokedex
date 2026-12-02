@@ -68,7 +68,7 @@ bool begin() {
   ledcAttach(pins::PWM_BL, BL_CH_FREQ, 10);
   ledcWrite(pins::PWM_BL, 0);
   if (!tft.init()) return false;
-  tft.setRotation(3);                       // landscape; panel mounted with its FPC on the left
+  tft.setRotation(1);                       // landscape; HS24CG003-ARX mounted with its FPC on the right
   tft.fillScreen(TFT_BLACK);
 
   lv_init();
@@ -84,7 +84,7 @@ bool begin() {
 // Peak current depends on the battery, so the PWM duty is scaled to keep the average at
 // pct% of BL_FULL_MA (datasheet: 15-20 mA per LED). Call again when the battery voltage changes.
 static uint8_t blPct = 0;
-constexpr float BL_VF = 3.2f, BL_R = 22.0f, BL_FULL_MA = 70.0f;
+constexpr float BL_VF = 3.0f, BL_R = 44.0f, BL_FULL_MA = 70.0f;   // HS24CG003-ARX: 4 LEDs in parallel, Vf 3.0 V; R12 + R29 = 2 x 22 R
 
 void setBacklight(uint8_t pct) {
   if (pct > 100) pct = 100;

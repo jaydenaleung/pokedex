@@ -159,11 +159,11 @@ Channel ID
 DESIGNATOR
 J2
 FOOTPRINT
-FPC-SMD_16P-P0.50_ZX-0.5FPC-2H-HFJ16P
+FPC-SMD_16P-P1.00_HDGC_1.0-B-16PWB
 PARTTYPE
-ZX-0.5FPC-2H-HFJ16P
+1.0-B-16PWB
 DESCRIPTION
-Locking Feature:Hinged Lid Contact Type:Double-Sided Contacts, Top and Bottom Entry Number of Contacts:16P Pitch:0.5mm Mounting Type:Surface Mount, Right Angle FFC, FCB Thickness:0.3mm FFC, FCB Thickness:0.3mm Height Above Board:2mm Contact Material:Coppe
+Locking Feature:Non-Latching Contact Type:Double-Sided Contacts, Top and Bottom Entry Number of Contacts:16P Pitch:1mm Mounting Type:Surface Mount, Right Angle FFC, FCB Thickness:0.3mm FFC, FCB Thickness:0.3mm Height Above Board:2.85mm Contact Material:Ph
 Component Kind
 Standard
 Unique ID
@@ -173,57 +173,59 @@ yes
 Convert to PCB
 yes
 Device
-ZX-0.5FPC-2H-HFJ16P
+1.0-B-16PWB
 PCB Layer
 Default
 Symbol
-ZX-0.5FPC-2H-HFJ16P
+1.0-B-16PWB
 Designator
 J2
 LCSC Part Name
-翻盖式 双侧触点/上下接 P数:16P 间距:0.5mm
+无锁 双侧触点/上下接 P数:16P 间距:1mm
 Supplier Part
-C19191130
+C2915496
 Manufacturer
-Megastar(兆星)
+HDGC(华德共创)
 Manufacturer Part
-ZX-0.5FPC-2H-HFJ16P
+1.0-B-16PWB
 Supplier Footprint
-SMD,P=0.5mm,卧贴
+SMD,P=1mm,卧贴
 JLCPCB Part Class
 Extended Part
 Datasheet
-https://item.szlcsc.com/datasheet/ZX-0.5FPC-2H-HFJ16P/20428985.html
+https://item.szlcsc.com/datasheet/1.0-B-16PWB/3209051.html
 Supplier
 LCSC
-3D Model Title
-FPC-SMD_16P-P0.50_ZX-0.5FPC-2H-HFJ16P
 Locking Feature
-Hinged Lid
+Non-Latching
 Contact Type
 Double-Sided Contacts, Top and Bottom Entry
 Number of Contacts
 16P
 Pitch
-0.5mm
+1mm
 Mounting Type
 Surface Mount, Right Angle
 FFC, FCB Thickness
 0.3mm
 Height Above Board
-2mm
+2.85mm
 Contact Material
-Copper alloy
-Contact Plating
-Gold
+Phosphor bronze
 Operating Temperature
--25℃~+85℃
+-20℃~+85℃
 Rated Voltage (Max)
 50V
+Current Rating (Max)
+500mA
+FPC/FFC Lock
+不带扣
+Forward Foot / Back Foot
+无正反区分
 Name
-ZX-0.5FPC-2H-HFJ16P
+1.0-B-16PWB
 Description
-Locking Feature:Hinged Lid Contact Type:Double-Sided Contacts, Top and Bottom Entry Number of Contacts:16P Pitch:0.5mm Mounting Type:Surface Mount, Right Angle FFC, FCB Thickness:0.3mm FFC, FCB Thickness:0.3mm Height Above Board:2mm Contact Material:Coppe
+Locking Feature:Non-Latching Contact Type:Double-Sided Contacts, Top and Bottom Entry Number of Contacts:16P Pitch:1mm Mounting Type:Surface Mount, Right Angle FFC, FCB Thickness:0.3mm FFC, FCB Thickness:0.3mm Height Above Board:2.85mm Contact Material:Ph
 Reuse Block
 
 Group ID
@@ -2501,6 +2503,76 @@ Channel ID
 ]
 [
 DESIGNATOR
+R29
+FOOTPRINT
+R1206
+PARTTYPE
+1206W4F220JT5E
+DESCRIPTION
+Type:Thick Film Resistor Resistance:22Ω Tolerance:±1% Tolerance:±1% Power(Watts):250mW Voltage-Supply(Max):200V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃
+Component Kind
+Standard
+Unique ID
+gge36
+Add into BOM
+yes
+Convert to PCB
+yes
+Device
+1206W4F220JT5E
+PCB Layer
+Default
+Symbol
+1206W4F220JT5E
+Designator
+R29
+LCSC Part Name
+厚膜电阻 22Ω ±1%
+Supplier Part
+C17958
+Manufacturer
+UNI-ROYAL(厚声)
+Manufacturer Part
+1206W4F220JT5E
+Supplier Footprint
+1206
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/1206W4F220JT5E/18646.html
+Supplier
+LCSC
+3D Model Title
+R1206_L3.2-W1.6-H0.6
+Type
+Thick Film Resistor
+Value
+22Ω
+Tolerance
+±1%
+Power(Watts)
+250mW
+Voltage-Supply(Max)
+200V
+Temperature Coefficient
+±100ppm/℃
+Operating Temperature
+-55℃~+155℃
+Name
+22Ω
+Description
+Type:Thick Film Resistor Resistance:22Ω Tolerance:±1% Tolerance:±1% Power(Watts):250mW Voltage-Supply(Max):200V Temperature Coefficient:±100ppm/℃ Temperature Coefficient:±100ppm/℃ Operating Temperature:-55℃~+155℃ Operating Temperature:-55℃~+155℃
+Reuse Block
+
+Group ID
+
+Channel ID
+
+
+*
+]
+[
+DESIGNATOR
 Q7
 FOOTPRINT
 SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR
@@ -2511,7 +2583,7 @@ Number:1 N-channel Drain to Source Voltage:30V Current - Continuous Drain(Id):5.
 Component Kind
 Standard
 Unique ID
-gge36
+gge37
 Add into BOM
 yes
 Convert to PCB
@@ -2595,7 +2667,7 @@ Type:Thick Film Resistor Resistance:100kΩ Tolerance:±1% Tolerance:±1% Power(W
 Component Kind
 Standard
 Unique ID
-gge37
+gge38
 Add into BOM
 yes
 Convert to PCB
@@ -2665,7 +2737,7 @@ Number:1 P-Channel Drain to Source Voltage:30V Current - Continuous Drain(Id):4A
 Component Kind
 Standard
 Unique ID
-gge38
+gge39
 Add into BOM
 yes
 Convert to PCB
@@ -2745,7 +2817,7 @@ Number:1 N-channel Drain to Source Voltage:30V Current - Continuous Drain(Id):5.
 Component Kind
 Standard
 Unique ID
-gge39
+gge40
 Add into BOM
 yes
 Convert to PCB
@@ -2829,7 +2901,7 @@ Number:1 P-Channel Drain to Source Voltage:30V Current - Continuous Drain(Id):4A
 Component Kind
 Standard
 Unique ID
-gge40
+gge41
 Add into BOM
 yes
 Convert to PCB
@@ -2909,7 +2981,7 @@ Number:1 N-channel Drain to Source Voltage:30V Current - Continuous Drain(Id):5.
 Component Kind
 Standard
 Unique ID
-gge41
+gge42
 Add into BOM
 yes
 Convert to PCB
@@ -2993,7 +3065,7 @@ Type:Thick Film Resistor Resistance:100kΩ Tolerance:±1% Tolerance:±1% Power(W
 Component Kind
 Standard
 Unique ID
-gge42
+gge43
 Add into BOM
 yes
 Convert to PCB
@@ -3063,7 +3135,7 @@ Type:Thick Film Resistor Resistance:100kΩ Tolerance:±1% Tolerance:±1% Power(W
 Component Kind
 Standard
 Unique ID
-gge43
+gge44
 Add into BOM
 yes
 Convert to PCB
@@ -3133,7 +3205,7 @@ Type:Thick Film Resistor Resistance:100kΩ Tolerance:±1% Tolerance:±1% Power(W
 Component Kind
 Standard
 Unique ID
-gge44
+gge45
 Add into BOM
 yes
 Convert to PCB
@@ -3203,7 +3275,7 @@ Type:Thick Film Resistor Resistance:100kΩ Tolerance:±1% Tolerance:±1% Power(W
 Component Kind
 Standard
 Unique ID
-gge45
+gge46
 Add into BOM
 yes
 Convert to PCB
@@ -3273,7 +3345,7 @@ Capacitance:22uF Tolerance:±20% Tolerance:±20% Voltage Rating:25V Temperature 
 Component Kind
 Standard
 Unique ID
-gge46
+gge47
 Add into BOM
 yes
 Convert to PCB
@@ -3337,7 +3409,7 @@ Pin Structure:1x2P Pitch:2.54mm Row Spacing:- Circluar Pins/Square Pins:Pin Head
 Component Kind
 Standard
 Unique ID
-gge47
+gge48
 Add into BOM
 no
 Convert to PCB
@@ -3427,7 +3499,7 @@ Type:Thick Film Resistors Resistance: Tolerance:±1% Tolerance:±1% Power(Watts)
 Component Kind
 Standard
 Unique ID
-gge48
+gge49
 Add into BOM
 yes
 Convert to PCB
@@ -3497,7 +3569,7 @@ Lamp Holder Type:1.6mm x 0.8mm square LED Illumination Color:White Voltage - For
 Component Kind
 Standard
 Unique ID
-gge49
+gge50
 Add into BOM
 yes
 Convert to PCB
@@ -3581,7 +3653,7 @@ Type:Thick Film Resistors Resistance: Tolerance:±1% Tolerance:±1% Power(Watts)
 Component Kind
 Standard
 Unique ID
-gge50
+gge51
 Add into BOM
 yes
 Convert to PCB
@@ -3651,7 +3723,7 @@ Lamp Holder Type:1.6mm x 0.8mm square LED Illumination Color:White Voltage - For
 Component Kind
 Standard
 Unique ID
-gge51
+gge52
 Add into BOM
 yes
 Convert to PCB
@@ -3735,7 +3807,7 @@ Number:1 N-channel Drain to Source Voltage:60V Current - Continuous Drain(Id):11
 Component Kind
 Standard
 Unique ID
-gge52
+gge53
 Add into BOM
 yes
 Convert to PCB
@@ -3819,7 +3891,7 @@ Type:Thick Film Resistor Resistance:100kΩ Tolerance:±1% Tolerance:±1% Power(W
 Component Kind
 Standard
 Unique ID
-gge53
+gge54
 Add into BOM
 yes
 Convert to PCB
@@ -3889,7 +3961,7 @@ Type:Thick Film Resistors Resistance: Tolerance:±1% Tolerance:±1% Power(Watts)
 Component Kind
 Standard
 Unique ID
-gge54
+gge55
 Add into BOM
 yes
 Convert to PCB
@@ -3959,7 +4031,7 @@ Lamp Holder Type:1.6mm x 0.8mm square LED Illumination Color:Red Voltage - Forwa
 Component Kind
 Standard
 Unique ID
-gge55
+gge56
 Add into BOM
 yes
 Convert to PCB
@@ -4043,7 +4115,7 @@ Type:Thick Film Resistors Resistance: Tolerance:±1% Tolerance:±1% Power(Watts)
 Component Kind
 Standard
 Unique ID
-gge56
+gge57
 Add into BOM
 yes
 Convert to PCB
@@ -4113,7 +4185,7 @@ Lamp Holder Type:- Illumination Color:Yellow Voltage - Forward(Vf):1.8V~2.4V Vol
 Component Kind
 Standard
 Unique ID
-gge57
+gge58
 Add into BOM
 yes
 Convert to PCB
@@ -4197,7 +4269,7 @@ Type:Thick Film Resistors Resistance: Tolerance:±1% Tolerance:±1% Power(Watts)
 Component Kind
 Standard
 Unique ID
-gge58
+gge59
 Add into BOM
 yes
 Convert to PCB
@@ -4267,7 +4339,7 @@ Lamp Holder Type:2mm x 1.25mm square LED Illumination Color:Emerald Green Voltag
 Component Kind
 Standard
 Unique ID
-gge59
+gge60
 Add into BOM
 yes
 Convert to PCB
@@ -4351,7 +4423,7 @@ Type:Thick Film Resistors Resistance: Tolerance:±1% Tolerance:±1% Power(Watts)
 Component Kind
 Standard
 Unique ID
-gge60
+gge61
 Add into BOM
 yes
 Convert to PCB
@@ -4421,7 +4493,7 @@ Lamp Holder Type:1.6mm x 0.8mm square LED Illumination Color:Red Voltage - Forwa
 Component Kind
 Standard
 Unique ID
-gge61
+gge62
 Add into BOM
 yes
 Convert to PCB
@@ -4505,7 +4577,7 @@ Type:Thick Film Resistors Resistance: Tolerance:±1% Tolerance:±1% Power(Watts)
 Component Kind
 Standard
 Unique ID
-gge62
+gge63
 Add into BOM
 yes
 Convert to PCB
@@ -4575,7 +4647,7 @@ Lamp Holder Type:1.6mm x 0.8mm square LED Illumination Color:Red Voltage - Forwa
 Component Kind
 Standard
 Unique ID
-gge63
+gge64
 Add into BOM
 yes
 Convert to PCB
@@ -4659,7 +4731,7 @@ Type:Thick Film Resistors Resistance: Tolerance:±1% Tolerance:±1% Power(Watts)
 Component Kind
 Standard
 Unique ID
-gge64
+gge65
 Add into BOM
 yes
 Convert to PCB
@@ -4729,7 +4801,7 @@ Lamp Holder Type:2mm x 1.25mm square LED Illumination Color:Emerald Green Voltag
 Component Kind
 Standard
 Unique ID
-gge65
+gge66
 Add into BOM
 yes
 Convert to PCB
@@ -4813,7 +4885,7 @@ Type:Thick Film Resistors Resistance: Tolerance:±1% Tolerance:±1% Power(Watts)
 Component Kind
 Standard
 Unique ID
-gge66
+gge67
 Add into BOM
 yes
 Convert to PCB
@@ -4883,7 +4955,7 @@ Lamp Holder Type:2mm x 1.25mm square LED Illumination Color:Emerald Green Voltag
 Component Kind
 Standard
 Unique ID
-gge67
+gge68
 Add into BOM
 yes
 Convert to PCB
@@ -4967,7 +5039,7 @@ Circuit:SPST Actuator Style:Round Button Operating Force:1.6N Mounting Type:Surf
 Component Kind
 Standard
 Unique ID
-gge68
+gge69
 Add into BOM
 yes
 Convert to PCB
@@ -5051,7 +5123,7 @@ Circuit:SPST Actuator Style:Round Button Operating Force:1.6N Mounting Type:Surf
 Component Kind
 Standard
 Unique ID
-gge69
+gge70
 Add into BOM
 yes
 Convert to PCB
@@ -5135,7 +5207,7 @@ Circuit:SPST Actuator Style:Round Button Operating Force:1.6N Mounting Type:Surf
 Component Kind
 Standard
 Unique ID
-gge70
+gge71
 Add into BOM
 yes
 Convert to PCB
@@ -5219,7 +5291,7 @@ Circuit:SPST Actuator Style:Round Button Operating Force:1.6N Mounting Type:Surf
 Component Kind
 Standard
 Unique ID
-gge71
+gge72
 Add into BOM
 yes
 Convert to PCB
@@ -5303,7 +5375,7 @@ Circuit:SPST Actuator Style:Round Button Operating Force:1.6N Mounting Type:Surf
 Component Kind
 Standard
 Unique ID
-gge72
+gge73
 Add into BOM
 yes
 Convert to PCB
@@ -5387,7 +5459,7 @@ Circuit:SPST Actuator Style:Round Button Operating Force:1.6N Mounting Type:Surf
 Component Kind
 Standard
 Unique ID
-gge73
+gge74
 Add into BOM
 yes
 Convert to PCB
@@ -5471,7 +5543,7 @@ Circuit:SPST Actuator Style:Round Button Operating Force:1.6N Mounting Type:Surf
 Component Kind
 Standard
 Unique ID
-gge74
+gge75
 Add into BOM
 yes
 Convert to PCB
@@ -5555,7 +5627,7 @@ Circuit:SPST Actuator Style:Round Button Operating Force:1.6N Mounting Type:Surf
 Component Kind
 Standard
 Unique ID
-gge75
+gge76
 Add into BOM
 yes
 Convert to PCB
@@ -5639,7 +5711,7 @@ Circuit:SPST Actuator Style:Round Button Operating Force:1.6N Mounting Type:Surf
 Component Kind
 Standard
 Unique ID
-gge76
+gge77
 Add into BOM
 yes
 Convert to PCB
@@ -5723,7 +5795,7 @@ Type:Thick Film Resistor Resistance:1MΩ Tolerance:±1% Tolerance:±1% Power(Wat
 Component Kind
 Standard
 Unique ID
-gge77
+gge78
 Add into BOM
 yes
 Convert to PCB
@@ -5792,9 +5864,13 @@ J1-4 TYPE-C-31-M-12-EH Passive
 J1-3 TYPE-C-31-M-12-EH Passive 
 J1-2 TYPE-C-31-M-12-EH Passive 
 J1-1 TYPE-C-31-M-12-EH Passive 
-J2-12 ZX-0.5FPC-2H-HFJ16P-12 Passive 
-J2-17 ZX-0.5FPC-2H-HFJ16P-17 Passive 
-J2-18 ZX-0.5FPC-2H-HFJ16P-18 Passive 
+J2-10 1.0-B-16PWB-10 Passive 
+J2-11 1.0-B-16PWB-11 Passive 
+J2-12 1.0-B-16PWB-12 Passive 
+J2-13 1.0-B-16PWB-13 Passive 
+J2-14 1.0-B-16PWB-14 Passive 
+J2-15 1.0-B-16PWB-15 Passive 
+J2-16 1.0-B-16PWB-16 Passive 
 J3-1 ZX-0.5FPC-2H-HFJ16P-1 Passive 
 J3-2 ZX-0.5FPC-2H-HFJ16P-2 Passive 
 J3-12 ZX-0.5FPC-2H-HFJ16P-12 Passive 
@@ -6056,32 +6132,32 @@ R13-1 0603WAF1003T5E-1 Input
 (
 TFT_TE 
 U1-30 ESP32-S3-WROOM-1-N16-IO37 Passive 
-J2-11 ZX-0.5FPC-2H-HFJ16P-11 Passive 
+J2-3 1.0-B-16PWB-3 Passive 
 )
 (
 TFT_MOSI 
 U1-31 ESP32-S3-WROOM-1-N16-IO38 Passive 
-J2-10 ZX-0.5FPC-2H-HFJ16P-10 Passive 
+J2-8 1.0-B-16PWB-8 Passive 
 )
 (
 TFT_DC 
 U1-32 ESP32-S3-WROOM-1-N16-IO39 Passive 
-J2-9 ZX-0.5FPC-2H-HFJ16P-9 Passive 
+J2-7 1.0-B-16PWB-7 Passive 
 )
 (
 TFT_SCK 
 U1-33 ESP32-S3-WROOM-1-N16-IO40 Passive 
-J2-8 ZX-0.5FPC-2H-HFJ16P-8 Passive 
+J2-6 1.0-B-16PWB-6 Passive 
 )
 (
 TFT_CS 
 U1-34 ESP32-S3-WROOM-1-N16-IO41 Passive 
-J2-7 ZX-0.5FPC-2H-HFJ16P-7 Passive 
+J2-5 1.0-B-16PWB-5 Passive 
 )
 (
 TFT_RST 
 U1-35 ESP32-S3-WROOM-1-N16-IO42 Passive 
-J2-6 ZX-0.5FPC-2H-HFJ16P-6 Passive 
+J2-4 1.0-B-16PWB-4 Passive 
 )
 (
 UART_RX 
@@ -6132,36 +6208,21 @@ J1-B5 TYPE-C-31-M-12-CC2 Passive
 R6-1 0603WAF5101T5E-1 Input   
 )
 (
+BL_A 
+J2-1 1.0-B-16PWB-1 Passive 
+R29-2 1206W4F220JT5E-2 Input   
+)
+(
 BL_K 
-J2-1 ZX-0.5FPC-2H-HFJ16P-1 Passive 
-J2-2 ZX-0.5FPC-2H-HFJ16P-2 Passive 
+J2-2 1.0-B-16PWB-2 Passive 
 Q7-3 AO3400A_C20917-D Passive 
 )
 (
-TFT_NC3 
-J2-3 ZX-0.5FPC-2H-HFJ16P-3 Passive 
-)
-(
 3V3_SW 
-J2-4 ZX-0.5FPC-2H-HFJ16P-4 Passive 
-J2-13 ZX-0.5FPC-2H-HFJ16P-13 Passive 
+J2-9 1.0-B-16PWB-9 Passive 
 Q2-3 AO3401A_C15127-D Passive 
 C10-1 CL10A106KP8NNNC-1 Passive 
 C11-1 CC0603KRX7R9BB104-1 Passive 
-)
-(
-TFT_NC5 
-J2-5 ZX-0.5FPC-2H-HFJ16P-5 Passive 
-)
-(
-TFT_NC14 
-J2-14 ZX-0.5FPC-2H-HFJ16P-14 Passive 
-)
-(
-BL_A 
-J2-15 ZX-0.5FPC-2H-HFJ16P-15 Passive 
-J2-16 ZX-0.5FPC-2H-HFJ16P-16 Passive 
-R12-2 1206W4F220JT5E-2 Input   
 )
 (
 VBAT_RAW 
@@ -6195,6 +6256,11 @@ R2-1 0603WAF2203T5E-1 Input
 SW_BUCK 
 U2-4 TPS629210DRLR-SW Passive 
 L1-1 SMNR4020-2.2UH-1 Input   
+)
+(
+BL_MID 
+R12-2 1206W4F220JT5E-2 Input   
+R29-1 1206W4F220JT5E-1 Input   
 )
 (
 SPK_A 

@@ -19,9 +19,10 @@ HERE = pathlib.Path(__file__).parent
 MAIN_OUTLINE = [(3, 10), (97, 10), (97, 110), (3, 110)]
 COVER_OUTLINE = [(3, 6.5), (85, 6.5), (85, 100), (16, 100), (3, 87)]   # 13 mm 45° chamfer, hinge-side top
 
-# Display: TTH028BVS-01, 69.2 x 50 module in landscape, centred on the screen window (48, 78)
-TFT = {"center": (48, 78), "size": (69.2, 50.0), "fpc_exit": "-X"}   # panel rotated so its 50 mm tail folds under to J2
-TFT_BOX = (48 - 34.6, 78 - 25, 48 + 34.6, 78 + 25)   # X 13.4..82.6, Y 53..103
+# Display: HS24CG003-ARX, 60.26 x 42.72 module in landscape, centred on the screen window (48, 78).
+# Its 17.9 mm tail leaves the RIGHT short edge (+X) and folds 180 deg under the panel into J2.
+TFT = {"center": (48, 78), "size": (60.26, 42.72), "fpc_exit": "+X"}
+TFT_BOX = (48 - 30.13, 78 - 21.36, 48 + 30.13, 78 + 21.36)   # X 17.87..78.13, Y 56.64..99.36
 
 MAIN = {
     # MCU block (under the TFT; needs the 3.5 mm spacer: module is 3.1 mm tall)
@@ -39,8 +40,8 @@ MAIN = {
     # Battery sense
     "R9": (44.5, 89.5, 90), "R10": (44.5, 86.3, 90), "C9": (47.0, 86.3, 90),
     # Display rail, connector, backlight
-    "J2": (53.5, 78, 90), "Q2": (69.5, 70, 0), "R11": (69.5, 73.5, 0), "C10": (69.5, 86, 90),   # J2: cable from -X (tail exits the panel's left edge, folds under, ~40 mm run)
-    "C11": (72, 86, 90), "R12": (68, 82, 90), "Q7": (68, 77, 0), "R13": (64.5, 77, 90),
+    "J2": (64.0, 69, 90), "Q2": (74.5, 84.5, 0), "R11": (77.5, 84.5, 90), "C10": (69.5, 86, 90),   # J2 under the panel: opening at X 69.8 faces +X
+    "C11": (72, 86, 90), "R12": (68, 82, 90), "R29": (65.5, 82, 90), "Q7": (77, 80, 0), "R13": (80.5, 80, 90),   # Q2/Q7 clear of the folded tail (X 70-80, Y 60-78)
     # Hinge FFC connector (cable toward the hinge, +X)
     "J3": (92, 70, 270),
     # H-bridge + speaker pads (speaker body Ø15 at (74, 45) — keep clear)

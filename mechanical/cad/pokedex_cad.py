@@ -119,12 +119,12 @@ def main_front_bodies():
     cuts += box(48, 111, 90, 0.8, -0.5, 1)
     red = shell - cuts
     # --- inside features (printed upward from the plate back)
-    # TFT pocket ribs (+CLR), open on the FPC side (-X, the panel's tail folds under on the left)
+    # TFT pocket ribs (+CLR), open on the FPC side (+X, the panel's tail folds under on the right)
     tx, ty = DIM["display"]["center"]
     tw, th, _ = DIM["display"]["module"]
     zr0, zr1 = -PLATE - ZS["tft"], -PLATE
     ribs = (box(tx, ty + th / 2 + CLR + 0.6, tw + 2.4, 1.2, zr0, zr1) + box(tx, ty - th / 2 - CLR - 0.6, tw + 2.4, 1.2, zr0, zr1)
-            + box(tx + tw / 2 + CLR + 0.6, ty, 1.2, th + 2.4, zr0, zr1))
+            + box(tx - tw / 2 - CLR - 0.6, ty, 1.2, th + 2.4, zr0, zr1))
     # retention ledges under the TFT edge (0.6 overhang, bridges in print) on the two long sides
     for sx in (-20, 20):
         for sy in (1, -1):
